@@ -1,0 +1,42 @@
+# Runs the agent of the AgentCore project 'BoxSandboxDemo' in a box.
+# Written by `agentcore create` for the agent's image, to run with `box run` in /app.
+packs = ["@box/base", "@box/bedrock"]
+# The policy files whose rules box loads, beside this profile. aws-metadata-block.dw keeps the
+# agent from the AWS instance metadata service. Put rules of your own in another file beside it,
+# such as policy.dw, and add it to this list.
+policies = ["aws-metadata-block.dw"]
+
+[profile]
+name = "BoxSandboxDemo-agent"
+
+# The agent, and the tools its packs add, can read the folder box starts in.
+[project]
+access = "read"
+
+[options]
+# The AWS region `agentcore create` resolved. Change it to call Bedrock in another region
+# under `agentcore dev`; build and deploy set the region they deploy to.
+bedrock.region = "us-west-2"
+
+[agent]
+command = ["${{ workspace }}/.venv/bin/python", "-m", "uvicorn", "main:app", "--app-dir", "${{ workspace }}", "--reload", "--reload-dir", "${{ workspace }}", "--host", "127.0.0.1", "--port", "8081"]
+
+[agent.env]
+LOCAL_DEV = "1"
+PORT = "8081"
+PYTHONUTF8 = "1"
+PYTHONUNBUFFERED = "1"
+
+[agent.filesystem]
+read = ["${{ workspace }}", "/usr/local/lib", "/usr/lib/aarch64-linux-gnu"]
+exec = [{ path = "${{ workspace }}/.venv", optional = true }, "/usr/local/bin", "/usr/local/lib", "/usr/lib/aarch64-linux-gnu"]
+deny_write = [{ path = "${{ workspace }}/.venv", optional = true }]
+
+[[agent.ingress]]
+listen = "0.0.0.0:8080"
+workload_port = 8081
+
+# Sign the model calls with the AWS default credential chain, as `agentcore dev` does without a
+# box, rather than with the Bedrock API key that @box/bedrock reads from AWS_BEARER_TOKEN_BEDROCK.
+[egress.bedrock]
+secret.ref = "aws://"

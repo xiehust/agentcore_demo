@@ -1,0 +1,24 @@
+// Written by `agentcore create` or `agentcore add runtime`, which replace this file each time
+// they write the box profile beside it. The profile lists it under `policies`, and build copies
+// it beside the AgentCore Runtime profile. Put rules of your own in another file beside the
+// profile, such as policy.dw, and add it to `policies`.
+
+// The agent cannot connect to the AWS instance metadata service, which serves the role's
+// credentials: 169.254.169.254 and fd00:ec2::254 (IMDS on EC2, MMDS on AgentCore Runtime), and the
+// names instance-data and instance-data.ec2.internal. Box's gateway, outside the box, signs the
+// agent's AWS calls, so the agent needs no credentials of its own. Other link-local addresses and
+// the metadata services of other clouds are not forbidden here.
+@id("aws_metadata_addresses")
+forbid (principal, action == Box::Action::"net:connect", resource)
+when {
+  (context.input has ip4 && context.input.ip4 == "169.254.169.254") ||
+  (context.input has ip6 && context.input.ip6 == "fd00:ec2::254")
+};
+
+@id("aws_metadata_hosts")
+forbid (principal, action == Box::Action::"net:connect", resource)
+when {
+  context.input.host == "169.254.169.254" ||
+  context.input.host == "instance-data" ||
+  context.input.host == "instance-data.ec2.internal"
+};

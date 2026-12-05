@@ -1,0 +1,62 @@
+{
+  "name": "BoxSandboxDemo",
+  "version": 2,
+  "managedBy": "CDK",
+  "projectType": "box",
+  "runtimes": [
+    {
+      "name": "agent",
+      "build": "Container",
+      "modelProvider": "Bedrock",
+      "entrypoint": "main.py",
+      "codeLocation": "app/agent",
+      "dockerfile": "Dockerfile",
+      "tags": {
+        "agentcore:template": "agent-python-strands-box-container"
+      },
+      "protocol": "HTTP",
+      "box": {
+        "version": "0.3.3"
+      },
+      "platformVersion": "V2",
+      "modelId": "global.anthropic.claude-sonnet-5-5"
+    }
+  ],
+  "memories": [
+    {
+      "name": "agentMemory",
+      "eventExpiryDuration": 30,
+      "strategies": [
+        {
+          "type": "SEMANTIC",
+          "namespaceTemplates": [
+            "/users/{actorId}/facts"
+          ]
+        },
+        {
+          "type": "EPISODIC",
+          "namespaceTemplates": [
+            "/episodes/{actorId}/{sessionId}"
+          ],
+          "reflectionNamespaceTemplates": [
+            "/episodes/{actorId}"
+          ]
+        }
+      ]
+    }
+  ],
+  "agentCoreGateways": [
+    {
+      "name": "agent-box-egress",
+      "authorizerType": "AWS_IAM",
+      "protocolType": "None",
+      "boundRuntime": "agent",
+      "discoveryPrefix": "AGENTCORE_GATEWAY_BOX",
+      "enableApplicationLogs": true,
+      "tags": {
+        "agentcore:template": "agent-python-strands-box-container"
+      },
+      "targets": []
+    }
+  ]
+}
