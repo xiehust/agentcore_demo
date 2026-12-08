@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `31-runtime-privileged-mode`: Runtime instances privileged mode demo — the agent starts dockerd in its session, runs Postgres 16 and Redis 7 containers and passes 5 pytest integration tests; a standard-mode runtime from the same image is the control (apt and dockerd fail).
 - `29-gateway-interceptor-search-routing`: Probe semgrep fixes — `mcp_client.py` calls `raise_for_status()`; intentional waits annotated with `nosemgrep: arbitrary-sleep`.
 - `29-gateway-interceptor-search-routing`: pinned `requirements.txt`; probe scripts use `requests` and accept only https URLs; the interceptor no longer logs user queries (Holmes CSR findings).
 - `29-gateway-interceptor-search-routing`: `harness_demo.py`, an AgentCore Managed Harness (GPT-6.1 Terra) that uses the routing Gateway for Chinese and English search.

@@ -55,6 +55,7 @@
 | [25-patch-manager-china](25-patch-manager-china/README.md) | 中国区 Patch Manager 批次 × AgentCore 自动值守实测：VPC 模式 Runtime + SourceVpce 收口、跨账号 Hub-Spoke（session tag 绑定单实例）、每台失败实例一个 session 的按实例流水线编排（Step Functions）、自建记忆独立模块 agentmem（DynamoDB STM + OpenSearch/Titan LTM，对齐 AgentCore Memory 策略，与 agent 代码解耦、可复用）、代码 + IAM 护栏、会话隔离实测；附客户方案说明 SOLUTION.zh.html 与架构设计 ARCHITECTURE.zh.html。 |
 | [26-runtime-dsh](26-runtime-dsh/README.md) | DeepSeek Harness（`dsh headless`）Agent 部署到 Runtime 平台 V2（快照恢复）的冷启动与第一条消息实测：拆解平台部分与 DSH 进程启动，验证 page pin 优化（含示例代码），并与同一镜像的本地 Docker 基线对比。 |
 | [27-nitro-ec2](27-nitro-ec2/README.md) | EC2 + Firecracker Nitro Sandboxes 中 DSH 的真实部署与冷启动测试：CLI 两模式各 20 轮、真实 Agent 4 轮后答案断言触发保护；含原始证据、分阶段计时及 [冷启动报告](27-nitro-ec2/TEST_REPORT.zh.md)；另有 direct/confidential 双 Sandbox [独立磁盘隔离与持久化实测](27-nitro-ec2/DISK_ISOLATION_REPORT.zh.md)。 |
+| [31-runtime-privileged-mode](31-runtime-privileged-mode/README.md) | Runtime instances 的 privileged mode 实测：agent 在会话里启动 dockerd，拉起 Postgres 与 Redis 容器并跑 5 个集成测试；同一镜像的 standard mode 作对照（apt 与 dockerd 均失败）；含部署、调用与清理脚本。 |
 
 ### 评估、优化与支付
 
