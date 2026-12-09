@@ -5,7 +5,7 @@
 - [Anthropic 模型 router](bedrock-smart-router-findings.md)：候选模型 Haiku / Sonnet / Opus 5.5，基准模型（baseline）是 Sonnet 5.5。
 - [OpenAI 模型 router](bedrock-smart-router-openai-findings.md)：候选模型 gpt-6-luna / gpt-6.2-sol / gpt-6.2-astra，基准模型是 sol。
 
-两个 router 都用 `BEDROCK_BENCHMARKS` 校准，没有开启 shadow 模式。测试共约 650 次调用，其中包括真实的 Claude Code 和 Codex CLI 运行，总花费约 $2.6（OpenAI 部分的 sol 价格是估算的）。写本文时，公开文档和 SDK 里都还没有 smart router 的说明，所以凡是涉及内部机制的结论都是根据黑盒行为推断的，文中标为“推断”。
+两个 router 都用 `BEDROCK_BENCHMARKS` 校准，没有开启 shadow 模式。`BEDROCK_BENCHMARKS` 是从控制面读回的配置字段 `calibrations[].fittedOn` 的值，字面意思是 router 的打分模型用 Bedrock 自带的基准测试数据拟合，不是用你自己的流量。这次校准是创建 router 时自动跑的，记录为 `startedBy: CUSTOMER`，只用了约 20–30 秒。公开文档里没有这个字段的说明；它可能还有别的取值，比如用自己的流量校准，但本次没有看到，也没有验证。这也许是它对 agent 请求基本放弃评分的原因之一：常见基准大多是不带 system prompt 和 tools 的单轮问题（推断）。测试共约 650 次调用，其中包括真实的 Claude Code 和 Codex CLI 运行，总花费约 $2.6（OpenAI 部分的 sol 价格是估算的）。写本文时，公开文档和 SDK 里都还没有 smart router 的说明，所以凡是涉及内部机制的结论都是根据黑盒行为推断的，文中标为“推断”。
 
 ## 一句话结论
 
