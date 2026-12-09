@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "runtime": "dsh_diag_v2",
+      "platform_version": "V2",
+      "env": {
+        "DSH_MODEL_ID": "deepseek.v3.2",
+        "DSH_PREWARM": "0"
+      },
+      "round": 1,
+      "session_id": "fsprobe-4f8f1e20e8f94bfebfe0e417013a237d",
+      "sent_at": "2026-11-12T06:03:59.908040+00:00",
+      "error": "RuntimeClientError: An error occurred (RuntimeClientError) when calling the InvokeAgentRuntime operation (reached max retries: 0): Runtime initialization time exceeded. Please make sure that initialization completes in 120s."
+    },
+    {
+      "runtime": "dsh_diag_v2",
+      "platform_version": "V2",
+      "env": {
+        "DSH_MODEL_ID": "deepseek.v3.2",
+        "DSH_PREWARM": "0"
+      },
+      "round": 2,
+      "session_id": "fsprobe-e781278bbf4840c0b9c5dd366a10af2b",
+      "sent_at": "2026-11-12T06:06:54.669302+00:00",
+      "error": "RuntimeClientError: An error occurred (RuntimeClientError) when calling the InvokeAgentRuntime operation (reached max retries: 0): Runtime initialization time exceeded. Please make sure that initialization completes in 120s."
+    }
+  ]
+}

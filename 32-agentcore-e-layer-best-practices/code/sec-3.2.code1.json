@@ -1,0 +1,13 @@
+{
+  "authorizerConfiguration": {
+    "customJWTAuthorizer": {
+      "discoveryUrl": "https://<idp>/.well-known/openid-configuration",   // ①
+      "allowedClients": ["<client-id>"],                                  // ②
+      "allowedWorkloadConfiguration": {                                   // ③
+        "hostingEnvironments": [
+          { "arn": "arn:aws:bedrock-agentcore:<region>:<acct>:gateway/<gw-id>" }
+        ]
+      }
+    }
+  }
+}

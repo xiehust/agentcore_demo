@@ -1,0 +1,6 @@
+{ "Statement": [ {
+    "Sid": "DenyUserIdDelegation",
+    "Effect": "Deny",
+    "Action": "bedrock-agentcore:InvokeAgentRuntimeForUser",
+    "Resource": "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtime/*"
+} ] }

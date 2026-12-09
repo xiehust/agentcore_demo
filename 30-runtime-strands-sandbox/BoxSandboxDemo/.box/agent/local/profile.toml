@@ -40,3 +40,6 @@ workload_port = 8081
 # box, rather than with the Bedrock API key that @box/bedrock reads from AWS_BEARER_TOKEN_BEDROCK.
 [egress.bedrock]
 secret.ref = "aws://"
+
+[egress.github]
+destinations = ["api.github.com"]
