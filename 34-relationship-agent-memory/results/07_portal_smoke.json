@@ -1,0 +1,381 @@
+{
+ "started_at": "2026-12-09T08:38:28.179Z",
+ "base": "http://127.0.0.1:5734",
+ "checks": {
+  "0_page_and_status": {
+   "pass": true,
+   "http": 200,
+   "live": true,
+   "region": "us-west-2",
+   "graph_status": "AVAILABLE"
+  },
+  "1_write": {
+   "pass": true,
+   "input": {
+    "user": "carol",
+    "text": "陈晨这周转正了，我们几个请他吃了顿火锅。",
+    "occurred_at": "2026-12-09T06:00:00Z"
+   },
+   "runtime": {
+    "secs": 0.6,
+    "memory_event_id": "0000001796796000000#b2d2bd69",
+    "queued": true
+   },
+   "pipeline_secs": 23,
+   "polls": 3,
+   "episodes": [
+    4,
+    5
+   ],
+   "events": [
+    4,
+    5
+   ],
+   "new_relations": []
+  },
+  "2_ask": {
+   "pass": true,
+   "asks": [
+    {
+     "input": {
+      "user": "alice",
+      "question": "这周末想组个聚会，该叫谁？"
+     },
+     "secs": 13.87,
+     "as_of": "2026-12-09",
+     "intent": "recommend",
+     "matched": [],
+     "recall": [
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "王磊上周五离职了，去了字节。以后就不是同事了，不过我们还会约着周末打球。"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周六和公司的小王还有张伟一起打羽毛球，小王球技比我好多了。张伟是我大学同学，也是"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周末和小王、张伟又打了一场羽毛球，小王提到他现在在字节挺忙的"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周末和小王、张伟又打了场羽毛球，小王说他现在在字节挺忙的。"
+      },
+      {
+       "via": [
+        "bm25"
+       ],
+       "text": "（2025-05-17 起至今）张伟 是 我 的好友。张伟是我最好的朋友"
+      },
+      {
+       "via": [
+        "vector"
+       ],
+       "text": "我和某人（已删除）分手了，心情很差。张伟陪我喝了一晚上酒，开导了我很久。"
+      },
+      {
+       "via": [
+        "vector"
+       ],
+       "text": "张伟陪我喝了一晚上酒，开导了我很久"
+      },
+      {
+       "via": [
+        "vector"
+       ],
+       "text": "周六和小王、张伟一起打羽毛球，小王球技比我好很多"
+      }
+     ],
+     "expansion": {
+      "seeds": [
+       "张伟",
+       "王磊",
+       "王建国",
+       "我妈"
+      ],
+      "hop1": [
+       "我->张伟:classmate 2025-05-17~",
+       "我->张伟:close_friend 2025-05-17~",
+       "我->我妈:parent 2025-08-02~",
+       "我->王建国:colleague 2026-09-12~",
+       "我->王磊:colleague 2025-03-10~2026-03-13",
+       "我->王磊:former_colleague 2026-03-13~"
+      ],
+      "hop2": [
+       "张伟->陈静:spouse 2026-12-05~"
+      ]
+     },
+     "rerank": [
+      "张伟 0.8036",
+      "王磊 0.6793",
+      "王建国 0.3798",
+      "我妈 0.3232"
+     ],
+     "cache": {
+      "hit": 0,
+      "miss": 4
+     },
+     "timings": {
+      "understand": 1.32,
+      "resolve": 1.32,
+      "recall": 4.4,
+      "expand": 4.42,
+      "rerank": 4.42,
+      "answer": 13.87
+     },
+     "answer_head": "**建议优先邀请（按 score 排序）：**\n\n1. **张伟**（0.80）：大学同学，也是你最好的朋友，2025-05-17 至今一直有效。他最近一次和你聚是 2026-11-28 打羽毛球，2026-05-01 还陪你喝酒开导你。他的配偶是陈静（2026-12-05 起），可以问问要不要一起来，不过记忆里没有她"
+    },
+    {
+     "input": {
+      "user": "alice",
+      "question": "张伟的老婆最近怎么样了？"
+     },
+     "secs": 4.05,
+     "as_of": "2026-12-09",
+     "intent": "multi_hop",
+     "matched": [
+      {
+       "person_id": "p-343aefbaa6e5",
+       "mention": "张伟"
+      }
+     ],
+     "recall": [
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "张伟的老婆陈静怀孕了，下个月预产期，张伟最近天天加班攒奶粉钱。"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "张伟陪我喝了一晚上酒，开导了我很久"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周六和公司的小王还有张伟一起打羽毛球，小王球技比我好多了。张伟是我大学同学，也是"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周末和小王、张伟又打了场羽毛球，小王说他现在在字节挺忙的。"
+      },
+      {
+       "via": [
+        "vector",
+        "bm25"
+       ],
+       "text": "周六和小王、张伟一起打羽毛球，小王球技比我好很多"
+      },
+      {
+       "via": [
+        "bm25"
+       ],
+       "text": "（2025-05-17 起至今）张伟 是 我 的好友。张伟是我最好的朋友"
+      },
+      {
+       "via": [
+        "vector"
+       ],
+       "text": "我和某人（已删除）分手了，心情很差。张伟陪我喝了一晚上酒，开导了我很久。"
+      },
+      {
+       "via": [
+        "bm25"
+       ],
+       "text": "（2026-12-05 起至今）陈静 是 张伟 的配偶。陈静是张伟的老婆"
+      }
+     ],
+     "expansion": {
+      "seeds": [
+       "张伟"
+      ],
+      "hop1": [
+       "我->张伟:classmate 2025-05-17~",
+       "我->张伟:close_friend 2025-05-17~"
+      ],
+      "hop2": [
+       "张伟->陈静:spouse 2026-12-05~"
+      ]
+     },
+     "rerank": [
+      "张伟 0.8479",
+      "王磊 0.4988",
+      "王建国 0.3798",
+      "我妈 0.3232"
+     ],
+     "cache": {
+      "hit": 4,
+      "miss": 0
+     },
+     "timings": {
+      "understand": 1.94,
+      "resolve": 1.96,
+      "recall": 2.24,
+      "expand": 2.29,
+      "rerank": 2.29,
+      "answer": 4.05
+     },
+     "answer_head": "张伟的老婆是陈静（二人的配偶关系记录自 2026-12-05 起，至今有效）。\n\n据 2026-12-05 的记录，陈静怀孕了，预产期就在下个月。张伟最近天天加班，说是在攒奶粉钱。\n\n除此之外，记忆里没有关于陈静近况的其他信息，比如身体状况或产检情况，我无法再多说。"
+    }
+   ]
+  },
+  "3_graph": {
+   "pass": true,
+   "input": {
+    "user": "alice"
+   },
+   "persons": [
+    {
+     "name": "张伟",
+     "aliases": [
+      "张伟"
+     ],
+     "closeness": 0.6619,
+     "community": 1
+    },
+    {
+     "name": "我妈",
+     "aliases": [
+      "我妈"
+     ],
+     "closeness": 0.3712,
+     "community": 3
+    },
+    {
+     "name": "王建国",
+     "aliases": [
+      "老王",
+      "王建国",
+      "小王"
+     ],
+     "closeness": 0.4854,
+     "community": 5
+    },
+    {
+     "name": "王磊",
+     "aliases": [
+      "王磊",
+      "小王"
+     ],
+     "closeness": 0.3835,
+     "community": 1
+    },
+    {
+     "name": "陈静",
+     "aliases": [
+      "陈静"
+     ],
+     "closeness": 0,
+     "community": 1
+    }
+   ],
+   "alias_xiaowang_points_to": [
+    "王建国",
+    "王磊"
+   ],
+   "invalidated_edges": [
+    {
+     "edge": "我->王磊:colleague 2025-03-10~2026-03-13",
+     "invalidated_by": "r-48a3ba6137e5",
+     "invalidated_at": "2026-12-09T07:16:19Z"
+    }
+   ],
+   "relations": 7,
+   "carol_merge_logs": [
+    "小陈 -> p-74c6720aad54"
+   ]
+  },
+  "4_delete": {
+   "pass": true,
+   "input": {
+    "user": "carol",
+    "text": "今天在楼下遇到新搬来的邻居钱一鸣，聊了几句，他是做室内设计的。",
+    "person": "钱一鸣",
+    "person_id": "p-e92f70173e49"
+   },
+   "audit_id": "del-1796805580-743887db",
+   "execution_status": "SUCCEEDED",
+   "steps": [
+    "AuditStart",
+    "Verify",
+    "DeleteGraph",
+    "DeleteSearch",
+    "DeleteMemory",
+    "InvalidateCache",
+    "Recompute",
+    "AuditFinish"
+   ],
+   "before": {
+    "neptune_nodes_with_text": 4,
+    "neptune_person_node": 1,
+    "neptune_alias_lookup": 1,
+    "opensearch_docs_tagged": 4,
+    "opensearch_bm25_hits": 4,
+    "agentcore_person_records": 2,
+    "agentcore_raw_events_with_name": 1,
+    "cache_keys": 0
+   },
+   "after": {
+    "neptune_nodes_with_text": 0,
+    "neptune_person_node": 0,
+    "neptune_alias_lookup": 0,
+    "opensearch_docs_tagged": 0,
+    "opensearch_bm25_hits": 0,
+    "agentcore_person_records": 0,
+    "agentcore_raw_events_with_name": 0,
+    "cache_keys": 0
+   },
+   "audit": {
+    "audit_id": "del-1796805580-743887db",
+    "count_aliases_deleted": "1",
+    "count_cache_keys_deleted": "0",
+    "count_episodes_deleted": "1",
+    "count_episodes_redacted": "0",
+    "count_events_deleted": "1",
+    "count_events_redacted": "0",
+    "count_memory_events_deleted": "1",
+    "count_memory_records_deleted": "2",
+    "count_merge_logs_deleted": "0",
+    "count_person_nodes_deleted": "1",
+    "count_search_docs_deleted": "4",
+    "count_search_docs_redacted": "0",
+    "finished_at": "2026-12-09T08:39:46Z",
+    "person_id": "p-e92f70173e49",
+    "requested_by": "runtime-user:acme/carol",
+    "scope": "person",
+    "started_at": "2026-12-09T08:39:41Z",
+    "status": "SUCCEEDED",
+    "tenant": "acme",
+    "user": "carol"
+   },
+   "carol_persons_after": [
+    "王磊",
+    "陈晨"
+   ]
+  }
+ },
+ "finished_at": "2026-12-09T08:40:26.975Z",
+ "all_pass": true
+}

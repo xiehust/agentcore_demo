@@ -1,0 +1,117 @@
+{
+    "persons": [
+        {
+            "id": "p-6c56205bcf2f",
+            "name": "王磊",
+            "aliases": [
+                "王磊"
+            ],
+            "closeness": 0.2251,
+            "pagerank": 0.134322,
+            "community": 3,
+            "needs_confirmation": false
+        },
+        {
+            "id": "p-74c6720aad54",
+            "name": "陈晨",
+            "aliases": [
+                "陈晨",
+                "小陈"
+            ],
+            "closeness": 0.4731,
+            "pagerank": 0.0,
+            "community": null,
+            "needs_confirmation": false
+        }
+    ],
+    "relations": [
+        {
+            "from_name": "我",
+            "type": "colleague",
+            "to_name": "王磊",
+            "valid_from": "2026-06-01",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:02Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-101428c60690",
+            "source_episode": "ep-80545e6ed8161215",
+            "mentions": 1,
+            "fact": "王磊是我的同事，担任产品经理"
+        },
+        {
+            "from_name": "我",
+            "type": "colleague",
+            "to_name": "陈晨",
+            "valid_from": "2026-07-08",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:26:47Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-26cb46eb4d01",
+            "source_episode": "ep-332baa020d78b7bd",
+            "mentions": 1,
+            "fact": "陈晨是我们组新来的实习生"
+        }
+    ],
+    "possibly_same": [],
+    "merge_logs": [
+        {
+            "id": "ml-705afdda9699",
+            "kept": "p-74c6720aad54",
+            "dropped": "p-9a413a7cd409",
+            "dropped_name": "小陈",
+            "reason": "消息明确说帮忙修电脑的小陈就是陈晨，所以小陈(p-9a413a7cd409)和陈晨(p-74c6720aad54)是同一个人。保留信息更完整的陈晨。",
+            "confidence": 0.9,
+            "moved_edges": "",
+            "at": "2026-12-09T07:27:26Z"
+        }
+    ],
+    "node_counts": [
+        {
+            "labels": [
+                "Alias"
+            ],
+            "n": 3
+        },
+        {
+            "labels": [
+                "Episode"
+            ],
+            "n": 4
+        },
+        {
+            "labels": [
+                "Contact",
+                "Person"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Person",
+                "Self"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Person",
+                "Contact"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Event"
+            ],
+            "n": 4
+        },
+        {
+            "labels": [
+                "MergeLog"
+            ],
+            "n": 1
+        }
+    ]
+}

@@ -1,0 +1,71 @@
+{
+ "tenant": "globex",
+ "user": "bob",
+ "action": "ask",
+ "secs": 2.16,
+ "answer": "没有关于李娜的相关记忆。记忆上下文里只有王磊（你的表哥，2026-10-03 起为亲戚关系），没有出现李娜，所以我无法判断你和她是什么关系。如果你能补充一些她的信息，我可以帮你记录和梳理。",
+ "understanding": {
+  "mentions": [
+   "李娜"
+  ],
+  "as_of": "",
+  "intent": "relation",
+  "search_query": "我 李娜 关系",
+  "_usage": {
+   "in": 594,
+   "out": 130
+  }
+ },
+ "as_of": "2026-12-09",
+ "matched": [],
+ "ranked_people": [
+  {
+   "name": "王磊",
+   "score": 0.7475,
+   "closeness": 0.4388,
+   "pagerank": 0.1252401,
+   "community": 5,
+   "matched": false,
+   "valid": [
+    "亲戚"
+   ],
+   "past": []
+  }
+ ],
+ "evidence": [
+  {
+   "text": "王磊是我表哥，国庆节我们一起去千岛湖钓鱼了。",
+   "when": "2026-10-03T06:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "（2026-10-03 起至今）王磊 是 我 的亲戚。王磊是我的表哥",
+   "when": "2026-10-03",
+   "via": [
+    "bm25"
+   ]
+  },
+  {
+   "text": "国庆节和表哥王磊一起去千岛湖钓鱼",
+   "when": "2026-10-03",
+   "via": [
+    "vector"
+   ]
+  }
+ ],
+ "agentcore_memory": {},
+ "cache": {
+  "hit": 1,
+  "miss": 0
+ },
+ "timings": {
+  "understand": 0.86,
+  "resolve": 1.05,
+  "recall": 1.3,
+  "expand": 1.32,
+  "rerank": 1.32,
+  "answer": 2.16
+ }
+}

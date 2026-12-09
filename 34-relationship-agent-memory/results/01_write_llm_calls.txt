@@ -1,0 +1,24 @@
+llm record_people us.anthropic.claude-sonnet-5-5 in=1962 out=299 1.8s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1979 out=761 4.7s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1952 out=274 1.6s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1491 out=246 1.7s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1957 out=297 1.8s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1959 out=304 1.8s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1954 out=288 1.7s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1964 out=438 3.0s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1428 out=185 1.4s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1964 out=392 2.1s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1884 out=248 1.6s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1963 out=236 1.4s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1453 out=212 1.9s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1961 out=554 3.9s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1896 out=504 3.8s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1968 out=284 1.7s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1582 out=376 2.9s
+llm record_people us.anthropic.claude-sonnet-5-5 in=1953 out=400 2.7s
+llm resolve_entities us.anthropic.claude-sonnet-5-5 in=1364 out=188 1.4s
+
+# summary
+record_people: calls=12 input_tokens=23536 output_tokens=4527 avg_secs=2.3
+resolve_entities: calls=7 input_tokens=11098 output_tokens=1959 avg_secs=2.1
+total for 12 messages: calls=19 input_tokens=34634 output_tokens=6486

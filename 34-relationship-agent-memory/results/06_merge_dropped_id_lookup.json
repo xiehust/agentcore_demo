@@ -1,0 +1,71 @@
+{
+    "name": "小陈",
+    "person_id": "p-9a413a7cd409",
+    "neptune": {
+        "alias_lookup": [
+            "p-74c6720aad54"
+        ],
+        "nodes_with_text": [
+            {
+                "labels": [
+                    "Alias"
+                ],
+                "id": "al-4722daf390b5264a"
+            },
+            {
+                "labels": [
+                    "Event"
+                ],
+                "id": "ev-9517211ed64e32b9-0"
+            },
+            {
+                "labels": [
+                    "Event"
+                ],
+                "id": "ev-bcdd2f2bea26bf21-0"
+            },
+            {
+                "labels": [
+                    "Episode"
+                ],
+                "id": "ep-9517211ed64e32b9"
+            },
+            {
+                "labels": [
+                    "Episode"
+                ],
+                "id": "ep-bcdd2f2bea26bf21"
+            }
+        ],
+        "relation_facts": [],
+        "person_node": []
+    },
+    "opensearch": {
+        "bm25_hits_containing_name": [
+            {
+                "doc_type": "episode",
+                "ref_id": "ep-bcdd2f2bea26bf21",
+                "text": "原来上次帮我修电脑的小陈就是陈晨！她说以前在IT部门实习过。"
+            },
+            {
+                "doc_type": "event",
+                "ref_id": "ev-bcdd2f2bea26bf21-0",
+                "text": "陈晨（小陈）上次帮我修了电脑"
+            },
+            {
+                "doc_type": "person",
+                "ref_id": "p-74c6720aad54",
+                "text": "陈晨；别名：陈晨、小陈；与我的关系：同事；我们组新来的实习生，人很机灵"
+            }
+        ],
+        "docs_tagged_person_id": []
+    },
+    "agentcore": {
+        "records_in_person_namespace": 0,
+        "records_in_user_namespace_containing_name": 2,
+        "retrieve_with_person_id_filter": 0,
+        "raw_events_total": 4,
+        "raw_events_containing_name": 2
+    },
+    "cache_keys": []
+}

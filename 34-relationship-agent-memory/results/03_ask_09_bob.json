@@ -1,0 +1,83 @@
+{
+ "tenant": "globex",
+ "user": "bob",
+ "action": "ask",
+ "secs": 4.0,
+ "answer": "王磊是你的表哥，属于亲戚关系。这层关系的记录从 2026-10-03 开始，截至 2026-12-09 仍然有效，没有失效或变化的记录。\n\n最近一次相关的事件是在 2026-10-03 国庆节，你和他一起去千岛湖钓鱼。",
+ "understanding": {
+  "mentions": [
+   "王磊"
+  ],
+  "as_of": "",
+  "intent": "other",
+  "search_query": "王磊 身份 简介",
+  "_usage": {
+   "in": 590,
+   "out": 130
+  }
+ },
+ "as_of": "2026-12-09",
+ "matched": [
+  {
+   "person_id": "p-700d36e65759",
+   "mention": "王磊"
+  }
+ ],
+ "ranked_people": [
+  {
+   "name": "王磊",
+   "score": 0.7475,
+   "closeness": 0.4388,
+   "pagerank": 0.1252401,
+   "community": 5,
+   "matched": true,
+   "valid": [
+    "亲戚"
+   ],
+   "past": []
+  }
+ ],
+ "evidence": [
+  {
+   "text": "王磊是我表哥，国庆节我们一起去千岛湖钓鱼了。",
+   "when": "2026-10-03T06:00:00Z",
+   "via": [
+    "vector",
+    "bm25"
+   ]
+  },
+  {
+   "text": "国庆节和表哥王磊一起去千岛湖钓鱼",
+   "when": "2026-10-03",
+   "via": [
+    "vector",
+    "bm25"
+   ]
+  },
+  {
+   "text": "（2026-10-03 起至今）王磊 是 我 的亲戚。王磊是我的表哥",
+   "when": "2026-10-03",
+   "via": [
+    "bm25"
+   ]
+  }
+ ],
+ "agentcore_memory": {
+  "王磊": [
+   "（2026-10-03 起至今）王磊 是 我 的亲戚。王磊是我的表哥",
+   "（2026-10-03）国庆节和表哥王磊一起去千岛湖钓鱼"
+  ]
+ },
+ "cache": {
+  "hit": 0,
+  "miss": 1
+ },
+ "timings": {
+  "understand": 0.85,
+  "resolve": 1.12,
+  "recall": 2.12,
+  "expand": 2.15,
+  "rerank": 2.15,
+  "answer": 4.0
+ }
+}

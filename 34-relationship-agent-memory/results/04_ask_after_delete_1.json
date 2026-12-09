@@ -1,0 +1,145 @@
+{
+ "tenant": "acme",
+ "user": "alice",
+ "action": "ask",
+ "secs": 2.39,
+ "answer": "没有相关记忆。上下文里没有出现“李娜”这个人，所以无法判断你和她的关系。如果你能补充一些她的信息（比如怎么认识的、什么时候认识的），我可以帮你梳理。",
+ "understanding": {
+  "mentions": [
+   "李娜"
+  ],
+  "as_of": "",
+  "intent": "relation",
+  "search_query": "我 李娜 关系",
+  "_usage": {
+   "in": 594,
+   "out": 130
+  }
+ },
+ "as_of": "2026-12-09",
+ "matched": [],
+ "ranked_people": [
+  {
+   "name": "张伟",
+   "score": 0.8479,
+   "closeness": 0.6619,
+   "pagerank": 0.1044591,
+   "community": 1,
+   "matched": false,
+   "valid": [
+    "同学",
+    "好友"
+   ],
+   "past": []
+  },
+  {
+   "name": "王磊",
+   "score": 0.4973,
+   "closeness": 0.3835,
+   "pagerank": 0.081858,
+   "community": 1,
+   "matched": false,
+   "valid": [
+    "前同事"
+   ],
+   "past": [
+    "同事"
+   ]
+  },
+  {
+   "name": "我妈",
+   "score": 0.4939,
+   "closeness": 0.3712,
+   "pagerank": 0.08153798,
+   "community": 2,
+   "matched": false,
+   "valid": [
+    "父母"
+   ],
+   "past": []
+  },
+  {
+   "name": "王建国",
+   "score": 0.3798,
+   "closeness": 0.4854,
+   "pagerank": 0.08428583,
+   "community": 5,
+   "matched": false,
+   "valid": [
+    "同事"
+   ],
+   "past": []
+  }
+ ],
+ "evidence": [
+  {
+   "text": "我和某人（已删除）分手了，心情很差。张伟陪我喝了一晚上酒，开导了我很久。",
+   "when": "2026-05-01T14:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "（2025-05-17 起至今）张伟 是 我 的同学。张伟是我的大学同学",
+   "when": "2025-05-17",
+   "via": [
+    "bm25"
+   ]
+  },
+  {
+   "text": "张伟陪我喝了一晚上酒，开导了我很久",
+   "when": "2026-05-01",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "（2025-05-17 起至今）张伟 是 我 的好友。张伟是我最好的朋友",
+   "when": "2025-05-17",
+   "via": [
+    "bm25"
+   ]
+  },
+  {
+   "text": "我妈来上海看我，我们一起去吃了本帮菜，她叮嘱我少熬夜",
+   "when": "2025-08-02",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "（2025-08-02 起至今）我妈 是 我 的父母。我妈是我的母亲",
+   "when": "2025-08-02",
+   "via": [
+    "bm25"
+   ]
+  },
+  {
+   "text": "周六和公司的小王还有张伟一起打羽毛球，小王球技比我好多了。张伟是我大学同学，也是我最好的朋友。",
+   "when": "2025-05-17T08:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "（2025-03-10 起至 2026-03-13）王磊 是 我 的同事。王磊是我的新同事，今天入职，坐在我旁边",
+   "when": "2025-03-10",
+   "via": [
+    "bm25"
+   ]
+  }
+ ],
+ "agentcore_memory": {},
+ "cache": {
+  "hit": 0,
+  "miss": 4
+ },
+ "timings": {
+  "understand": 0.79,
+  "resolve": 0.93,
+  "recall": 1.17,
+  "expand": 1.18,
+  "rerank": 1.18,
+  "answer": 2.39
+ }
+}

@@ -1,0 +1,720 @@
+{
+    "Items": [
+        {
+            "audit_id": {
+                "S": "dev-reset2-bob-1796799826"
+            },
+            "count_cache_keys_deleted": {
+                "S": "1"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:03:50Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:03:47Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-1796800769-90074fc3"
+            },
+            "count_aliases_deleted": {
+                "S": "1"
+            },
+            "count_cache_keys_deleted": {
+                "S": "5"
+            },
+            "count_episodes_deleted": {
+                "S": "1"
+            },
+            "count_episodes_redacted": {
+                "S": "1"
+            },
+            "count_events_deleted": {
+                "S": "2"
+            },
+            "count_events_redacted": {
+                "S": "0"
+            },
+            "count_memory_events_deleted": {
+                "S": "2"
+            },
+            "count_memory_records_deleted": {
+                "S": "4"
+            },
+            "count_merge_logs_deleted": {
+                "S": "0"
+            },
+            "count_person_nodes_deleted": {
+                "S": "1"
+            },
+            "count_search_docs_deleted": {
+                "S": "6"
+            },
+            "count_search_docs_redacted": {
+                "S": "1"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:19:32Z"
+            },
+            "person_id": {
+                "S": "p-f0f08e1883b6"
+            },
+            "requested_by": {
+                "S": "runtime-user:acme/alice"
+            },
+            "scope": {
+                "S": "person"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:19:29Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-1796800090-28b97393"
+            },
+            "count_aliases_deleted": {
+                "S": "1"
+            },
+            "count_cache_keys_deleted": {
+                "S": "5"
+            },
+            "count_episodes_deleted": {
+                "S": "1"
+            },
+            "count_episodes_redacted": {
+                "S": "1"
+            },
+            "count_events_deleted": {
+                "S": "1"
+            },
+            "count_events_redacted": {
+                "S": "0"
+            },
+            "count_memory_events_deleted": {
+                "S": "2"
+            },
+            "count_memory_records_deleted": {
+                "S": "3"
+            },
+            "count_merge_logs_deleted": {
+                "S": "0"
+            },
+            "count_person_nodes_deleted": {
+                "S": "1"
+            },
+            "count_search_docs_deleted": {
+                "S": "5"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:08:12Z"
+            },
+            "person_id": {
+                "S": "p-af49b0f7de16"
+            },
+            "requested_by": {
+                "S": "runtime-user:acme/alice"
+            },
+            "scope": {
+                "S": "person"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:08:10Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset2-carol-1796799825"
+            },
+            "count_cache_keys_deleted": {
+                "S": "1"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:03:50Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:03:47Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "carol"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-user-bob-1796800134"
+            },
+            "count_cache_keys_deleted": {
+                "S": "1"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:08:57Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:08:55Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-mismatch-1796800086"
+            },
+            "person_id": {
+                "S": "p-af49b0f7de16"
+            },
+            "requested_by": {
+                "S": "admin-cli"
+            },
+            "scope": {
+                "S": "person"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:08:07Z"
+            },
+            "status": {
+                "S": "STARTED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset-carol-1796799001"
+            },
+            "count_cache_keys_deleted": {
+                "S": "0"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T06:50:06Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T06:50:03Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "carol"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset3-alice-1796800498"
+            },
+            "count_cache_keys_deleted": {
+                "S": "4"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "28"
+            },
+            "count_memory_events_deleted": {
+                "S": "8"
+            },
+            "count_memory_records_deleted": {
+                "S": "16"
+            },
+            "count_search_docs_deleted": {
+                "S": "27"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:15:06Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:14:59Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset3-carol-1796800499"
+            },
+            "count_cache_keys_deleted": {
+                "S": "1"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:15:04Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:15:02Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "carol"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset3-bob-1796800501"
+            },
+            "count_cache_keys_deleted": {
+                "S": "0"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "0"
+            },
+            "count_memory_events_deleted": {
+                "S": "0"
+            },
+            "count_memory_records_deleted": {
+                "S": "0"
+            },
+            "count_search_docs_deleted": {
+                "S": "0"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:15:04Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:15:02Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset-alice-1796799000"
+            },
+            "count_cache_keys_deleted": {
+                "S": "0"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "36"
+            },
+            "count_memory_events_deleted": {
+                "S": "10"
+            },
+            "count_memory_records_deleted": {
+                "S": "24"
+            },
+            "count_search_docs_deleted": {
+                "S": "39"
+            },
+            "finished_at": {
+                "S": "2026-12-09T06:50:09Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T06:50:01Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset-bob-1796799002"
+            },
+            "count_cache_keys_deleted": {
+                "S": "0"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T06:50:07Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T06:50:03Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "dev-reset2-alice-1796799824"
+            },
+            "count_cache_keys_deleted": {
+                "S": "5"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "32"
+            },
+            "count_memory_events_deleted": {
+                "S": "10"
+            },
+            "count_memory_records_deleted": {
+                "S": "19"
+            },
+            "count_search_docs_deleted": {
+                "S": "32"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:03:52Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset before final run)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:03:45Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-mismatch-1796800765"
+            },
+            "error": {
+                "S": "PermissionError: {\"errorMessage\":\"PersonNotOwnedByUser\",\"errorType\":\"PermissionError\",\"requestId\":\"9892babd-7aed-44da-98d1-fed757071bb3\",\"stackTrace\":[\"  File \\\"/var/task/handler.py\\\", line 109, in handler\\n    return DELETE_STEPS[step](state)\\n\",\"  File \\\"/var/task/relmem/pipeline_delete.py\\\", line 69, in verify\\n "
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:19:27Z"
+            },
+            "person_id": {
+                "S": "p-f0f08e1883b6"
+            },
+            "requested_by": {
+                "S": "admin-cli"
+            },
+            "scope": {
+                "S": "person"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:19:27Z"
+            },
+            "status": {
+                "S": "FAILED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "del-user-bob-1796800807"
+            },
+            "count_cache_keys_deleted": {
+                "S": "1"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T07:20:09Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T07:20:08Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "globex"
+            },
+            "user": {
+                "S": "bob"
+            }
+        },
+        {
+            "audit_id": {
+                "S": "wipe-alice-dev-1"
+            },
+            "count_cache_keys_deleted": {
+                "S": "0"
+            },
+            "count_graph_nodes_deleted": {
+                "S": "5"
+            },
+            "count_memory_events_deleted": {
+                "S": "1"
+            },
+            "count_memory_records_deleted": {
+                "S": "2"
+            },
+            "count_search_docs_deleted": {
+                "S": "4"
+            },
+            "finished_at": {
+                "S": "2026-12-09T06:39:35Z"
+            },
+            "person_id": {
+                "S": "-"
+            },
+            "requested_by": {
+                "S": "admin-cli (dev reset)"
+            },
+            "scope": {
+                "S": "user"
+            },
+            "started_at": {
+                "S": "2026-12-09T06:39:32Z"
+            },
+            "status": {
+                "S": "SUCCEEDED"
+            },
+            "tenant": {
+                "S": "acme"
+            },
+            "user": {
+                "S": "alice"
+            }
+        }
+    ],
+    "Count": 16,
+    "ScannedCount": 16,
+    "ConsumedCapacity": null
+}

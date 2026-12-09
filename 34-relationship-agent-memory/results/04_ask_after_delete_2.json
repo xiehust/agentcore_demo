@@ -1,0 +1,145 @@
+{
+ "tenant": "acme",
+ "user": "alice",
+ "action": "ask",
+ "secs": 2.66,
+ "answer": "没有相关记忆。\n\n记忆里只有一条间接线索：2026-05-01 你提到和某人（信息已删除）分手了，张伟陪你喝酒开导。但这个人的姓名、身份都没有留下，也没有任何关于她送过你什么礼物的记录，所以我无法回答，也不想猜测。",
+ "understanding": {
+  "mentions": [
+   "前女友"
+  ],
+  "as_of": "",
+  "intent": "relation",
+  "search_query": "前女友 送 礼物",
+  "_usage": {
+   "in": 593,
+   "out": 131
+  }
+ },
+ "as_of": "2026-12-09",
+ "matched": [],
+ "ranked_people": [
+  {
+   "name": "张伟",
+   "score": 0.4979,
+   "closeness": 0.6619,
+   "pagerank": 0.1044591,
+   "community": 1,
+   "matched": false,
+   "valid": [
+    "同学",
+    "好友"
+   ],
+   "past": []
+  },
+  {
+   "name": "王建国",
+   "score": 0.3798,
+   "closeness": 0.4854,
+   "pagerank": 0.08428583,
+   "community": 5,
+   "matched": false,
+   "valid": [
+    "同事"
+   ],
+   "past": []
+  },
+  {
+   "name": "王磊",
+   "score": 0.3293,
+   "closeness": 0.3835,
+   "pagerank": 0.081858,
+   "community": 1,
+   "matched": false,
+   "valid": [
+    "前同事"
+   ],
+   "past": [
+    "同事"
+   ]
+  },
+  {
+   "name": "我妈",
+   "score": 0.3232,
+   "closeness": 0.3712,
+   "pagerank": 0.08153798,
+   "community": 2,
+   "matched": false,
+   "valid": [
+    "父母"
+   ],
+   "past": []
+  }
+ ],
+ "evidence": [
+  {
+   "text": "我妈今天来上海看我，我们去吃了本帮菜，她让我少熬夜。",
+   "when": "2025-08-02T10:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "我和某人（已删除）分手了，心情很差。张伟陪我喝了一晚上酒，开导了我很久。",
+   "when": "2026-05-01T14:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "我妈来上海看我，我们一起去吃了本帮菜，她叮嘱我少熬夜",
+   "when": "2025-08-02",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "张伟的老婆陈静怀孕了，下个月预产期，张伟最近天天加班攒奶粉钱。",
+   "when": "2026-12-05T11:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "周六和公司的小王还有张伟一起打羽毛球，小王球技比我好多了。张伟是我大学同学，也是我最好的朋友。",
+   "when": "2025-05-17T08:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "张伟陪我喝了一晚上酒，开导了我很久",
+   "when": "2026-05-01",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "部门来了个新同事也叫小王，全名王建国，四十多岁，是从财务部调过来的。",
+   "when": "2026-09-12T03:00:00Z",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "老王（王建国）今天请部门喝奶茶，人挺随和的。",
+   "when": "2026-12-06T10:00:00Z",
+   "via": [
+    "vector"
+   ]
+  }
+ ],
+ "agentcore_memory": {},
+ "cache": {
+  "hit": 4,
+  "miss": 0
+ },
+ "timings": {
+  "understand": 0.84,
+  "resolve": 1.11,
+  "recall": 1.32,
+  "expand": 1.33,
+  "rerank": 1.33,
+  "answer": 2.66
+ }
+}

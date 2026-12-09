@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以人物关系为核心的 Agent Memory · AWS 参考实现讲解</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <h1>以人物关系为核心的<br>Agent Memory</h1>
+  <p class="sub">在 AWS 上跑通一套"记得住身边的人"的记忆系统<br>Amazon Bedrock AgentCore · Amazon Neptune Analytics · Amazon OpenSearch Serverless</p>
+  <div class="meta">agentcore_demo / 34-relationship-agent-memory · 2026-12 · 参考《以人物关系为核心的 Agent Memory 方案调研》</div>
+  <aside class="notes">
+    这是一个 demo：把调研报告第六节的 AWS 参考架构实际部署一遍，用合成对话跑通写入、提问、删除三条链路。
+    每个环节按"要解决什么问题、有哪些方案、为什么选它"来讲，最后回到开头的需求，说清楚适合和不适合哪些场景。所有数字都来自 results/ 目录的实跑结果。
+  </aside>
+</section>
+
+<!-- 2 需求 -->
+<section class="slide">
+  <h2>社交记忆的中心是"身边的人"</h2>
+  <p class="sub">通用记忆围绕用户本人；社交 App 至少还要多解决四个问题，也就是本 demo 的需求</p>
+  <div class="body">
+    <div class="cols c4 grow">
+      <div class="card accent"><h3>R1 关系会变</h3><p>同事变前同事、恋人变前任。要同时回答"现在是什么"和"以前是什么"。</p><p class="small muted" style="margin-top:12px">问法："我和 B 的关系怎么变了？"</p></div>
+      <div class="card blue"><h3>R2 多方视角</h3><p>"A 认为 B 不靠谱"是 A 的看法，不是 B 的事实。每条信息都要记下是谁说的。</p><p class="small muted" style="margin-top:12px">问法："这是谁告诉我的？"</p></div>
+      <div class="card green"><h3>R3 称谓与同名</h3><p>"我妈"取决于说话人，"小王"可能是两个人。实体解析错一次，后面的推理全错。</p><p class="small muted" style="margin-top:12px">问法："小王最近在忙什么？"</p></div>
+      <div class="card red"><h3>R4 第三方隐私</h3><p>聊天里提到的朋友，并没有授权平台处理他的信息。数据隔离和删除要从架构上保证。</p><p class="small muted" style="margin-top:12px">问法："忘掉李娜。"</p></div>
+    </div>
+    <p class="small muted" style="margin:0">另加一个工程需求 <b>R5</b>：写入不能拖慢对话，读取要在一轮对话内返回。</p>
+  </div>
+  <aside class="notes">
+    这四个问题来自报告第二节。后面每个设计决策都围绕 R1 到 R4 展开，最后一页逐条对照。R5 是我加的工程约束：抽取要调 LLM，不能放在对话的同步路径上。
+  </aside>
+</section>
+
+<!-- 3 四个维度 -->
+<section class="slide">
+  <h2>"向量库 + 图库"只解决了一半</h2>
+  <p class="sub">图结构个性化记忆综述把问题分成四个维度；常见方案只覆盖表示和检索</p>
+  <div class="body">
+    <svg viewBox="0 0 1420 420" width="100%" height="420">
+      <g>
+        <rect x="20" y="40" width="320" height="220" rx="12" class="box store"/>
+        <text x="180" y="100" text-anchor="middle" class="t1" style="font-size:30px">表示</text>
+        <text x="180" y="145" text-anchor="middle" class="t2" style="font-size:19px">人物、事件、关系类型</text>
+        <text x="180" y="175" text-anchor="middle" class="t2" style="font-size:19px">别名、来源、可见性</text>
+        <text x="180" y="230" text-anchor="middle" style="font-size:18px;fill:#1d8a4e;font-weight:700">向量库 + 图库 已覆盖</text>
+      </g>
+      <g>
+        <rect x="370" y="40" width="320" height="220" rx="12" fill="#fff8ec" stroke="#ff9900" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="530" y="100" text-anchor="middle" class="t1" style="font-size:30px">演化</text>
+        <text x="530" y="145" text-anchor="middle" class="t2" style="font-size:19px">关系生效 / 失效</text>
+        <text x="530" y="175" text-anchor="middle" class="t2" style="font-size:19px">强度衰减、合并、删除</text>
+        <text x="530" y="230" text-anchor="middle" style="font-size:18px;fill:#c8372d;font-weight:700">空白，本 demo 重点</text>
+      </g>
+      <g>
+        <rect x="720" y="40" width="320" height="220" rx="12" class="box store"/>
+        <text x="880" y="100" text-anchor="middle" class="t1" style="font-size:30px">检索</text>
+        <text x="880" y="145" text-anchor="middle" class="t2" style="font-size:19px">混合召回、多跳遍历</text>
+        <text x="880" y="175" text-anchor="middle" class="t2" style="font-size:19px">按时间点有效性重排</text>
+        <text x="880" y="230" text-anchor="middle" style="font-size:18px;fill:#1d8a4e;font-weight:700">已覆盖，需补时间</text>
+      </g>
+      <g>
+        <rect x="1070" y="40" width="320" height="220" rx="12" fill="#f3f6f9" stroke="#9aa9b9" stroke-width="2" stroke-dasharray="8 5"/>
+        <text x="1230" y="100" text-anchor="middle" class="t1" style="font-size:30px">评测</text>
+        <text x="1230" y="145" text-anchor="middle" class="t2" style="font-size:19px">自有问答集</text>
+        <text x="1230" y="175" text-anchor="middle" class="t2" style="font-size:19px">多跳、时间线、消歧、删除</text>
+        <text x="1230" y="230" text-anchor="middle" style="font-size:18px;fill:#a26300;font-weight:700">空白，PoC 下一步</text>
+      </g>
+      <text x="710" y="330" text-anchor="middle" style="font-size:24px;fill:#16202b">报告结论：在"向量库 + Neptune"之上补齐<tspan font-weight="700" fill="#ff9900">时间、视角和演化</tspan></text>
+      <text x="710" y="372" text-anchor="middle" style="font-size:19px;fill:#5b6b7c">厂商自报的基准对不上（同一框架自报 93.4%，第三方复测只有 32.4%），最终还得用客户自己的人际关系问答集来测</text>
+    </svg>
+  </div>
+  <aside class="notes">
+    用这张图跟客户讲差距最直观。向量库加图库只解决表示和检索。演化是本 demo 的重点：双时间轴、失效、合并、级联删除。评测不在本 demo 范围，放到 PoC 下一步做。
+  </aside>
+</section>
+
+<!-- 4 学术路线 -->
+<section class="slide">
+  <h2>学术研究：五条可借鉴的路线</h2>
+  <p class="sub tight">每条路线各解决一部分，单用哪条都不够；<span class="pill ok" style="font-size:17px">本 demo 采用</span>只标与 src/ 实现一致的部分</p>
+  <div class="body" style="gap:9px">
+    <div class="routes-h"><span>路线 · 代表工作</span><span>机制</span><span>对本场景的价值</span><span>局限 / 怎么组合</span></div>
+    <div class="route pick">
+      <div class="rn"><b>1 时序知识图谱</b><span>Zep / Graphiti [6]</span><span class="pill ok">本 demo 采用：失效机制</span></div>
+      <p>对话增量构建成带时间维度的知识图谱，保留历史关系</p>
+      <p>新旧事实矛盾时，旧事实标记失效而非删除，最贴合人际关系的变化</p>
+      <p>Graphiti 只是引擎，接入、租户隔离、权限要自己做</p>
+    </div>
+    <div class="route pick">
+      <div class="rn"><b>4 联想式多跳检索</b><span>HippoRAG [25]</span><span class="pill ok">本 demo 采用：多跳扩展</span></div>
+      <p>LLM + 知识图谱 + 个性化 PageRank 做多跳联想检索</p>
+      <p>以提到的人物为种子，适合答"我同事的老婆喜欢什么"</p>
+      <p>没有时间和冲突处理，要和路线 1 组合</p>
+    </div>
+    <div class="route pick">
+      <div class="rn"><b>5 说话人中心的多方记忆</b><span>双轨记忆 [26]、Memoria [27]</span><span class="pill ok">本 demo 采用：边权重</span></div>
+      <p>按人、按群体双轨组织记忆；Memoria 用带权图谱刻画特质</p>
+      <p>通用记忆在多方对话里会丢掉人与群体的关系，双轨贴合群聊、圈子</p>
+      <p>边权重可迁移到关系强度</p>
+    </div>
+    <div class="alt-h">未采用，可作补充</div>
+    <div class="routes-alt">
+      <div class="route-alt">
+        <div class="ra-t"><b>2 时间编码进向量空间</b><span>RoMem [21]</span></div>
+        <p>时间编码成向量相位旋转，过时事实不删也会排到后面</p>
+        <p class="muted">可补充显式失效标记；可解释性弱于显式边</p>
+      </div>
+      <div class="route-alt">
+        <div class="ra-t"><b>3 记忆演化与反思</b><span>A-MEM [22]、Generative Agents [23]、HeLa-Mem</span></div>
+        <p>定期反思，把零散互动提炼成"对某人的整体印象"</p>
+        <p class="muted">第三方在 LoCoMo 上复测 A-MEM，分数偏低 [24]</p>
+      </div>
+    </div>
+    <p class="xs muted" style="margin:0">编号对应《以人物关系为核心的 Agent Memory 方案调研》参考文献。2026 年下半年的工作（说话人双轨记忆等）目前没查到被会议录用，给客户引用时注明是预印本。</p>
+  </div>
+  <aside class="notes">
+    <p><b>路线 1：时序知识图谱（Zep / Graphiti）</b><br>Zep 把对话持续增量地构建为带时间维度的知识图谱，核心引擎 Graphiti 能合并非结构化对话和结构化业务数据，并保留历史关系 [6]。新事实与旧事实矛盾时，旧事实被标记失效而非删除。这一点与人际关系的变化方式一致，是本场景最直接可用的机制。</p>
+    <p><b>路线 2：时间编码进向量空间（RoMem）</b><br>RoMem 把时间编码为复数向量空间中的连续相位旋转，过时事实会被转出相位，不用删除也会排在正确事实之后 [21]。它还会区分易变关系和持久关系，可以作为显式失效标记的补充；缺点是可解释性弱于显式边。</p>
+    <p><b>路线 3：记忆演化与反思（A-MEM、Generative Agents、HeLa-Mem）</b><br>A-MEM 借鉴卡片盒笔记法，新记忆写入时会反过来更新旧记忆的上下文描述 [22]。Generative Agents 通过"记忆流 + 反思 + 规划"让智能体形成对他人的看法 [23]。对社交 App 来说，可借鉴的是定期反思任务：把零散互动提炼成"用户对某人的整体印象"和"关系阶段判断"这类高层记忆。需要注意，第三方在 LoCoMo 上复测 A-MEM 的分数偏低 [24]。</p>
+    <p><b>路线 4：联想式多跳检索（HippoRAG）</b><br>HippoRAG 组合 LLM、知识图谱和个性化 PageRank，实现多跳联想检索 [25]。以查询中的人物为种子节点做个性化 PageRank，适合回答"我同事的老婆喜欢什么"这类问题。它本身没有时间和冲突处理，需要与路线 1 组合。</p>
+    <p><b>路线 5：以说话人为中心的多方记忆</b><br>说话人中心双轨记忆的研究指出，通用记忆系统在多方对话中会丢失人与群体的关系，难以整合分散在成员、群组和时间上的线索 [26]。它采用按人和按群体两条轨道分别组织记忆，与社交 App 的群聊、圈子场景最相关。另外，Memoria 用带权重的知识图谱刻画用户特质和偏好 [27]，边权重的思路可以迁移到关系强度上。</p>
+    <p><b>本 demo 落地到哪：</b>路线 1 对应 RELATION 边的 valid_from / valid_to，同一互斥组的新关系会关掉旧边（ontology.py、pipeline_write.py）。路线 4 只借了多跳扩展的思路：从命中的人物扩 2 跳，再用 Neptune Analytics 带权 PageRank 参与重排；这个 PageRank 是全图跑的，不是以查询人物为种子的个性化 PageRank（algorithms.py、pipeline_read.py）。路线 5 借的是边权重：RELATION 边的 weight 取派生出来的亲密度，按 90 天半衰期衰减（pipeline_write.py 的 recompute_closeness）。路线 2、3 没有实现。</p>
+  </aside>
+</section>
+
+<!-- 5 框架对比 -->
+<section class="slide">
+  <h2>框架对比：谁能表达"前任"和"上司"</h2>
+  <p class="sub">要回答的问题：用哪个框架做人物关系记忆的底座，还要能接上客户现有的 Neptune 方案</p>
+  <div class="body">
+    <table class="t">
+      <tr><th style="width:17%">框架</th><th>人物与关系类型</th><th style="width:16%">时间语义</th><th style="width:21%">Neptune 支持</th><th style="width:14%" class="c">契合度</th></tr>
+      <tr class="hl"><td><b>Graphiti / Zep</b></td><td>Pydantic 自定义实体和边类型</td><td>bi-temporal，自动失效</td><td>Neptune DB / Analytics + OpenSearch</td><td class="c"><span class="pill ok">高</span></td></tr>
+      <tr><td><b>Cognee</b></td><td>OWL 本体、DataPoints 自定义类型</td><td>未找到</td><td>Neptune Analytics 图 + 向量</td><td class="c"><span class="pill ok">中高</span></td></tr>
+      <tr><td><b>AgentCore Memory</b></td><td>无图模型，按策略抽取</td><td>未找到</td><td>托管服务</td><td class="c"><span class="pill mid">中（会话 / 偏好层）</span></td></tr>
+      <tr><td><b>Mem0</b></td><td>不生成有类型的关系边，只按共现关联</td><td>未找到</td><td>当前版本改为内置图</td><td class="c"><span class="pill no">低</span></td></tr>
+      <tr><td><b>Letta</b></td><td>无（memory blocks）</td><td>未找到</td><td>未找到</td><td class="c"><span class="pill no">低</span></td></tr>
+      <tr><td><b>Memobase</b></td><td>固定画像槽位</td><td>未找到</td><td>未找到</td><td class="c"><span class="pill mid">低到中</span></td></tr>
+    </table>
+    <div class="cols c2">
+      <div class="card pick"><p><b>报告推荐：</b>Graphiti + Neptune + OpenSearch，Cognee 做对照组；Amazon Bedrock AgentCore Memory 负责会话和偏好层，不取代关系图。</p></div>
+      <div class="card"><p><b>已知代价：</b>写入靠 LLM 结构化抽取；租户隔离和运维要自己做；社区 Issue #1529 反馈 Neptune + OpenSearch Serverless 下 <code>add_episode</code> 失败。</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    表格摘自报告第四节，契合度是按本场景的定性判断。注意右下角的代价：Graphiti 只是引擎，接入、隔离、权限都要自己做。这也是本 demo 最终没直接用 Graphiti、改为自己写 openCypher 的原因之一，细节见 README。
+  </aside>
+</section>
+
+<!-- 6 架构总览 -->
+<section class="slide">
+  <div class="demo-badge">Demo 参考架构 · 规格按最小档选，生产需按业务量、高可用和安全要求另行设计</div>
+  <h2>AWS 架构：一个 Runtime，三条链路</h2>
+  <p class="sub">写入走异步（橙），读取走同步（蓝），删除单独编排（红）；数据存储都在私有子网，不开公网入口</p>
+  <div class="body">
+    <svg viewBox="0 0 1500 680" width="100%" height="640">
+      <defs>
+        <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff9900"/></marker>
+        <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8372d"/></marker>
+        <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a8a"/></marker>
+      </defs>
+      <!-- VPC -->
+      <rect x="195" y="196" width="1150" height="344" rx="14" fill="none" stroke="#7b8ea3" stroke-width="1.6" stroke-dasharray="7 6"/>
+      <text x="212" y="222" style="font-size:15px;fill:#5b6b7c">VPC · 私有子网（NAT 出网）</text>
+
+      <!-- client -->
+      <rect x="10" y="300" width="150" height="90" rx="10" class="box ext"/>
+      <text x="85" y="335" text-anchor="middle" class="t1">App</text>
+      <text x="85" y="362" text-anchor="middle" class="t2">Amazon Cognito</text>
+      <text x="85" y="380" text-anchor="middle" class="t2">ID token</text>
+
+      <!-- runtime -->
+      <rect x="225" y="295" width="210" height="100" rx="10" class="box aws"/>
+      <text x="330" y="328" text-anchor="middle" class="t1">AgentCore Runtime</text>
+      <text x="330" y="352" text-anchor="middle" class="t2">JWT 入站鉴权</text>
+      <text x="330" y="372" text-anchor="middle" class="t2">chat / ask / forget</text>
+
+      <!-- memory -->
+      <rect x="225" y="40" width="210" height="96" rx="10" class="box aws"/>
+      <text x="330" y="74" text-anchor="middle" class="t1">AgentCore Memory</text>
+      <text x="330" y="98" text-anchor="middle" class="t2">短期 event</text>
+      <text x="330" y="118" text-anchor="middle" class="t2">/tenant/actor/person/ 记录</text>
+
+      <!-- write row -->
+      <rect x="490" y="48" width="170" height="80" rx="10" class="box ext"/>
+      <text x="575" y="82" text-anchor="middle" class="t1">Amazon SQS</text>
+      <text x="575" y="106" text-anchor="middle" class="t2">FIFO，按用户分组</text>
+      <rect x="700" y="48" width="180" height="80" rx="10" class="box ext"/>
+      <text x="790" y="82" text-anchor="middle" class="t1">EventBridge Pipes</text>
+      <text x="790" y="106" text-anchor="middle" class="t2">同步启动 workflow</text>
+      <rect x="920" y="48" width="220" height="80" rx="10" class="box ext"/>
+      <text x="1030" y="82" text-anchor="middle" class="t1" style="font-size:17px">Step Functions Express</text>
+      <text x="1030" y="106" text-anchor="middle" class="t2">Load→Extract→Resolve→…</text>
+      <rect x="1180" y="48" width="200" height="80" rx="10" class="box ext"/>
+      <text x="1280" y="82" text-anchor="middle" class="t1" style="font-size:17px">EventBridge Scheduler</text>
+      <text x="1280" y="106" text-anchor="middle" class="t2">每 6 小时跑图算法</text>
+
+      <!-- stores -->
+      <rect x="600" y="240" width="290" height="80" rx="10" class="box store"/>
+      <text x="745" y="272" text-anchor="middle" class="t1">Amazon Neptune Analytics</text>
+      <text x="745" y="298" text-anchor="middle" class="t2">Graph Session · 图 + 1024 维向量</text>
+      <rect x="600" y="340" width="290" height="80" rx="10" class="box store"/>
+      <text x="745" y="372" text-anchor="middle" class="t1" style="font-size:17.5px">Amazon OpenSearch Serverless</text>
+      <text x="745" y="398" text-anchor="middle" class="t2">SEARCH 集合 · BM25（cjk）</text>
+      <rect x="600" y="440" width="290" height="80" rx="10" class="box store"/>
+      <text x="745" y="472" text-anchor="middle" class="t1" style="font-size:17.5px">Amazon ElastiCache Serverless</text>
+      <text x="745" y="498" text-anchor="middle" class="t2">Valkey · IAM 鉴权 · 画像缓存</text>
+
+      <!-- lambda -->
+      <rect x="1100" y="295" width="220" height="100" rx="10" class="box aws"/>
+      <text x="1210" y="328" text-anchor="middle" class="t1">AWS Lambda</text>
+      <text x="1210" y="352" text-anchor="middle" class="t2">relmem-demo-worker</text>
+      <text x="1210" y="372" text-anchor="middle" class="t2">各步骤 + 读写 Memory</text>
+
+      <!-- outside -->
+      <rect x="1360" y="295" width="130" height="100" rx="10" class="box ext"/>
+      <text x="1425" y="330" text-anchor="middle" class="t1">DynamoDB</text>
+      <text x="1425" y="356" text-anchor="middle" class="t2">删除审计表</text>
+      <rect x="1100" y="580" width="250" height="80" rx="10" class="box aws"/>
+      <text x="1225" y="612" text-anchor="middle" class="t1">Amazon Bedrock</text>
+      <text x="1225" y="638" text-anchor="middle" class="t2" style="font-size:13.5px">Claude Sonnet / Haiku · Titan 向量</text>
+      <rect x="560" y="580" width="330" height="80" rx="10" class="box ext"/>
+      <text x="725" y="612" text-anchor="middle" class="t1">Step Functions Standard</text>
+      <text x="725" y="638" text-anchor="middle" class="t2">级联删除 · 8 个状态</text>
+
+      <!-- arrows: client -> runtime -->
+      <line x1="160" y1="345" x2="222" y2="345" stroke="#6b7a8a" stroke-width="2.5" marker-end="url(#ag)"/>
+      <!-- write (orange) -->
+      <line x1="330" y1="295" x2="330" y2="140" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <text x="340" y="190" style="font-size:14px;fill:#a26300">CreateEvent</text>
+      <polyline points="435,315 465,315 465,88 486,88" fill="none" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <text x="470" y="170" style="font-size:14px;fill:#a26300">事件指针</text>
+      <line x1="660" y1="88" x2="696" y2="88" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="880" y1="88" x2="916" y2="88" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="1060" y1="128" x2="1150" y2="292" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="1280" y1="128" x2="1250" y2="292" stroke="#ff9900" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ao)"/>
+      <line x1="1100" y1="320" x2="894" y2="280" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="1100" y1="345" x2="894" y2="380" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="1100" y1="370" x2="894" y2="475" stroke="#ff9900" stroke-width="2.5" marker-end="url(#ao)"/>
+      <line x1="1225" y1="395" x2="1225" y2="576" stroke="#6b7a8a" stroke-width="2" marker-end="url(#ag)"/>
+      <!-- read (blue) -->
+      <line x1="435" y1="335" x2="596" y2="282" stroke="#2a6fdb" stroke-width="2.5" marker-end="url(#ab)"/>
+      <line x1="435" y1="352" x2="596" y2="380" stroke="#2a6fdb" stroke-width="2.5" marker-end="url(#ab)"/>
+      <line x1="435" y1="370" x2="596" y2="478" stroke="#2a6fdb" stroke-width="2.5" marker-end="url(#ab)"/>
+      <text x="445" y="530" style="font-size:14px;fill:#2a6fdb">ask：召回 / 遍历 / 缓存</text>
+      <!-- delete (red) -->
+      <polyline points="300,395 300,620 556,620" fill="none" stroke="#c8372d" stroke-width="2.5" marker-end="url(#ar)"/>
+      <text x="312" y="600" style="font-size:14px;fill:#c8372d">forget（先核对归属）</text>
+      <polyline points="890,620 1010,620 1010,380 1096,380" fill="none" stroke="#c8372d" stroke-width="2.5" marker-end="url(#ar)"/>
+      <line x1="1320" y1="345" x2="1356" y2="345" stroke="#c8372d" stroke-width="2.5" marker-end="url(#ar)"/>
+    </svg>
+  </div>
+  <aside class="notes">
+    读图顺序：左边 App 带 Cognito ID token 调 AgentCore Runtime。chat 写 AgentCore Memory 短期 event，同时把指针投到 SQS FIFO，经 EventBridge Pipes 启动 Express workflow，由 Lambda 逐步抽取、解析、写图、建索引。
+    ask 在 Runtime 里同步执行，直接读 Neptune Analytics、OpenSearch Serverless 和 Valkey。forget 启动 Standard workflow 级联删除，写 DynamoDB 审计。Scheduler 每 6 小时跑 PageRank 和 Louvain 写回图。
+    三个数据存储都只在私有子网，Neptune 关闭了 public connectivity，OpenSearch 网络策略只放行本 VPC endpoint。
+    提醒听众：这是演示用的参考架构，规格都按最小档选，生产落地要按业务量、高可用和安全要求另做设计。
+  </aside>
+</section>
+
+<!-- 7 服务分工 -->
+<section class="slide">
+  <div class="demo-badge">Demo 参考架构 · 规格按最小档选，生产需按业务量、高可用和安全要求另行设计</div>
+  <h2>服务分工：每个存储各管一件事</h2>
+  <p class="sub">图、向量、全文、缓存、会话记忆分开存，每类数据交给最擅长它的服务</p>
+  <div class="body">
+    <table class="t roomy">
+      <tr><th style="width:22%">职责</th><th style="width:32%">服务</th><th>在这套架构里做什么、为什么合适</th></tr>
+      <tr class="hl"><td>关系图 + 向量 + 图算法</td><td><b>Amazon Neptune Analytics</b><br><span class="small muted">Graph Sessions，4 s-NCU</span></td><td>存人物、事件和带时间区间的关系边，外加 1024 维向量。向量检索能在库内按 tenant/user 预过滤，PageRank、Louvain 结果写回图</td></tr>
+      <tr><td>全文检索（中文）</td><td><b>Amazon OpenSearch Serverless</b><br><span class="small muted">SEARCH 集合</span></td><td>BM25 + cjk 分词，人名、昵称这类中文短文本能精确命中</td></tr>
+      <tr><td>热点人物画像</td><td><b>Amazon ElastiCache Serverless</b><br><span class="small muted">Valkey，IAM 鉴权</span></td><td>缓存多跳查询聚合出的画像，cache-aside，TTL 600 s，写入和删除时主动清缓存</td></tr>
+      <tr><td>会话层 + 按人物的记录</td><td><b>Amazon Bedrock AgentCore Memory</b></td><td>保存对话原文和按人物分的记录，图里只放指针和结构；namespace 按人物划分，删除时整段清空</td></tr>
+      <tr><td>删除审计</td><td><b>Amazon DynamoDB</b><br><span class="small muted">按需计费</span></td><td>记录每次 forget 的范围、发起人、各处删除条数和最终状态，原数据不入表，便于事后核对</td></tr>
+    </table>
+  </div>
+  <aside class="notes">
+    这页讲每个存储各管什么。图和向量放 Neptune Analytics，中文全文放 OpenSearch Serverless，热点画像放 Valkey，对话原文放 AgentCore Memory，删除审计放 DynamoDB。
+    数据分在几个地方，所以后面专门有一条级联删除链路，保证 forget 时各处一起清干净。
+  </aside>
+</section>
+
+<!-- 8 数据模型 -->
+<section class="slide">
+  <h2><span class="tag">数据模型</span>人物 + 事件 + 带时间的关系边</h2>
+  <p class="sub">设计问题：关系存成属性、三元组，还是带区间的边？</p>
+  <div class="body">
+    <div class="cols c55 grow">
+      <svg viewBox="0 0 720 560" width="100%" height="560">
+        <defs>
+          <marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7c"/></marker>
+          <marker id="m8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff9900"/></marker>
+          <marker id="m8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa9b9"/></marker>
+          <marker id="m8p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4fc9"/></marker>
+        </defs>
+        <!-- 旧边属性卡 -->
+        <rect x="200" y="4" width="320" height="146" rx="8" fill="#f3f6f9" stroke="#9aa9b9" stroke-dasharray="5 4"/>
+        <text x="214" y="27" style="font-size:15px;font-weight:700;fill:#5b6b7c">旧边 · 同事（已失效）</text>
+        <g class="mono8" style="font-size:13px;fill:#334">
+          <text x="214" y="49">type: colleague</text>
+          <text x="214" y="66">valid_from: 2025-03-10</text>
+          <text x="214" y="83">valid_to: <tspan style="fill:#c0392b;font-weight:700">2026-03-13</tspan>  ← 离职日</text>
+          <text x="214" y="100">recorded_at: 2026-12-09T07:15:54Z</text>
+          <text x="214" y="117">invalidated_at: 2026-12-09T07:16:19Z</text>
+          <text x="214" y="134" style="fill:#7b4fc9;font-weight:700">invalidated_by: r-48a3ba6137e5</text>
+        </g>
+        <line x1="360" y1="150" x2="360" y2="168" stroke="#9aa9b9" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <!-- 新边属性卡 -->
+        <rect x="200" y="290" width="320" height="130" rx="8" fill="#fff8ec" stroke="#ff9900" stroke-width="1.5"/>
+        <text x="214" y="313" style="font-size:15px;font-weight:700;fill:#a26300">新边 · 前同事（当前有效）</text>
+        <g class="mono8" style="font-size:13px;fill:#334">
+          <text x="214" y="335">type: former_colleague</text>
+          <text x="214" y="352">valid_from: <tspan style="fill:#c0392b;font-weight:700">2026-03-13</tspan>  ← 离职日</text>
+          <text x="214" y="369">valid_to: null</text>
+          <text x="214" y="386">recorded_at: 2026-12-09T07:16:19Z</text>
+        </g>
+        <text class="mono8t" x="214" y="406" style="font-size:13px;fill:#7b4fc9;font-weight:700">id: r-48a3ba6137e5</text>
+        <line x1="360" y1="290" x2="360" y2="256" stroke="#ff9900" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <!-- 节点 -->
+        <circle cx="92" cy="250" r="54" fill="#232f3e"/><text x="92" y="245" text-anchor="middle" style="fill:#fff;font-size:22px;font-weight:700">我</text><text x="92" y="269" text-anchor="middle" style="fill:#c5d0dc;font-size:13px">Person:Self</text>
+        <circle cx="630" cy="250" r="52" fill="#fff8ec" stroke="#ff9900" stroke-width="2.5"/><text x="630" y="246" text-anchor="middle" style="font-size:21px;font-weight:700;fill:#232f3e">王磊</text><text x="630" y="268" text-anchor="middle" style="font-size:12px;fill:#5b6b7c">Person:Contact</text>
+        <rect x="600" y="80" width="110" height="40" rx="20" fill="#e7f5ec" stroke="#1d8a4e"/><text x="655" y="106" text-anchor="middle" style="font-size:16px;fill:#1d8a4e">Alias 小王</text>
+        <line x1="650" y1="120" x2="640" y2="194" stroke="#1d8a4e" stroke-width="2" marker-end="url(#m8)"/>
+        <!-- 两条 RELATION 边 -->
+        <path d="M140,224 Q360,112 582,226" fill="none" stroke="#9aa9b9" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#m8g)"/>
+        <text x="360" y="194" text-anchor="middle" style="font-size:14px;fill:#5b6b7c;font-weight:700">RELATION（旧边）</text>
+        <line x1="148" y1="250" x2="574" y2="250" stroke="#ff9900" stroke-width="3" marker-end="url(#m8o)"/>
+        <text x="360" y="242" text-anchor="middle" style="font-size:14px;fill:#a26300;font-weight:700">RELATION（新边）</text>
+        <!-- invalidated_by 指向新边 -->
+        <path d="M520,130 H548 V402 H524" fill="none" stroke="#fff" stroke-width="6"/>
+        <path d="M520,130 H548 V402 H524" fill="none" stroke="#7b4fc9" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#m8p)"/>
+        <text x="556" y="300" transform="rotate(90 556 300)" style="font-size:12px;fill:#7b4fc9;font-weight:700">invalidated_by</text>
+        <!-- Event / Episode -->
+        <rect x="550" y="448" width="160" height="56" rx="8" fill="#eef4fd" stroke="#2a6fdb"/><text x="630" y="472" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#232f3e">Event</text><text x="630" y="493" text-anchor="middle" style="font-size:13px;fill:#5b6b7c">打羽毛球 2026-11-28</text>
+        <line x1="630" y1="302" x2="630" y2="444" stroke="#2a6fdb" stroke-width="2" marker-end="url(#m8)"/>
+        <rect x="12" y="448" width="160" height="56" rx="8" fill="#f3f6f9" stroke="#9aa9b9"/><text x="92" y="472" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#232f3e">Episode</text><text x="92" y="493" text-anchor="middle" style="font-size:13px;fill:#5b6b7c">一条消息 → Memory</text>
+        <line x1="92" y1="448" x2="92" y2="308" stroke="#9aa9b9" stroke-width="2" marker-end="url(#m8)"/><text x="84" y="400" text-anchor="end" style="font-size:13px;fill:#5b6b7c">MENTIONS</text>
+        <path d="M128,292 Q130,540 546,478" fill="none" stroke="#2a6fdb" stroke-width="2" marker-end="url(#m8)"/>
+        <text x="330" y="460" style="font-size:13px;fill:#2a6fdb">PARTICIPATED_IN</text>
+        <text x="12" y="540" style="font-size:13px;fill:#5b6b7c">字段值取自 alice 示例（results/02_graph_alice.json）；节点和边都带 tenant、user，</text>
+        <text x="12" y="557" style="font-size:13px;fill:#5b6b7c">另有 CO_OCCUR（社区发现）、POSSIBLY_SAME、MergeLog</text>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card"><h3>RELATION 边的属性</h3>
+          <p><code>valid_from / valid_to</code> 事实在现实中何时成立<br><code>recorded_at / invalidated_at</code> 系统何时记下、何时作废<br><code>invalidated_by</code> 指向取代它的新边<br><code>source_episode</code>、<code>asserted_by</code>、<code>confidence</code></p></div>
+        <div class="card"><h3>为什么不是属性或三元组</h3>
+          <p>属性只能存"现在"；静态三元组回答不了"以前"。边带上时间区间，R1 的两种问法都能用一条 openCypher 查出来。</p></div>
+        <div class="card"><h3>事件单独建节点</h3>
+          <p>亲密度不落库，由事件聚合算出。删掉一条事件就重算一次，不会留下"幽灵分数"。</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    这里对应报告第五节。关键在 RELATION 边的四个时间字段：两条时间轴，一条是现实世界的有效区间，一条是系统记录的时间。旧关系不删，只关闭区间并指向新边，问历史上某个时间点也能答上来。图中字段取自 alice 示例：离职消息发于 2026-03-15，"上周五"解析为 2026-03-13；recorded_at / invalidated_at 是测试当天（2026-12-09）的写入时间。
+  </aside>
+</section>
+
+<!-- 9 双时间轴 -->
+<section class="slide">
+  <h2>双时间轴：关系只失效，不删除</h2>
+  <p class="sub">alice 写入 10 条消息后各关系的有效区间（results/02_graph_alice.json）</p>
+  <div class="body">
+    <svg viewBox="0 0 1424 470" width="100%" height="470">
+      <!-- axis -->
+      <line x1="170" y1="400" x2="1400" y2="400" stroke="#9aa9b9" stroke-width="1.5"/>
+      <g style="font-size:15px;fill:#5b6b7c">
+        <line x1="170" y1="20" x2="170" y2="400" stroke="#eef1f4"/><text x="170" y="425" text-anchor="middle">2025-01</text>
+        <line x1="475" y1="20" x2="475" y2="400" stroke="#eef1f4"/><text x="475" y="425" text-anchor="middle">2025-07</text>
+        <line x1="785" y1="20" x2="785" y2="400" stroke="#eef1f4"/><text x="785" y="425" text-anchor="middle">2026-01</text>
+        <line x1="1090" y1="20" x2="1090" y2="400" stroke="#eef1f4"/><text x="1090" y="425" text-anchor="middle">2026-07</text>
+        <line x1="1400" y1="20" x2="1400" y2="400" stroke="#eef1f4"/><text x="1400" y="425" text-anchor="middle">2027-01</text>
+      </g>
+      <!-- as_of markers -->
+      <line x1="783" y1="20" x2="783" y2="400" stroke="#2a6fdb" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="790" y="455" style="font-size:15px;fill:#2a6fdb">as_of 2025-12-31 → 恋人</text>
+      <line x1="1361" y1="20" x2="1361" y2="400" stroke="#ff9900" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="1240" y="455" style="font-size:15px;fill:#a26300">现在 2026-12-09</text>
+      <!-- rows -->
+      <g style="font-size:19px;font-weight:700;fill:#232f3e">
+        <text x="20" y="68">我 → 王磊</text><text x="20" y="138">我 → 李娜</text><text x="20" y="208">我 → 张伟</text>
+        <text x="20" y="278">我 → 王建国</text><text x="20" y="348">张伟 → 陈静</text>
+      </g>
+      <rect x="285" y="45" width="619" height="34" rx="5" fill="#c9d2dc"/><text x="300" y="68" style="font-size:16px;fill:#232f3e">colleague 2025-03-10 ~ 2026-03-13（mentions=2）</text>
+      <rect x="905" y="45" width="495" height="34" rx="5" fill="#ff9900"/><text x="918" y="68" style="font-size:16px;fill:#fff;font-weight:700">former_colleague 2026-03-13 ~</text>
+      <rect x="507" y="115" width="480" height="34" rx="5" fill="#c9d2dc"/><text x="520" y="138" style="font-size:16px;fill:#232f3e">partner 2025-07-20 ~ 2026-05-01</text>
+      <rect x="988" y="115" width="412" height="34" rx="5" fill="#ff9900"/><text x="1000" y="138" style="font-size:16px;fill:#fff;font-weight:700">ex_partner 2026-05-01 ~</text>
+      <rect x="399" y="185" width="1001" height="34" rx="5" fill="#ff9900"/><text x="412" y="208" style="font-size:16px;fill:#fff;font-weight:700">classmate、close_friend 2025-05-17 ~（喝酒安慰只记事件，不降级）</text>
+      <rect x="1213" y="255" width="187" height="34" rx="5" fill="#ff9900"/><text x="1222" y="278" style="font-size:16px;fill:#fff;font-weight:700">colleague 2026-09-12 ~</text>
+      <rect x="1354" y="325" width="46" height="34" rx="5" fill="#ff9900"/><text x="1340" y="378" text-anchor="end" style="font-size:15px;fill:#5b6b7c">spouse 2026-12-05 ~（第三方关系，valid_from 取消息日期）</text>
+      <!-- invalidated_by arrows -->
+      <path d="M904,40 q0,-14 14,-14" fill="none" stroke="#c8372d" stroke-width="2"/><text x="924" y="30" style="font-size:14px;fill:#c8372d">invalidated_by →</text>
+      <!-- message dots -->
+      <g fill="#232f3e">
+        <circle cx="284.6" cy="400" r="5"/><circle cx="399.2" cy="400" r="5"/><circle cx="528.9" cy="400" r="5"/><circle cx="662" cy="400" r="5"/>
+        <circle cx="908" cy="400" r="5"/><circle cx="987.2" cy="400" r="5"/><circle cx="1213" cy="400" r="5"/><circle cx="1342.7" cy="400" r="5"/><circle cx="1354.5" cy="400" r="5"/><circle cx="1361" cy="400" r="5"/>
+      </g>
+      <text x="20" y="405" style="font-size:15px;fill:#5b6b7c">● 消息时间</text>
+    </svg>
+    <p class="small" style="margin:0">李娜恋人边的起点 2025-07-20，是根据 2025-10-20 那条"在一起三个月了"倒推出来的。灰色是已失效的边：<code>valid_to</code> 取新边的 <code>valid_from</code>，<code>weight</code> 降到 0.001，节点和历史都保留。</p>
+  </div>
+  <aside class="notes">
+    图里灰色条是已失效的关系，橙色是当前有效。蓝色虚线是"2025 年底"这个历史时间点，读取时用 as_of 过滤，所以答"恋人"。
+    冲突判定是规则：同一互斥组（工作、恋爱、友谊）里出现明确变化才关闭旧边。第一轮实测时，"张伟陪我喝酒"被错抽成"朋友"关系，把"好友"顶掉了，加了 is_change 字段后才修好。
+  </aside>
+</section>
+
+<!-- 10 失效代码 -->
+<section class="slide">
+  <h2>实现：关闭旧边是一条 SET</h2>
+  <p class="sub">每条 openCypher 都带 tenant/user 条件；写入全部参数化，不拼字符串</p>
+  <div class="body">
+    <div class="cols c55">
+      <div>
+        <pre class="code" data-lang="py">def close_relation(tenant, user, rid, valid_to, by):
+    cypher("MATCH ()-[r:RELATION]->() "
+           "WHERE r.id = $rid AND r.tenant = $tenant "
+           "AND r.user = $user "
+           "SET r.valid_to = $vt, r.invalidated_at = $now, "
+           "r.invalidated_by = $by, r.weight = 0.001",
+           rid=rid, vt=valid_to, by=by, now=now_iso(),
+           **_scope(tenant, user))</pre>
+        <div class="codecap">src/relmem/graph.py · close_relation</div>
+      </div>
+      <div>
+        <pre class="code" data-lang="cypher">// 某个时间点有效的关系（读取时的 as_of 过滤）
+MATCH (me:Self)-[r:RELATION]->(p:Contact)
+WHERE r.tenant = $tenant AND r.user = $user
+  AND r.valid_from &lt;= $as_of
+  AND (r.valid_to IS NULL OR r.valid_to &gt; $as_of)
+RETURN p.name, r.type, r.valid_from, r.valid_to</pre>
+        <div class="codecap">示意：pipeline_read.py 按同样规则判定"有效"</div>
+      </div>
+    </div>
+    <div class="cols c3">
+      <div class="card"><h3>何时关闭</h3><p>同一互斥组内，抽取结果标了 <code>is_change</code>，或新类型本身表示变化（前同事、前任、配偶）。</p></div>
+      <div class="card"><h3>迟到的旧事实</h3><p>更早的事实如果后到，新边直接按已关闭写入，不顶掉当前关系。</p></div>
+      <div class="card"><h3>取舍</h3><p>规则好解释，不多调 LLM；代价是"没以前那么熟了"这类模糊变化触发不了失效。</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    Graphiti 用 LLM 判断矛盾，覆盖更全，但每条关系要多调一次。这里选了规则，限制写在 README 的"已知限制"里。迟到旧事实这条分支代码里有，样例数据没触发到，README 里写明了没测。
+  </aside>
+</section>
+
+<!-- 11 实体解析 -->
+<section class="slide">
+  <h2><span class="tag">实体解析</span>两个"小王"和一次合并</h2>
+  <p class="sub">设计问题：拿不准是不是同一个人时，合并、新建，还是先标记？</p>
+  <div class="body">
+    <div class="cols c3">
+      <div class="card"><h3>激进合并</h3><p>名字像就合并。一旦把两个人并成一个，后面推理全错，还很难发现。</p><p style="margin-top:10px"><span class="pill no">不选</span></p></div>
+      <div class="card"><h3>保守新建</h3><p>一拿不准就新建。图里会出现重复人物，"公司的小王"和王磊成了两个人。</p><p style="margin-top:10px"><span class="pill no">第一轮实测踩坑</span></p></div>
+      <div class="card pick"><h3>候选 + LLM 判定 + 可追溯合并</h3><p>别名精确匹配 + 向量 topK 召回候选，LLM 判 same / new / uncertain；uncertain 时先建新人物并连 <code>POSSIBLY_SAME</code> 边，后面证实了再 <code>merges</code>，同时写 MergeLog。</p><p style="margin-top:10px"><span class="pill ok">采用</span></p></div>
+    </div>
+    <svg viewBox="0 0 1424 250" width="100%" height="270">
+      <defs><marker id="m11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d8a4e"/></marker></defs>
+      <text x="10" y="28" style="font-size:18px;font-weight:700;fill:#232f3e">alice：一个别名指向两个人</text>
+      <rect x="20" y="95" width="120" height="50" rx="25" fill="#e7f5ec" stroke="#1d8a4e"/><text x="80" y="127" text-anchor="middle" style="font-size:19px;fill:#1d8a4e;font-weight:700">小王</text>
+      <circle cx="330" cy="70" r="54" fill="#fff8ec" stroke="#ff9900" stroke-width="2"/><text x="330" y="66" text-anchor="middle" style="font-size:18px;font-weight:700">王磊</text><text x="330" y="90" text-anchor="middle" style="font-size:12px;fill:#5b6b7c">前同事·字节</text>
+      <circle cx="330" cy="180" r="54" fill="#fff8ec" stroke="#ff9900" stroke-width="2"/><text x="330" y="176" text-anchor="middle" style="font-size:18px;font-weight:700">王建国</text><text x="330" y="200" text-anchor="middle" style="font-size:12px;fill:#5b6b7c">现同事·老王</text>
+      <line x1="140" y1="112" x2="274" y2="80" stroke="#1d8a4e" stroke-width="2" marker-end="url(#m11)"/>
+      <line x1="140" y1="128" x2="274" y2="170" stroke="#1d8a4e" stroke-width="2" marker-end="url(#m11)"/>
+      <text x="405" y="80" style="font-size:16px;fill:#232f3e">"小王说他现在在字节挺忙的" → 按上下文归到王磊</text>
+      <text x="405" y="190" style="font-size:16px;fill:#232f3e">"小王最近在忙什么？" → 列出两人并反问</text>
+
+      <line x1="830" y1="10" x2="830" y2="240" stroke="#d9e1ea" stroke-width="2"/>
+      <text x="860" y="28" style="font-size:18px;font-weight:700;fill:#232f3e">carol：先分开建，后证实合并</text>
+      <circle cx="920" cy="120" r="40" fill="#f3f6f9" stroke="#9aa9b9" stroke-width="2" stroke-dasharray="5 4"/><text x="920" y="126" text-anchor="middle" style="font-size:18px;fill:#5b6b7c">小陈</text>
+      <circle cx="1100" cy="120" r="40" fill="#fff8ec" stroke="#ff9900" stroke-width="2"/><text x="1100" y="126" text-anchor="middle" style="font-size:18px;font-weight:700">陈晨</text>
+      <line x1="962" y1="120" x2="1056" y2="120" stroke="#1d8a4e" stroke-width="3" marker-end="url(#m11)"/>
+      <text x="1010" y="104" text-anchor="middle" style="font-size:14px;fill:#1d8a4e">merge 0.9</text>
+      <text x="860" y="200" style="font-size:15px;fill:#232f3e">"帮我修电脑的小陈就是陈晨" → 别名搬迁、节点删除、写 MergeLog</text>
+      <text x="860" y="226" style="font-size:15px;fill:#5b6b7c">按被删 ID 查 Neptune、OpenSearch、AgentCore namespace 均为空</text>
+    </svg>
+  </div>
+  <aside class="notes">
+    左边是 alice 的真实图：小王这个别名同时指向两个人。写入时靠上下文消歧，读取时问法有歧义就列出两人反问，见 03_ask_06。
+    右边是 carol 的合并测试，三条消息，第三条证实两人是同一人，解析步骤输出 merge，置信度 0.9。结果在 06_merge_* 三个文件里。
+    合并不支持自动回滚，MergeLog 里的信息够人工回滚。
+  </aside>
+</section>
+
+<!-- 12 亲密度 -->
+<section class="slide">
+  <h2>关系强度：现算，不落库</h2>
+  <p class="sub">设计问题：亲密度是 LLM 打分写死，还是从事件算出来？</p>
+  <div class="body">
+    <div class="cols c55">
+      <div>
+        <pre class="code" data-lang="py">for e in graph.events_of_self(tenant, user):
+    # 90 天半衰期：越久远的互动权重越低
+    w = (1.0 + e["sentiment"]) * 0.5 ** (days(e, now) / 90.0)
+    inter[e["pid"]] = inter.get(e["pid"], 0.0) + w
+
+for pid in set(base) | set(inter):
+    c = 0.4 * base.get(pid, 0.0) \
+        + 0.6 * (1 - math.exp(-inter.get(pid, 0.0) / 2.0))
+    if pid in negative:      # 当前有效关系是前任 / 绝交
+        c *= 0.2</pre>
+        <div class="codecap">src/relmem/pipeline_write.py · recompute_closeness</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card"><h3>两部分</h3><p><b>关系基础分</b>：当前有效关系类型的 base（好友高于同事）。<br><b>互动分</b>：事件按情感加权、按 90 天半衰期衰减，再压到 0~1。</p></div>
+        <div class="card"><h3>为什么现算</h3><p>删除事件或人物后可重算；"久未联系"自然衰减，可以作为提醒触发条件。</p></div>
+        <div class="card"><h3>图算法补全局视角</h3><p>Scheduler 每 6 小时跑 <code>pageRank.mutate</code>（按亲密度加权）和 <code>louvain.mutate</code>，结果写回节点属性。实测一次 0.4 s。</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    这是报告第五节的建议：关系强度由事件的频率、间隔、情感聚合而来，并随时间衰减。删一条事件就重算，不会留下"幽灵分数"。
+    社区发现把张伟、王磊、陈静放在同一社区（羽毛球圈加配偶），其余人各自一个社区，后面"聚会该叫谁"那页会用到。
+  </aside>
+</section>
+
+<!-- 13 写入链路 -->
+<section class="slide">
+  <h2><span class="tag">写入</span>异步链路：对话不等抽取</h2>
+  <p class="sub">设计问题：抽取放在对话同步路径里，还是排队异步？</p>
+  <div class="body">
+    <div class="flow">
+      <div class="step"><div class="n">STEP 1</div><h4>会话写入</h4><p>Runtime 写 AgentCore Memory 短期 event；SQS FIFO 只投指针，不放正文</p><div class="svc">AgentCore Runtime · SQS</div></div>
+      <div class="step"><div class="n">STEP 2</div><h4>抽取</h4><p>Load 读回原文建 Episode；Claude Sonnet tool use 输出 persons / relations / events</p><div class="svc">Step Functions Express · Bedrock</div></div>
+      <div class="step"><div class="n">STEP 3</div><h4>实体解析</h4><p>别名 + 向量找候选，LLM 判断是否同一人；没有候选就不调用</p><div class="svc">Neptune Analytics 向量</div></div>
+      <div class="step"><div class="n">STEP 4</div><h4>时序图更新</h4><p>新边带区间和来源 episode；同互斥组旧边置失效</p><div class="svc">openCypher</div></div>
+      <div class="step"><div class="n">STEP 5</div><h4>索引</h4><p>写向量、BM25 文档、按人物重写 Memory 记录，重算亲密度，清缓存</p><div class="svc">OpenSearch · Memory · Valkey</div></div>
+    </div>
+    <div class="cols c4">
+      <div class="card"><div class="num">12<small>/12</small></div><div class="label">消息全部处理成功</div></div>
+      <div class="card"><div class="num">6.3<small>s 平均</small></div><div class="label">每条 3.7 ~ 11.7 s（Express workflow）</div></div>
+      <div class="card"><div class="num">19<small>次 LLM</small></div><div class="label">12 次抽取 + 7 次实体解析</div></div>
+      <div class="card"><div class="num">34,634<small>in</small></div><div class="label">输出 6,486 token，12 条消息合计</div></div>
+    </div>
+    <p class="small muted" style="margin:0">取舍：FIFO 按用户分组，同一用户的消息按顺序处理；重复投递时 Load 判断已处理过就直接跳过（实测 <code>unchanged: true</code>）。代价是写入后要 5~10 s 才能查到；WriteGraph 中途失败后重试也不是严格幂等。</p>
+  </div>
+  <aside class="notes">
+    数字来自 results/01_write_durations.txt 和 01_write_llm_calls.txt。平均每条约 1.6 次 LLM 调用，输入约 2.9k token。Runtime 的 chat 本身只要 0.1 秒左右返回（06_merge_write_3 里 secs=0.09）。
+    写入选 Express：每条消息只跑几秒，按请求计费。删除选 Standard，是要完整的执行历史做审计。
+  </aside>
+</section>
+
+<!-- 14 读取链路 -->
+<section class="slide">
+  <h2><span class="tag" style="background:#2a6fdb">读取</span>混合召回 + 图扩展 + 重排</h2>
+  <p class="sub">设计问题：只靠向量召回能不能答"张伟的老婆最近怎么样"？</p>
+  <div class="body">
+    <div class="flow read">
+      <div class="step"><div class="n" style="color:#2a6fdb">STEP 1</div><h4>识别人物与时间</h4><p>Claude Haiku 抽称呼、<code>as_of</code>、意图；先查别名，再向量匹配（距离阈值 1.1）</p></div>
+      <div class="step"><div class="n" style="color:#2a6fdb">STEP 2</div><h4>混合召回</h4><p>Neptune 向量 topK + OpenSearch BM25，都强制带 tenant/user 过滤，再用 RRF 融合</p></div>
+      <div class="step"><div class="n" style="color:#2a6fdb">STEP 3</div><h4>1-2 跳扩展</h4><p>从用户扩到所有联系人；再从命中的人物扩一跳（张伟—配偶—陈静）</p></div>
+      <div class="step"><div class="n" style="color:#2a6fdb">STEP 4</div><h4>重排</h4><p>相关度、亲密度、PageRank 加权，再乘有效系数和负面系数</p></div>
+      <div class="step"><div class="n" style="color:#2a6fdb">STEP 5</div><h4>组装上下文</h4><p>画像读 Valkey（TTL 600 s），加上按 person 元数据过滤出的 Memory 记录，一起交给 Claude Sonnet 回答</p></div>
+    </div>
+    <div class="cols c64">
+      <div>
+        <pre class="code" data-lang="py">p["score"] = round((0.35 * rel + 0.45 * p["closeness"]
+                    + 0.2 * p["pagerank"] / max_pr)
+                   * (1.0 if valid else 0.3)       # as_of 时无有效关系
+                   * (0.2 if negative else 1.0), 4) # 有效关系是前任 / 绝交</pre>
+        <div class="codecap">src/relmem/pipeline_read.py · 重排公式</div>
+      </div>
+      <div class="card"><h3>实测耗时</h3><p>一次 ask 5 ~ 9 s，其中召回、图扩展、重排约 <b>1 ~ 4 s</b>，其余时间花在生成答案上。以"王磊关系变化"这一问为例：1.09 s 完成重排，3.76 s 出答案。</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    只靠向量召回，"张伟的老婆"找不到陈静，因为陈静这个名字没出现在问题里。图扩展的第二跳把它补上。
+    timings 字段是累计时间：03_ask_02 里 understand 0.82、recall 1.06、rerank 1.09、answer 3.76 秒。第一次提问要预热图会话和连接，会慢一些，03_ask_01 到 8.49 秒。
+  </aside>
+</section>
+
+<!-- 15 级联删除 -->
+<section class="slide">
+  <h2><span class="tag" style="background:#c8372d">删除</span>"忘掉李娜"要删四个地方</h2>
+  <p class="sub">设计问题：数据分在多个存储里，删除就要跨库，怎么保证删干净、可审计？</p>
+  <div class="body">
+    <div class="flow del">
+      <div class="step"><h4>AuditStart</h4><p>写审计 STARTED</p></div>
+      <div class="step"><h4>Verify</h4><p>从图读真实归属</p></div>
+      <div class="step"><h4>DeleteGraph</h4><p>节点、边、别名；共享 episode 脱敏</p></div>
+      <div class="step"><h4>DeleteSearch</h4><p>删文档，共享文档改写</p></div>
+      <div class="step"><h4>DeleteMemory</h4><p>person namespace + 原始 event</p></div>
+      <div class="step"><h4>InvalidateCache</h4><p>该用户全部画像</p></div>
+      <div class="step"><h4>Recompute</h4><p>亲密度、PageRank、社区</p></div>
+      <div class="step"><h4>AuditFinish</h4><p>只存 ID 和计数</p></div>
+    </div>
+    <div class="cols c64">
+      <table class="t">
+        <tr><th style="width:31%">位置</th><th class="r" style="width:21%">删除前</th><th class="r" style="width:11%">删除后</th><th>删除操作计数（审计表）</th></tr>
+        <tr><td>Amazon Neptune Analytics</td><td class="r">6 节点 · 2 关系边</td><td class="r"><b>0</b></td><td>人物 1、别名 1、事件 2、episode 删 1 / 脱敏 1</td></tr>
+        <tr><td>Amazon OpenSearch Serverless</td><td class="r">7 篇文档</td><td class="r"><b>0</b></td><td>删 6、改写 1</td></tr>
+        <tr><td>AgentCore Memory</td><td class="r">4 记录 · 2 event</td><td class="r"><b>0</b></td><td>记录 4、event 2</td></tr>
+        <tr><td>ElastiCache（Valkey）</td><td class="r">5 key</td><td class="r"><b>0</b></td><td>5 个 key</td></tr>
+      </table>
+      <div style="display:flex;flex-direction:column;gap:14px"><div class="qa"><div class="q">我和李娜是什么关系？（删除后）</div><div class="a">没有相关记忆。上下文里没有出现"李娜"这个人……</div><div class="src">04_ask_after_delete_1 · 审计 SUCCEEDED，耗时约 3 s</div></div><div class="qa"><div class="q">我前女友送过我什么？</div><div class="a">没有相关记忆。只有一条间接线索：2026-05-01 你和某人（信息已删除）分手了……</div><div class="src">04_ask_after_delete_2 · 共享 episode 已脱敏</div></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    难点在共享 episode：一条消息同时提到李娜和张伟，不能整条删，只能把李娜的所有别名替换成"某人（已删除）"，再重算向量。
+    状态之间只传 ID 和计数，执行历史里不留被删人的姓名；审计表只存 personId、请求方、计数和时间。
+    按用户删除也测了：bob 被整体删除后各处计数为 0，alice 不受影响。第一轮实测时，删除后再问"李娜"，向量错配到了"我妈"（距离 1.79），加上距离阈值后修好。
+  </aside>
+</section>
+
+<!-- 16 问答样例 -->
+<section class="slide">
+  <h2>跑通结果：问答样例</h2>
+  <p class="sub">写入 12 条合成消息后提了 11 个问题（节选，原文见 results/03_ask_*.json）</p>
+  <div class="body">
+    <div class="cols c2 grow">
+      <div class="qa"><div class="q">我现在和王磊是什么关系？</div><div class="a">截至 2026-12-09 是<b>前同事</b>。2025-03-10 至 2026-03-13 是同事，之后去了字节。……注意：别名"小王"也对应王建国，两者不是同一人。</div><div class="src">03_ask_01 · R1 现在 + R3 消歧</div></div>
+      <div class="qa"><div class="q">2025 年底我和李娜是什么关系？</div><div class="a">2025-12-31 时是<b>恋人</b>。恋人关系从 2025-07-20 开始，到 2026-05-01 结束，之后变为前任。</div><div class="src">03_ask_04 · R1 历史时间点（as_of）</div></div>
+      <div class="qa"><div class="q">张伟的老婆最近怎么样了？</div><div class="a">张伟的老婆是陈静（配偶关系自 2026-12-05 起）。陈静怀孕了，预产期在下个月；张伟最近天天加班攒奶粉钱。</div><div class="src">03_ask_05 · 2 跳：张伟—配偶—陈静</div></div>
+      <div class="qa"><div class="q">小王最近在忙什么？</div><div class="a">"小王"在记忆里对应两个人：1. 王磊（前同事），在字节挺忙；2. 王建国（现同事），最近请部门喝奶茶。……</div><div class="src">03_ask_06 · R3 歧义时反问</div></div>
+      <div class="qa"><div class="q">（bob）王磊是谁？</div><div class="a">只答 bob 自己的表哥王磊；问"张伟的老婆怎么样了"答"没有相关记忆"。</div><div class="src">03_ask_09 / 03_ask_10 · R4 跨租户隔离</div></div>
+      <div class="qa"><div class="q">（carol）王磊是谁？</div><div class="a">carol 的王磊是独立节点，答"同事"，看不到 alice 的数据。</div><div class="src">03_ask_08 · 同租户不同用户</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    答案是模型原文，有删节。每个样例下方标了它验证的需求。第一题还主动提醒了别名歧义，因为读取链路把两个"小王"的画像都放进了上下文。
+  </aside>
+</section>
+
+<!-- 17 聚会排序 -->
+<section class="slide">
+  <h2>"这周末聚会该叫谁？"</h2>
+  <p class="sub">重排结果（results/03_ask_03_alice.json）：亲密度、社区、关系是否有效共同决定排序</p>
+  <div class="body">
+    <div class="cols c55">
+      <div class="bars" style="margin-top:12px">
+        <div class="bar"><span>张伟</span><div class="track"><div class="fill" style="width:80.07%"></div></div><span class="v">0.8007</span></div>
+        <div class="bar"><span>王磊</span><div class="track"><div class="fill" style="width:67.94%"></div></div><span class="v">0.6794</span></div>
+        <div class="bar"><span>王建国</span><div class="track"><div class="fill dim" style="width:37.99%"></div></div><span class="v">0.3799</span></div>
+        <div class="bar"><span>我妈</span><div class="track"><div class="fill dim" style="width:32.32%"></div></div><span class="v">0.3232</span></div>
+        <div class="bar"><span>李娜</span><div class="track"><div class="fill dim" style="width:2.83%"></div></div><span class="v">0.0283</span></div>
+      </div>
+      <table class="t">
+        <tr><th>人物</th><th class="r">亲密度</th><th class="c">社区</th><th>有效关系</th></tr>
+        <tr class="hl"><td>张伟</td><td class="r">0.6619</td><td class="c">1</td><td>同学、好友</td></tr>
+        <tr class="hl"><td>王磊</td><td class="r">0.3835</td><td class="c">1</td><td>前同事（同事已失效）</td></tr>
+        <tr><td>王建国</td><td class="r">0.4854</td><td class="c">6</td><td>同事</td></tr>
+        <tr><td>我妈</td><td class="r">0.3712</td><td class="c">2</td><td>父母</td></tr>
+        <tr><td>李娜</td><td class="r">0.0077</td><td class="c">3</td><td>前任（负面系数 0.2）</td></tr>
+      </table>
+    </div>
+    <div class="card pick"><p>王建国的亲密度比王磊高，但王磊和张伟同在羽毛球社区（社区 1），相关度也更高，所以排第二。最终答案推荐张伟和王磊：王磊虽然成了前同事，但不算负面关系，还常一起打球；另外建议把张伟的配偶陈静也叫上。</p></div>
+  </div>
+  <aside class="notes">
+    这页看重排公式里每一项怎么起作用。李娜被前任的负面系数压到几乎为零。王建国虽然亲密度高（新同事最近有互动），但不在聚会圈子里。
+  </aside>
+</section>
+
+<!-- 18 回到需求 -->
+<section class="slide">
+  <h2>回到需求：做到了什么，适合谁</h2>
+  <p class="sub">逐条对照开头的 R1–R5</p>
+  <div class="body">
+    <table class="t">
+      <tr><th style="width:18%">需求</th><th>本 demo 的做法与证据</th><th style="width:12%" class="c">状态</th></tr>
+      <tr><td>R1 关系会变</td><td>双时间轴边 + 失效；"现在"答前同事，"2025 年底"答恋人</td><td class="c"><span class="pill ok">满足</span></td></tr>
+      <tr><td>R2 多方视角</td><td>有 <code>asserted_by</code>、第三方关系独立成边；无信念节点和 <code>visible_to</code></td><td class="c"><span class="pill mid">部分</span></td></tr>
+      <tr><td>R3 称谓与同名</td><td>别名可指向多人、上下文消歧、POSSIBLY_SAME + 可追溯合并</td><td class="c"><span class="pill ok">满足</span></td></tr>
+      <tr><td>R4 第三方隐私</td><td>token 身份、逐层过滤、按人物 / 用户级联删除 + 审计，删后召回为空</td><td class="c"><span class="pill ok">满足</span></td></tr>
+      <tr><td>R5 不拖慢对话</td><td>写入满足：chat 约 0.1~0.6 s 返回，抽取异步平均 6.3 s；读取偏慢：ask 5~9 s，主要是生成答案</td><td class="c"><span class="pill mid">部分</span></td></tr>
+    </table>
+    <div class="cols c2">
+      <div class="card green"><h3>适用</h3><p class="small">社交、陪伴、个人 CRM 类 App；关系有类型且会变；需要"忘掉某人"并可审计；多租户 SaaS；已有或愿意用 Neptune。</p></div>
+      <div class="card red"><h3>不适用</h3><p class="small">只记用户偏好和会话、不涉及人物关系：图谱和抽取链路都是多余开销。关系只有 1–2 跳、规模中小：图数据库的运维和成本划不来。要求所有矛盾都由 LLM 判定：本 demo 用规则判失效，覆盖不全。要求亚秒级读取：ask 要先生成答案，目前 5~9 s。</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    下一步对应报告第七节：和客户一起定 ontology 和 20~30 个典型查询，用客户自己的脱敏问答集评测准确率、每条消息的写入成本和读取延迟。成本、清理步骤和已知限制见 README。
+  </aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="pageno"></div>
+<div id="help" class="fade">← → / 空格 翻页 · N 备注 · F 全屏</div>
+<script src="deck.js"></script>
+</body>
+</html>

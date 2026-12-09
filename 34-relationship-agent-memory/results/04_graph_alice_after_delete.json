@@ -1,0 +1,204 @@
+{
+    "persons": [
+        {
+            "id": "p-343aefbaa6e5",
+            "name": "张伟",
+            "aliases": [
+                "张伟"
+            ],
+            "closeness": 0.6619,
+            "pagerank": 0.1044591,
+            "community": 1,
+            "needs_confirmation": false
+        },
+        {
+            "id": "p-e60a5017dbec",
+            "name": "我妈",
+            "aliases": [
+                "我妈"
+            ],
+            "closeness": 0.3712,
+            "pagerank": 0.08153798,
+            "community": 2,
+            "needs_confirmation": false
+        },
+        {
+            "id": "p-3dbfe53357f9",
+            "name": "王建国",
+            "aliases": [
+                "老王",
+                "王建国",
+                "小王"
+            ],
+            "closeness": 0.4854,
+            "pagerank": 0.08428583,
+            "community": 5,
+            "needs_confirmation": false
+        },
+        {
+            "id": "p-713ddd3a6430",
+            "name": "王磊",
+            "aliases": [
+                "王磊",
+                "小王"
+            ],
+            "closeness": 0.3835,
+            "pagerank": 0.081858,
+            "community": 1,
+            "needs_confirmation": false
+        },
+        {
+            "id": "p-b0874d8247fe",
+            "name": "陈静",
+            "aliases": [
+                "陈静"
+            ],
+            "closeness": 0.0,
+            "pagerank": 0.1613963,
+            "community": 1,
+            "needs_confirmation": false
+        }
+    ],
+    "relations": [
+        {
+            "from_name": "我",
+            "type": "classmate",
+            "to_name": "张伟",
+            "valid_from": "2025-05-17",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:04Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-b1f138a1df42",
+            "source_episode": "ep-97958d2c9ae852bc",
+            "mentions": 1,
+            "fact": "张伟是我的大学同学"
+        },
+        {
+            "from_name": "我",
+            "type": "close_friend",
+            "to_name": "张伟",
+            "valid_from": "2025-05-17",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:04Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-bdb2dcf0c7f4",
+            "source_episode": "ep-97958d2c9ae852bc",
+            "mentions": 1,
+            "fact": "张伟是我最好的朋友"
+        },
+        {
+            "from_name": "我",
+            "type": "parent",
+            "to_name": "我妈",
+            "valid_from": "2025-08-02",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:09Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-fe8cce0cc818",
+            "source_episode": "ep-1ba2d68b9d4b4033",
+            "mentions": 1,
+            "fact": "我妈是我的母亲"
+        },
+        {
+            "from_name": "我",
+            "type": "colleague",
+            "to_name": "王建国",
+            "valid_from": "2026-09-12",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:33Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-5d3f324addae",
+            "source_episode": "ep-a6ae27cf6a890eaf",
+            "mentions": 1,
+            "fact": "小王（王建国）是我所在部门的新同事，从财务部调来"
+        },
+        {
+            "from_name": "我",
+            "type": "colleague",
+            "to_name": "王磊",
+            "valid_from": "2025-03-10",
+            "valid_to": "2026-03-13",
+            "recorded_at": "2026-12-09T07:15:54Z",
+            "invalidated_at": "2026-12-09T07:16:19Z",
+            "invalidated_by": "r-48a3ba6137e5",
+            "id": "r-bff9bd774a51",
+            "source_episode": "ep-e5067d163d731adb",
+            "mentions": 2,
+            "fact": "王磊是我的新同事，今天入职，坐在我旁边"
+        },
+        {
+            "from_name": "我",
+            "type": "former_colleague",
+            "to_name": "王磊",
+            "valid_from": "2026-03-13",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:19Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-48a3ba6137e5",
+            "source_episode": "ep-3d7642e27a7c829f",
+            "mentions": 1,
+            "fact": "王磊上周五离职去了字节，不再是我的同事"
+        },
+        {
+            "from_name": "张伟",
+            "type": "spouse",
+            "to_name": "陈静",
+            "valid_from": "2026-12-05",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:52Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-e6a80c73d285",
+            "source_episode": "ep-fafcc03f1bb02cb7",
+            "mentions": 1,
+            "fact": "陈静是张伟的老婆"
+        }
+    ],
+    "possibly_same": [],
+    "node_counts": [
+        {
+            "labels": [
+                "Episode"
+            ],
+            "n": 9
+        },
+        {
+            "labels": [
+                "Alias"
+            ],
+            "n": 7
+        },
+        {
+            "labels": [
+                "Event"
+            ],
+            "n": 6
+        },
+        {
+            "labels": [
+                "Person",
+                "Contact"
+            ],
+            "n": 3
+        },
+        {
+            "labels": [
+                "Contact",
+                "Person"
+            ],
+            "n": 2
+        },
+        {
+            "labels": [
+                "Person",
+                "Self"
+            ],
+            "n": 1
+        }
+    ]
+}

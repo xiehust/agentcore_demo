@@ -1,0 +1,9 @@
+## 1. no token
+{"jsonrpc":"2.0","error":{"code":-32001,"message":"Missing Authentication Token"}}
+HTTP 401
+## 2. token with a forged tenant claim (payload edited, signature kept)
+{"jsonrpc":"2.0","error":{"code":-32001,"message":"Invalid Signature for bearerToken"}}
+HTTP 401
+## 3. SigV4 (IAM) invocation of a JWT-protected runtime
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the InvokeAgentRuntime operation: Authorization method mismatch. The agent is configured for a different authorization method than what was used in your request. Check the agent's authorization configuration and ensure your request uses the matching method (OAuth or SigV4)

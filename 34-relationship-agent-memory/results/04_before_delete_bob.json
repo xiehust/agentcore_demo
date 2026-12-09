@@ -1,0 +1,114 @@
+{
+    "name": "王磊",
+    "person_id": "p-700d36e65759",
+    "neptune": {
+        "alias_lookup": [
+            "p-700d36e65759"
+        ],
+        "nodes_with_text": [
+            {
+                "labels": [
+                    "Alias"
+                ],
+                "id": "al-76dd7502519f284a"
+            },
+            {
+                "labels": [
+                    "Event"
+                ],
+                "id": "ev-167f725766feacd6-0"
+            },
+            {
+                "labels": [
+                    "Episode"
+                ],
+                "id": "ep-167f725766feacd6"
+            },
+            {
+                "labels": [
+                    "Contact",
+                    "Person"
+                ],
+                "id": "p-700d36e65759"
+            }
+        ],
+        "relation_facts": [
+            {
+                "id": "r-81d631153b51"
+            }
+        ],
+        "person_node": [
+            {
+                "id": "p-700d36e65759"
+            }
+        ]
+    },
+    "opensearch": {
+        "bm25_hits_containing_name": [
+            {
+                "doc_type": "fact",
+                "ref_id": "r-81d631153b51",
+                "text": "（2026-10-03 起至今）王磊 是 我 的亲戚。王磊是我的表哥"
+            },
+            {
+                "doc_type": "person",
+                "ref_id": "p-700d36e65759",
+                "text": "王磊；别名：王磊；与我的关系：亲戚；我的表哥，国庆节和我一起去千岛湖钓鱼"
+            },
+            {
+                "doc_type": "event",
+                "ref_id": "ev-167f725766feacd6-0",
+                "text": "国庆节和表哥王磊一起去千岛湖钓鱼"
+            },
+            {
+                "doc_type": "episode",
+                "ref_id": "ep-167f725766feacd6",
+                "text": "王磊是我表哥，国庆节我们一起去千岛湖钓鱼了。"
+            }
+        ],
+        "docs_tagged_person_id": [
+            {
+                "id": "globex.bob.episode.ep-167f725766feacd6",
+                "ref_id": "ep-167f725766feacd6",
+                "person_ids": [
+                    "p-700d36e65759"
+                ],
+                "doc_type": "episode"
+            },
+            {
+                "id": "globex.bob.event.ev-167f725766feacd6-0",
+                "ref_id": "ev-167f725766feacd6-0",
+                "person_ids": [
+                    "p-700d36e65759"
+                ],
+                "doc_type": "event"
+            },
+            {
+                "id": "globex.bob.fact.r-81d631153b51",
+                "ref_id": "r-81d631153b51",
+                "person_ids": [
+                    "p-700d36e65759"
+                ],
+                "doc_type": "fact"
+            },
+            {
+                "id": "globex.bob.person.p-700d36e65759",
+                "ref_id": "p-700d36e65759",
+                "person_ids": [
+                    "p-700d36e65759"
+                ],
+                "doc_type": "person"
+            }
+        ]
+    },
+    "agentcore": {
+        "records_in_person_namespace": 2,
+        "records_in_user_namespace_containing_name": 2,
+        "retrieve_with_person_id_filter": 2,
+        "raw_events_total": 1,
+        "raw_events_containing_name": 1
+    },
+    "cache_keys": [
+        "relmem:{globex:bob}:person:p-700d36e65759"
+    ]
+}

@@ -57,6 +57,12 @@
 | [27-nitro-ec2](27-nitro-ec2/README.md) | EC2 + Firecracker Nitro Sandboxes 中 DSH 的真实部署与冷启动测试：CLI 两模式各 20 轮、真实 Agent 4 轮后答案断言触发保护；含原始证据、分阶段计时及 [冷启动报告](27-nitro-ec2/TEST_REPORT.zh.md)；另有 direct/confidential 双 Sandbox [独立磁盘隔离与持久化实测](27-nitro-ec2/DISK_ISOLATION_REPORT.zh.md)。 |
 | [31-runtime-privileged-mode](31-runtime-privileged-mode/README.md) | Runtime instances 的 privileged mode 实测：agent 在会话里启动 dockerd，拉起 Postgres 与 Redis 容器并跑 5 个集成测试；同一镜像的 standard mode 作对照（apt 与 dockerd 均失败）；含部署、调用与清理脚本。 |
 
+### Memory
+
+| 目录 | 简介 |
+|---|---|
+| [34-relationship-agent-memory](34-relationship-agent-memory/README.md) | 以人物关系为核心的 Agent Memory：对话经 SQS + Step Functions 异步抽取人物、关系和事件，写进 Neptune Analytics 双时间轴关系图（OpenSearch Serverless 向量索引、ElastiCache 缓存）；按时间有效性、亲密度和相关度回答问题；"忘掉某人"级联删除图、索引和 AgentCore Memory 并留审计；含 Runtime 部署脚本、portal、讲解 deck 与架构文档。 |
+
 ### 评估、优化与支付
 
 | 目录 | 简介 |

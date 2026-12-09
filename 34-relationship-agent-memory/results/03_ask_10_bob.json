@@ -1,0 +1,64 @@
+{
+ "tenant": "globex",
+ "user": "bob",
+ "action": "ask",
+ "secs": 3.23,
+ "answer": "没有相关记忆。上下文里没有关于张伟，也没有关于他老婆的任何记录，所以我无法回答她的情况。\n\n目前记忆里只有王磊：他是你的表哥，2026-10-03 国庆节你们一起去千岛湖钓鱼。这与张伟及其妻子无关。\n\n如果你能补充张伟和他老婆的相关信息，我可以帮你整理。",
+ "understanding": {
+  "mentions": [
+   "张伟"
+  ],
+  "as_of": "",
+  "intent": "multi_hop",
+  "search_query": "张伟 老婆 妻子 近况 状态",
+  "_usage": {
+   "in": 596,
+   "out": 323
+  }
+ },
+ "as_of": "2026-12-09",
+ "matched": [],
+ "ranked_people": [
+  {
+   "name": "王磊",
+   "score": 0.3975,
+   "closeness": 0.4388,
+   "pagerank": 0.1252401,
+   "community": 5,
+   "matched": false,
+   "valid": [
+    "亲戚"
+   ],
+   "past": []
+  }
+ ],
+ "evidence": [
+  {
+   "text": "国庆节和表哥王磊一起去千岛湖钓鱼",
+   "when": "2026-10-03",
+   "via": [
+    "vector"
+   ]
+  },
+  {
+   "text": "王磊是我表哥，国庆节我们一起去千岛湖钓鱼了。",
+   "when": "2026-10-03T06:00:00Z",
+   "via": [
+    "vector"
+   ]
+  }
+ ],
+ "agentcore_memory": {},
+ "cache": {
+  "hit": 1,
+  "miss": 0
+ },
+ "timings": {
+  "understand": 1.54,
+  "resolve": 1.73,
+  "recall": 1.95,
+  "expand": 1.96,
+  "rerank": 1.96,
+  "answer": 3.23
+ }
+}

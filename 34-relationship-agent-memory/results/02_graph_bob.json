@@ -1,0 +1,66 @@
+{
+    "persons": [
+        {
+            "id": "p-700d36e65759",
+            "name": "王磊",
+            "aliases": [
+                "王磊"
+            ],
+            "closeness": 0.4388,
+            "pagerank": 0.1252401,
+            "community": 5,
+            "needs_confirmation": false
+        }
+    ],
+    "relations": [
+        {
+            "from_name": "我",
+            "type": "relative",
+            "to_name": "王磊",
+            "valid_from": "2026-10-03",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:06Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-81d631153b51",
+            "source_episode": "ep-167f725766feacd6",
+            "mentions": 1,
+            "fact": "王磊是我的表哥"
+        }
+    ],
+    "possibly_same": [],
+    "node_counts": [
+        {
+            "labels": [
+                "Alias"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Event"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Person",
+                "Self"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Episode"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Contact",
+                "Person"
+            ],
+            "n": 1
+        }
+    ]
+}

@@ -1,0 +1,173 @@
+{
+    "name": "李娜",
+    "person_id": "p-f0f08e1883b6",
+    "neptune": {
+        "alias_lookup": [
+            "p-f0f08e1883b6"
+        ],
+        "nodes_with_text": [
+            {
+                "labels": [
+                    "Alias"
+                ],
+                "id": "al-04a3d4107bae4e55"
+            },
+            {
+                "labels": [
+                    "Event"
+                ],
+                "id": "ev-bddf32c663a3a070-0"
+            },
+            {
+                "labels": [
+                    "Event"
+                ],
+                "id": "ev-f6522e7b3b5e74a4-1"
+            },
+            {
+                "labels": [
+                    "Episode"
+                ],
+                "id": "ep-f6522e7b3b5e74a4"
+            },
+            {
+                "labels": [
+                    "Episode"
+                ],
+                "id": "ep-bddf32c663a3a070"
+            },
+            {
+                "labels": [
+                    "Contact",
+                    "Person"
+                ],
+                "id": "p-f0f08e1883b6"
+            }
+        ],
+        "relation_facts": [
+            {
+                "id": "r-b3d8ae027aa4"
+            },
+            {
+                "id": "r-b945cfa1361d"
+            }
+        ],
+        "person_node": [
+            {
+                "id": "p-f0f08e1883b6"
+            }
+        ]
+    },
+    "opensearch": {
+        "bm25_hits_containing_name": [
+            {
+                "doc_type": "fact",
+                "ref_id": "r-b945cfa1361d",
+                "text": "（2025-07-20 起至 2026-05-01）李娜 是 我 的恋人。我和李娜在一起三个月了"
+            },
+            {
+                "doc_type": "fact",
+                "ref_id": "r-b3d8ae027aa4",
+                "text": "（2026-05-01 起至今）李娜 是 我 的前任。我和李娜分手了"
+            },
+            {
+                "doc_type": "person",
+                "ref_id": "p-f0f08e1883b6",
+                "text": "李娜；别名：李娜；与我的关系：前任；和我在一起三个月的恋人，今天送了我一块手表"
+            },
+            {
+                "doc_type": "episode",
+                "ref_id": "ep-f6522e7b3b5e74a4",
+                "text": "我和李娜分手了，心情很差。张伟陪我喝了一晚上酒，开导了我很久。"
+            },
+            {
+                "doc_type": "episode",
+                "ref_id": "ep-bddf32c663a3a070",
+                "text": "和李娜在一起三个月了，今天她送了我一块手表，好开心。"
+            },
+            {
+                "doc_type": "event",
+                "ref_id": "ev-f6522e7b3b5e74a4-1",
+                "text": "我和李娜分手，心情很差"
+            },
+            {
+                "doc_type": "event",
+                "ref_id": "ev-bddf32c663a3a070-0",
+                "text": "李娜送了我一块手表，我很开心"
+            }
+        ],
+        "docs_tagged_person_id": [
+            {
+                "id": "acme.alice.episode.ep-f6522e7b3b5e74a4",
+                "ref_id": "ep-f6522e7b3b5e74a4",
+                "person_ids": [
+                    "p-343aefbaa6e5",
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "episode"
+            },
+            {
+                "id": "acme.alice.episode.ep-bddf32c663a3a070",
+                "ref_id": "ep-bddf32c663a3a070",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "episode"
+            },
+            {
+                "id": "acme.alice.event.ev-f6522e7b3b5e74a4-1",
+                "ref_id": "ev-f6522e7b3b5e74a4-1",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "event"
+            },
+            {
+                "id": "acme.alice.event.ev-bddf32c663a3a070-0",
+                "ref_id": "ev-bddf32c663a3a070-0",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "event"
+            },
+            {
+                "id": "acme.alice.person.p-f0f08e1883b6",
+                "ref_id": "p-f0f08e1883b6",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "person"
+            },
+            {
+                "id": "acme.alice.fact.r-b945cfa1361d",
+                "ref_id": "r-b945cfa1361d",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "fact"
+            },
+            {
+                "id": "acme.alice.fact.r-b3d8ae027aa4",
+                "ref_id": "r-b3d8ae027aa4",
+                "person_ids": [
+                    "p-f0f08e1883b6"
+                ],
+                "doc_type": "fact"
+            }
+        ]
+    },
+    "agentcore": {
+        "records_in_person_namespace": 4,
+        "records_in_user_namespace_containing_name": 4,
+        "retrieve_with_person_id_filter": 4,
+        "raw_events_total": 10,
+        "raw_events_containing_name": 2
+    },
+    "cache_keys": [
+        "relmem:{acme:alice}:person:p-343aefbaa6e5",
+        "relmem:{acme:alice}:person:p-3dbfe53357f9",
+        "relmem:{acme:alice}:person:p-713ddd3a6430",
+        "relmem:{acme:alice}:person:p-e60a5017dbec",
+        "relmem:{acme:alice}:person:p-f0f08e1883b6"
+    ]
+}

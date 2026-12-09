@@ -1,0 +1,67 @@
+{
+    "Item": {
+        "audit_id": {
+            "S": "del-1796800769-90074fc3"
+        },
+        "count_aliases_deleted": {
+            "S": "1"
+        },
+        "count_cache_keys_deleted": {
+            "S": "5"
+        },
+        "count_episodes_deleted": {
+            "S": "1"
+        },
+        "count_episodes_redacted": {
+            "S": "1"
+        },
+        "count_events_deleted": {
+            "S": "2"
+        },
+        "count_events_redacted": {
+            "S": "0"
+        },
+        "count_memory_events_deleted": {
+            "S": "2"
+        },
+        "count_memory_records_deleted": {
+            "S": "4"
+        },
+        "count_merge_logs_deleted": {
+            "S": "0"
+        },
+        "count_person_nodes_deleted": {
+            "S": "1"
+        },
+        "count_search_docs_deleted": {
+            "S": "6"
+        },
+        "count_search_docs_redacted": {
+            "S": "1"
+        },
+        "finished_at": {
+            "S": "2026-12-09T07:19:32Z"
+        },
+        "person_id": {
+            "S": "p-f0f08e1883b6"
+        },
+        "requested_by": {
+            "S": "runtime-user:acme/alice"
+        },
+        "scope": {
+            "S": "person"
+        },
+        "started_at": {
+            "S": "2026-12-09T07:19:29Z"
+        },
+        "status": {
+            "S": "SUCCEEDED"
+        },
+        "tenant": {
+            "S": "acme"
+        },
+        "user": {
+            "S": "alice"
+        }
+    }
+}

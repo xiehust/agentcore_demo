@@ -1,0 +1,66 @@
+{
+    "persons": [
+        {
+            "id": "p-6c56205bcf2f",
+            "name": "王磊",
+            "aliases": [
+                "王磊"
+            ],
+            "closeness": 0.2251,
+            "pagerank": 0.1252401,
+            "community": 4,
+            "needs_confirmation": false
+        }
+    ],
+    "relations": [
+        {
+            "from_name": "我",
+            "type": "colleague",
+            "to_name": "王磊",
+            "valid_from": "2026-06-01",
+            "valid_to": null,
+            "recorded_at": "2026-12-09T07:16:02Z",
+            "invalidated_at": null,
+            "invalidated_by": null,
+            "id": "r-101428c60690",
+            "source_episode": "ep-80545e6ed8161215",
+            "mentions": 1,
+            "fact": "王磊是我的同事，担任产品经理"
+        }
+    ],
+    "possibly_same": [],
+    "node_counts": [
+        {
+            "labels": [
+                "Person",
+                "Self"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Person",
+                "Contact"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Alias"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Episode"
+            ],
+            "n": 1
+        },
+        {
+            "labels": [
+                "Event"
+            ],
+            "n": 1
+        }
+    ]
+}

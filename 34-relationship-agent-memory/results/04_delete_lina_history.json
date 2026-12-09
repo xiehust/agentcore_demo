@@ -1,0 +1,34 @@
+[
+    {
+        "state": "AuditStart",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{}}"
+    },
+    {
+        "state": "Verify",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"]}"
+    },
+    {
+        "state": "DeleteGraph",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"],\"raw_events\":[{\"session_id\":\"relmem-demo-session-alice-v6-0000000000000000\",\"event_id\":\"0000001777644000000#7f9bb3d6\"},{\"session_id\":\"relmem-demo-session-alice-v6-0000000000000000\",\"event_id\":\"0000001760961600000#3a823b18\"}],\"deleted_event_ids\":[\"ev-bddf32c663a3a070-0\",\"ev-f6522e7b3b5e74a4-1\"],\"deleted_episode_ids\":[\"ep-bddf32c663a3a070\"]}"
+    },
+    {
+        "state": "DeleteSearch",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1,\"search_docs_deleted\":6},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"],\"raw_events\":[{\"session_id\":\"relmem-demo-session-alice-v6-0000000000000000\",\"event_id\":\"0000001777644000000#7f9bb3d6\"},{\"session_id\":\"relmem-demo-session-alice-v6-0000000000000000\",\"event_id\":\"0000001760961600000#3a823b18\"}],\"deleted_event_ids\":[\"ev-bddf32c663a3a070-0\",\"ev-f6522e7b3b5e74a4-1\"],\"deleted_episode_ids\":[\"ep-bddf32c663a3a070\"]}"
+    },
+    {
+        "state": "DeleteMemory",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1,\"search_docs_deleted\":6,\"memory_records_deleted\":4,\"memory_events_deleted\":2},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"],\"deleted_event_ids\":[\"ev-bddf32c663a3a070-0\",\"ev-f6522e7b3b5e74a4-1\"],\"deleted_episode_ids\":[\"ep-bddf32c663a3a070\"],\"memory_namespace\":\"/tenant/acme/actor/alice/person/p-f0f08e1883b6/\"}"
+    },
+    {
+        "state": "InvalidateCache",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1,\"search_docs_deleted\":6,\"memory_records_deleted\":4,\"memory_events_deleted\":2,\"cache_keys_deleted\":5},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"],\"deleted_event_ids\":[\"ev-bddf32c663a3a070-0\",\"ev-f6522e7b3b5e74a4-1\"],\"deleted_episode_ids\":[\"ep-bddf32c663a3a070\"],\"memory_namespace\":\"/tenant/acme/actor/alice/person/p-f0f08e1883b6/\"}"
+    },
+    {
+        "state": "Recompute",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"scope\":\"person\",\"tenant\":\"acme\",\"user\":\"alice\",\"person_id\":\"p-f0f08e1883b6\",\"requested_by\":\"runtime-user:acme/alice\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1,\"search_docs_deleted\":6,\"memory_records_deleted\":4,\"memory_events_deleted\":2,\"cache_keys_deleted\":5},\"relation_ids\":[\"r-b945cfa1361d\",\"r-b3d8ae027aa4\"],\"deleted_event_ids\":[\"ev-bddf32c663a3a070-0\",\"ev-f6522e7b3b5e74a4-1\"],\"deleted_episode_ids\":[\"ep-bddf32c663a3a070\"],\"memory_namespace\":\"/tenant/acme/actor/alice/person/p-f0f08e1883b6/\"}"
+    },
+    {
+        "state": "AuditFinish",
+        "output": "{\"audit_id\":\"del-1796800769-90074fc3\",\"status\":\"SUCCEEDED\",\"counts\":{\"episodes_deleted\":1,\"episodes_redacted\":1,\"events_deleted\":2,\"events_redacted\":0,\"aliases_deleted\":1,\"person_nodes_deleted\":1,\"merge_logs_deleted\":0,\"search_docs_redacted\":1,\"search_docs_deleted\":6,\"memory_records_deleted\":4,\"memory_events_deleted\":2,\"cache_keys_deleted\":5}}"
+    }
+]
