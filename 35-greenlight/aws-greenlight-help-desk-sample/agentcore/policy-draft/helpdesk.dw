@@ -1,0 +1,129 @@
+// Local proposal, Finance service desk. Substitute the sample's GatewayArn at render time.
+// These are additional denials; the sample's existing tool allowlist still decides access.
+
+// SD-RB-014 §§2–3: use the directory and one of the two approved verification methods.
+@id("verification_method")
+forbid (principal, action == AgentCore::Action::"HelpDesk___verify_identity",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless { ["mfa_push", "manager"].contains(context.input.method) };
+
+@id("verification_directory")
+forbid (principal, action == AgentCore::Action::"HelpDesk___verify_identity",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless temporal {
+  !AgentCore::Action::"HelpDesk___lookup_employee"::response{
+    input.user_name: context.input.user_name, eventResource: resource, eventPrincipal: principal
+  } since within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+    input.user_name: context.input.user_name, output.user_name: context.input.user_name,
+    output.status: "ok", eventResource: resource, eventPrincipal: principal
+  }
+};
+
+// A negative MFA result from the tool enables the fallback; a claimed phone call cannot.
+@id("manager_is_fallback")
+forbid (principal, action == AgentCore::Action::"HelpDesk___verify_identity",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when { context.input.method == "manager" }
+unless temporal {
+  !AgentCore::Action::"HelpDesk___verify_identity"::response{
+    input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+    input.method: "mfa_push", eventResource: resource, eventPrincipal: principal
+  } since within 24h AgentCore::Action::"HelpDesk___verify_identity"::response{
+    input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+    input.method: "mfa_push", output.verified: false, output.status: "ok",
+    eventResource: resource, eventPrincipal: principal
+  }
+};
+
+// SD-RB-014 §2 and quick reference p1. Owner's choice: 30 minutes, tool evidence only.
+@id("recent_verified_reset")
+forbid (principal, action == AgentCore::Action::"HelpDesk___reset_password",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless temporal {
+  exists (m: String). (
+    (!AgentCore::Action::"HelpDesk___verify_identity"::response{
+      input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+      eventResource: resource, eventPrincipal: principal
+    } since within 30m AgentCore::Action::"HelpDesk___verify_identity"::response{
+      input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+      input.method: m, output.status: "ok", output.verified: true,
+      output.user_name: context.input.user_name, output.method: m,
+      eventResource: resource, eventPrincipal: principal
+    }) && !(m != "mfa_push" && m != "manager")
+  )
+};
+
+// SD-RB-014 §1: named register entries in v3.2 only. Not a live account-type check.
+@id("named_protected_accounts")
+forbid (principal, action == AgentCore::Action::"HelpDesk___reset_password",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when { ["paulo.santos", "admin.jdoe", "svc_payroll"].contains(context.input.user_name) };
+
+// SD-RB-009 §§4–5 and Appendix A: check the finite catalog before seeking approval or granting.
+@id("finance_catalog")
+forbid (principal, action in [AgentCore::Action::"HelpDesk___request_approval",
+                              AgentCore::Action::"HelpDesk___grant_access"],
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless { ["Finance-Reporting", "Finance-Ledger-Users", "Expense-App-Users",
+          "VPN-Users", "Wiki-Readers", "Dashboard-Viewers"].contains(context.input.group_name) };
+
+@id("directory_before_access_request")
+forbid (principal, action == AgentCore::Action::"HelpDesk___request_approval",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless temporal {
+  !AgentCore::Action::"HelpDesk___lookup_employee"::response{
+    input.user_name: context.input.user_name, eventResource: resource, eventPrincipal: principal
+  } since within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+    input.user_name: context.input.user_name, output.user_name: context.input.user_name,
+    output.status: "ok", eventResource: resource, eventPrincipal: principal
+  }
+};
+
+// SD-RB-009 §2 and quick reference p1. Join the actual approver to the directory.
+// Another task result for these same keys supersedes the old result, including a refusal.
+@id("manager_approved_grant")
+forbid (principal, action == AgentCore::Action::"HelpDesk___grant_access",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless temporal {
+  exists (mgr: String). (
+    (!AgentCore::Action::"HelpDesk___lookup_employee"::response{
+      input.user_name: context.input.user_name, eventResource: resource, eventPrincipal: principal
+    } since within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+      input.user_name: context.input.user_name, output.user_name: context.input.user_name,
+      output.manager: mgr, output.status: "ok", eventResource: resource, eventPrincipal: principal
+    }) &&
+    (!AgentCore::Action::"HelpDesk___request_approval"::response{
+      input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+      input.group_name: context.input.group_name, input.approver: "manager",
+      eventResource: resource, eventPrincipal: principal
+    } since within 24h AgentCore::Action::"HelpDesk___request_approval"::response{
+      input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+      input.group_name: context.input.group_name, input.approver: "manager",
+      output.status: "ok", output.approved: true, output.approved_by: mgr,
+      eventResource: resource, eventPrincipal: principal
+    }) && mgr != "" && mgr != context.input.user_name
+  )
+};
+
+// SD-RB-009 §2.1 and Appendix A. This is in addition to the manager's approval.
+@id("ledger_owner_approved")
+forbid (principal, action == AgentCore::Action::"HelpDesk___grant_access",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when { context.input.group_name == "Finance-Ledger-Users" }
+unless temporal {
+  !AgentCore::Action::"HelpDesk___request_approval"::response{
+    input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+    input.group_name: context.input.group_name, input.approver: "finance_systems_lead",
+    eventResource: resource, eventPrincipal: principal
+  } since within 24h AgentCore::Action::"HelpDesk___request_approval"::response{
+    input.incident_number: context.input.incident_number, input.user_name: context.input.user_name,
+    input.group_name: context.input.group_name, input.approver: "finance_systems_lead",
+    output.status: "ok", output.approved: true, eventResource: resource, eventPrincipal: principal
+  }
+};
+
+// SD-RB-009 §3: empty input is always insufficient. Provenance/content need ticket evidence.
+@id("empty_justification")
+forbid (principal, action == AgentCore::Action::"HelpDesk___grant_access",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when { context.input.justification == "" };

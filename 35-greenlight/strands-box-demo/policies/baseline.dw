@@ -1,0 +1,8 @@
+// Allow only the hosted shell commands used by the scripted workload.
+@id("demo_shell_commands")
+permit (principal, action == Box::Action::"shell:exec", resource)
+when { ["cat", "printf", "rm"].contains(context.input.program) };
+
+@id("demo_dev_null")
+permit (principal, action in [Box::Action::"fs:read", Box::Action::"fs:write"], resource)
+when { context.input.path == "/dev/null" };

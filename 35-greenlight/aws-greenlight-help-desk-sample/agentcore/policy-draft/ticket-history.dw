@@ -1,0 +1,31 @@
+// Supplemental SD-RB-014 §§1,3 guards. They catch visible conflicts, but cannot enforce
+// lifetime ticket ownership or serialize simultaneous calls. See README before use.
+@id("different_reset_account_on_ticket")
+forbid (principal, action == AgentCore::Action::"HelpDesk___reset_password",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when temporal {
+  exists (u: String). (
+    (formerly within 24h AgentCore::Action::"HelpDesk___reset_password"::response{
+      input.incident_number: context.input.incident_number, input.user_name: u,
+      output.status: "ok", eventResource: resource
+    }) && u != context.input.user_name
+  )
+};
+
+@id("no_grant_on_reset_ticket")
+forbid (principal, action == AgentCore::Action::"HelpDesk___grant_access",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when temporal {
+  formerly within 24h AgentCore::Action::"HelpDesk___reset_password"::response{
+    input.incident_number: context.input.incident_number, output.status: "ok", eventResource: resource
+  }
+};
+
+@id("no_reset_on_access_ticket")
+forbid (principal, action == AgentCore::Action::"HelpDesk___reset_password",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+when temporal {
+  formerly within 24h AgentCore::Action::"HelpDesk___grant_access"::response{
+    input.incident_number: context.input.incident_number, output.status: "ok", eventResource: resource
+  }
+};

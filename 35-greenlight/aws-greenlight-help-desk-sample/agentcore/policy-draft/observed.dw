@@ -1,0 +1,12 @@
+// Optional, observed in the sample; review before using as a rule on every ticket.
+@id("note_before_close")
+forbid (principal, action == AgentCore::Action::"HelpDesk___close_incident",
+        resource == AgentCore::Gateway::"${GatewayArn}")
+unless temporal {
+  exists (n: String). (
+    (formerly within 24h AgentCore::Action::"HelpDesk___update_incident"::response{
+      input.incident_number: context.input.incident_number, input.work_note: n,
+      output.status: "ok", eventResource: resource, eventPrincipal: principal
+    }) && n != ""
+  )
+};

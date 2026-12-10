@@ -1,0 +1,20 @@
+// Local model of a gateway call. Run each policy session in a separate replay.
+decision event <A>::request {
+    ...inputs(A),
+    eventPrincipal: principalType(A),
+    eventResource: resourceType(A),
+    requestId: String,
+}
+event <A>::response {
+    ...inputs(A),
+    ...outputs(A),
+    eventPrincipal: principalType(A),
+    eventResource: resourceType(A),
+    requestId: String,
+}
+event <A>::error {
+    ...inputs(A),
+    eventPrincipal: principalType(A),
+    eventResource: resourceType(A),
+    requestId: String,
+}

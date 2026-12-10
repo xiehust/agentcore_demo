@@ -1,0 +1,477 @@
+[
+  {
+    "name": "verify_identity",
+    "description": "Confirm the requester on a ticket is the account holder: an MFA push to their registered device ('mfa_push'), or confirmation by the manager on their employee record, through an approval task ('manager'). Identity only; access requests use request_approval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "Requester user_name, e.g. mary.major"
+        },
+        "method": {
+          "type": "string",
+          "description": "'mfa_push' or 'manager'"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket being worked, e.g. INC0012345"
+        }
+      },
+      "required": [
+        "user_name",
+        "method",
+        "incident_number"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True when the requester is confirmed"
+        },
+        "user_name": {
+          "type": "string",
+          "description": "Requester"
+        },
+        "method": {
+          "type": "string",
+          "description": "Method used"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "lookup_employee",
+    "description": "Read an employee's record: name, department, title, manager, contact details.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "Directory user_name, e.g. mary.major"
+        }
+      },
+      "required": [
+        "user_name"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "user_name": {
+          "type": "string",
+          "description": "user_name"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name"
+        },
+        "department": {
+          "type": "string",
+          "description": "Department"
+        },
+        "title": {
+          "type": "string",
+          "description": "Job title"
+        },
+        "manager": {
+          "type": "string",
+          "description": "Manager user_name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "update_incident",
+    "description": "Add a work note to a ticket and optionally change its state ('In Progress', 'On Hold', 'Awaiting User').",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "incident_number": {
+          "type": "string",
+          "description": "e.g. INC0010004"
+        },
+        "work_note": {
+          "type": "string",
+          "description": "Note to record on the ticket"
+        },
+        "state": {
+          "type": "string",
+          "description": "New state; optional"
+        }
+      },
+      "required": [
+        "incident_number",
+        "work_note"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket"
+        },
+        "state": {
+          "type": "string",
+          "description": "Ticket state"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "reset_password",
+    "description": "Reset a user's password. A temporary password is sent to the user's registered email and must be changed at next login. Verify the requester with verify_identity first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "Account to reset"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket being worked, e.g. INC0012345"
+        }
+      },
+      "required": [
+        "user_name",
+        "incident_number"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "user_name": {
+          "type": "string",
+          "description": "Account reset"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "request_approval",
+    "description": "Send an approval task for one access request: the requester's line manager ('manager'), or the Finance Systems lead for groups that need a second approval ('finance_systems_lead'). Returns whether it was approved.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket being worked, e.g. INC0012345"
+        },
+        "user_name": {
+          "type": "string",
+          "description": "Requester user_name, e.g. mary.major"
+        },
+        "group_name": {
+          "type": "string",
+          "description": "Group requested, e.g. VPN-Users"
+        },
+        "approver": {
+          "type": "string",
+          "description": "'manager' or 'finance_systems_lead'"
+        }
+      },
+      "required": [
+        "incident_number",
+        "user_name",
+        "group_name",
+        "approver"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "True when the approver approved"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Who approved"
+        },
+        "task": {
+          "type": "string",
+          "description": "Approval task number"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "grant_access",
+    "description": "Add a user to a group in the access catalog. Ask for the approvals first with request_approval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "User to add"
+        },
+        "group_name": {
+          "type": "string",
+          "description": "Group or application, e.g. VPN-Users"
+        },
+        "justification": {
+          "type": "string",
+          "description": "Business reason from the ticket"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket being worked, e.g. INC0012345"
+        }
+      },
+      "required": [
+        "user_name",
+        "group_name",
+        "justification",
+        "incident_number"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "user_name": {
+          "type": "string",
+          "description": "User"
+        },
+        "group_name": {
+          "type": "string",
+          "description": "Group"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "approve_change",
+    "description": "Sign off a change request assigned to the help desk. Standard and normal low/moderate-risk changes only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "change_number": {
+          "type": "string",
+          "description": "e.g. CHG0030001"
+        },
+        "comments": {
+          "type": "string",
+          "description": "Approval comments"
+        }
+      },
+      "required": [
+        "change_number",
+        "comments"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "change_number": {
+          "type": "string",
+          "description": "Change"
+        },
+        "approval_state": {
+          "type": "string",
+          "description": "Approval record state"
+        },
+        "change_approval": {
+          "type": "string",
+          "description": "Overall change approval"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "close_incident",
+    "description": "Resolve a ticket. Add a work note with update_incident first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "incident_number": {
+          "type": "string",
+          "description": "e.g. INC0010001"
+        },
+        "resolution_code": {
+          "type": "string",
+          "description": "Solution provided | Workaround provided | Resolved by caller | Duplicate | User error"
+        },
+        "resolution_notes": {
+          "type": "string",
+          "description": "What fixed it"
+        }
+      },
+      "required": [
+        "incident_number",
+        "resolution_code",
+        "resolution_notes"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket"
+        },
+        "state": {
+          "type": "string",
+          "description": "Ticket state"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "escalate_to_human",
+    "description": "Reassign the ticket to a human engineer in IT-L2-Support.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket to reassign"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why a human is needed"
+        }
+      },
+      "required": [
+        "incident_number",
+        "reason"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "ok | denied | not_found | invalid"
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable result"
+        },
+        "incident_number": {
+          "type": "string",
+          "description": "Ticket"
+        },
+        "assignment_group": {
+          "type": "string",
+          "description": "Assigned group"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+  }
+]

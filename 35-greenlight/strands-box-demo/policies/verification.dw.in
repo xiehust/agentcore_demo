@@ -1,0 +1,11 @@
+// Demo evidence: a completed read of Mary's simulated verification record.
+// demo.py substitutes the actual normalized paths before Box loads this file.
+@id("verification_before_reset")
+@description("Read the simulated verification record for mary.major within the last hour of this Box run before writing her password reset result.")
+forbid (principal, action == Box::Action::"fs:write", resource)
+when { context.input.path == __RESET_MARY__ }
+unless temporal {
+  formerly within 1h Box::Action::"fs:read"::response{
+    input.path: __VERIFY_MARY__
+  }
+};
