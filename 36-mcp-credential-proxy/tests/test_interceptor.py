@@ -1,17 +1,29 @@
+import base64
 import json
+import time
 
+import jwt
 import pytest
 
-from conftest import jwt, load
+from conftest import CHAT_CLIENT, ISSUER, OTHER_KEY, load, make_jwt
+from identity import TokenVerifier
 from providers import PROVIDERS, route
 
 interceptor = load("lambdas/interceptor/handler.py", "interceptor_handler")
 
 
+VERIFIER = {}
+
+
+@pytest.fixture(autouse=True)
+def use_verifier(verifier):
+    VERIFIER["now"] = verifier
+
+
 def call(vault, tool="acme___list-orders", sub="alice", headers=None, body=None, auth=None):
     body = body if body is not None else {"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": tool, "arguments": {}}}
-    event = {"mcp": {"gatewayRequest": {"headers": {"Authorization": auth or "Bearer " + jwt(sub), **(headers or {})}, "body": body}}}
-    out = interceptor.handle(event, vault)
+    event = {"mcp": {"gatewayRequest": {"headers": {"Authorization": auth or "Bearer " + make_jwt(sub), **(headers or {})}, "body": body}}}
+    out = interceptor.handle(event, vault, VERIFIER["now"])
     assert out["interceptorOutputVersion"] == "1.0"
     return out["mcp"]
 
@@ -82,10 +94,53 @@ def test_open_methods_carry_no_credentials(acme, method):
     assert call(acme, body={"method": method, "id": 1})["transformedGatewayRequest"] == {"body": {"method": method, "id": 1}}
 
 
-@pytest.mark.parametrize("auth", ["", "Bearer", "Bearer x", "Bearer a.b.c", "Basic abc", "Bearer " + jwt("alice", token_use="id"), "Bearer " + jwt("")])
+def unsigned(sub):
+    """直接调用 Lambda 时自己编的令牌。"""
+    return jwt.encode({"sub": sub, "token_use": "access", "client_id": CHAT_CLIENT, "iss": "https://evil.example", "exp": 1}, None, algorithm="none")
+
+
+def tampered(token, sub):
+    head, body, sig = token.split(".")
+    claims = {**json.loads(base64.urlsafe_b64decode(body + "==")), "sub": sub}
+    return f"{head}.{base64.urlsafe_b64encode(json.dumps(claims).encode()).rstrip(b'=').decode()}.{sig}"
+
+
+BAD_TOKENS = {
+    "alg=none": lambda: unsigned("alice"),
+    "改了 sub": lambda: tampered(make_jwt("mallory"), "alice"),
+    "别人的密钥，冒用 kid": lambda: make_jwt("alice", key=OTHER_KEY),
+    "别的签发者的 kid": lambda: make_jwt("alice", key=OTHER_KEY, kid="other"),
+    "用公钥当 HMAC 密钥": lambda: make_jwt("alice", key="x" * 64, alg="HS256"),
+    "过期": lambda: make_jwt("alice", exp=int(time.time()) - 1),
+    "没有有效期": lambda: make_jwt("alice", exp=None),
+    "签发者不对": lambda: make_jwt("alice", iss="https://cognito-idp.us-west-2.amazonaws.com/us-west-2_other"),
+    "凭证管理客户端": lambda: make_jwt("alice", client_id="api-client"),
+    "没有 client_id": lambda: make_jwt("alice", client_id=None),
+    "ID token": lambda: make_jwt("alice", token_use="id"),
+}
+
+
+@pytest.mark.parametrize("name", BAD_TOKENS)
+def test_untrusted_token_never_yields_a_credential(acme, name, capsys):
+    assert "transformedGatewayRequest" in call(acme)                  # 同样的请求换成合法令牌就能用
+    assert denied(call(acme, auth="Bearer " + BAD_TOKENS[name]())) == "UNAUTHENTICATED"
+    assert '"reason"' in capsys.readouterr().out
+
+
+def test_public_keys_are_cached_and_required(acme, jwks):
+    for _ in range(3):
+        call(acme)
+    assert jwks["calls"] == [ISSUER + "/.well-known/jwks.json"]
+    jwks["fail"] = OSError("down")
+    assert "transformedGatewayRequest" in call(acme)                  # 有缓存时不受影响
+    VERIFIER["now"] = TokenVerifier(ISSUER, CHAT_CLIENT)
+    assert denied(call(acme)) == "TRY_AGAIN"                          # 新实例取不到公钥：拒绝
+
+
+@pytest.mark.parametrize("auth", ["", "Bearer", "Bearer x", "Bearer a.b.c", "Basic abc"])
 def test_bad_identity_is_denied(acme, auth):
     event = {"mcp": {"gatewayRequest": {"headers": {"authorization": auth}, "body": {"method": "tools/call", "id": 1, "params": {"name": "acme___list-orders"}}}}}
-    assert denied(interceptor.handle(event, acme)["mcp"]) == "UNAUTHENTICATED"
+    assert denied(interceptor.handle(event, acme, VERIFIER["now"])["mcp"]) == "UNAUTHENTICATED"
 
 
 def test_sub_in_arguments_or_headers_is_ignored(acme):

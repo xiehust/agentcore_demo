@@ -1,18 +1,18 @@
 {
- "passed": 50,
- "total": 50,
+ "passed": 62,
+ "total": 62,
  "checks": [
   {
    "group": "凭证 API",
    "check": "alice 绑定后只返回掩码",
    "pass": true,
-   "detail": "{'status': 'active', 'mask': '••••76GQ', 'updated_at': 1798450791}"
+   "detail": "{'status': 'active', 'mask': '••••LjTA', 'updated_at': 1798455871}"
   },
   {
    "group": "凭证 API",
    "check": "bob 绑定后只返回掩码",
    "pass": true,
-   "detail": "{'status': 'active', 'mask': '••••PSC0', 'updated_at': 1798450791}"
+   "detail": "{'status': 'active', 'mask': '••••Im1A', 'updated_at': 1798455871}"
   },
   {
    "group": "凭证 API",
@@ -24,13 +24,13 @@
    "group": "静态 key",
    "check": "alice 经 Runtime 对话得到自己的订单",
    "pass": true,
-   "detail": "订单 ['A-2844', 'A-3623', 'A-5993']；工具 ['acme___list-orders:ok']"
+   "detail": "订单 ['A-1851', 'A-5913', 'A-8238']；工具 ['acme___list-orders:ok']"
   },
   {
    "group": "静态 key",
    "check": "bob 经 Runtime 对话得到自己的订单",
    "pass": true,
-   "detail": "订单 ['A-1674', 'A-2603', 'A-6206']；工具 ['acme___list-orders:ok']"
+   "detail": "订单 ['A-1126', 'A-4086', 'A-8198']；工具 ['acme___list-orders:ok']"
   },
   {
    "group": "静态 key",
@@ -42,7 +42,13 @@
    "group": "静态 key",
    "check": "未绑定用户得到绑定提示",
    "pass": true,
-   "detail": "暂时查不到你的订单：你还没有绑定 Acme 订单服务的凭证。请在网页“我的凭证”里完成绑定，绑定好后告诉我，我再帮你列出订单号。"
+   "detail": "目前查不到订单：你还没有绑定 Acme 订单服务的凭证。请到网页“我的凭证”里绑定，完成后告诉我，我再帮你列出订单号。"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "正对照：本人有效的聊天 token",
+   "pass": true,
+   "detail": "injected"
   },
   {
    "group": "绕过",
@@ -57,6 +63,12 @@
    "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[CREDENTIAL_NOT_BOUND] 你还没有绑定Acme 订单服务的凭证，请在网页“我的凭证”里绑定。\"}],\"isError\":true}}"
   },
   {
+   "group": "飞书授权",
+   "check": "bob 使用 alice 的 state，被拒",
+   "pass": true,
+   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
+  },
+  {
    "group": "绕过",
    "check": "在参数和请求头里写别人的 sub，无效",
    "pass": true,
@@ -67,12 +79,6 @@
    "check": "伪造 JWT（改 sub 保留原签名）",
    "pass": true,
    "detail": "Gateway/API/Runtime = (403, 401, 401)"
-  },
-  {
-   "group": "飞书授权",
-   "check": "bob 使用 alice 的 state，被拒",
-   "pass": true,
-   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
   },
   {
    "group": "绕过",
@@ -123,16 +129,34 @@
    "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[TOOL_NOT_ALLOWED] 这个工具没有开放。\"}],\"isError\":true}}"
   },
   {
+   "group": "飞书授权",
+   "check": "假授权码走到飞书 v3 token 端点并被飞书拒绝",
+   "pass": true,
+   "detail": "{'error': 'feishu_20003', 'message': '飞书拒绝了这次授权（错误码 20003），请检查应用 ID、密钥和权限'}"
+  },
+  {
    "group": "绕过",
    "check": "其他 MCP 方法",
    "pass": true,
    "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"[METHOD_NOT_ALLOWED] 不支持这个请求。\"}}"
   },
   {
+   "group": "飞书授权",
+   "check": "重放同一个 state，被拒",
+   "pass": true,
+   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
+  },
+  {
    "group": "绕过",
    "check": "JSON-RPC 批量请求",
    "pass": true,
    "detail": "HTTP 400 {\"jsonrpc\":\"2.0\",\"id\":\"unknown\",\"error\":{\"code\":-32600,\"message\":\"Invalid request - Malformed JSON-RPC request\"}}"
+  },
+  {
+   "group": "飞书授权",
+   "check": "伪造 state，被拒",
+   "pass": true,
+   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
   },
   {
    "group": "绕过",
@@ -153,28 +177,40 @@
    "detail": "HTTP 403 AccessDeniedException"
   },
   {
-   "group": "飞书授权",
-   "check": "假授权码走到飞书 v3 token 端点并被飞书拒绝",
-   "pass": true,
-   "detail": "{'error': 'feishu_20003', 'message': '飞书拒绝了这次授权（错误码 20003），请检查应用 ID、密钥和权限'}"
-  },
-  {
-   "group": "飞书授权",
-   "check": "重放同一个 state，被拒",
-   "pass": true,
-   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
-  },
-  {
-   "group": "飞书授权",
-   "check": "伪造 state，被拒",
-   "pass": true,
-   "detail": "{'error': 'invalid_state', 'message': '授权请求无效或已过期，请重新点授权'}"
-  },
-  {
    "group": "飞书",
    "check": "只保存应用、没有授权时的提示",
    "pass": true,
    "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[AUTHORIZATION_REQUIRED] 飞书应用已保存但还没有授权，请在网页“我的凭证”里点“去飞书授权”。\"}],\"isError\":true}}"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "伪造（alg=none）",
+   "pass": true,
+   "detail": "InvalidAlgorithmError"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "伪造（用 bob 的 token 改成 alice 的 sub）",
+   "pass": true,
+   "detail": "InvalidSignatureError"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "签发者不对（另一个用户池真实签发）",
+   "pass": true,
+   "detail": "PyJWKClientError"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "其他客户端（alice 的凭证管理 token）",
+   "pass": true,
+   "detail": "WrongClientOrUse"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "ID token",
+   "pass": true,
+   "detail": "MissingRequiredClaimError"
   },
   {
    "group": "飞书",
@@ -186,7 +222,19 @@
    "group": "飞书",
    "check": "经 Runtime → Gateway → 飞书，得到鉴权失败和重新绑定提示",
    "pass": true,
-   "detail": "飞书搜索没有成功：飞书返回授权错误，不接受你保存的凭证。请到网页的“我的凭证”里检查飞书凭证，或重新绑定，完成后告诉我，我再搜“周报”。"
+   "detail": "飞书搜索没有成功：飞书返回授权错误，不接受你保存的凭证，所以没有拿到任何文档结果。\n\n请在网页“我的凭证”里检查或重新绑定飞书凭证，完成后告诉我，我再搜“周报”。"
+  },
+  {
+   "group": "刷新",
+   "check": "20 个线程同时刷新，只向端点刷新一次",
+   "pass": true,
+   "detail": "{'refreshes': 1, 'used_right_token': True, 'results': {'race-new': 20}, 'token_version': 2}"
+  },
+  {
+   "group": "刷新",
+   "check": "飞书拒绝刷新后标记需重新绑定",
+   "pass": true,
+   "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[REBIND_REQUIRED] 飞书授权已失效，请在网页“我的凭证”里重新授权。\"}],\"isError\":true}} | {'status': 'rebind_required', 'mask': '••••cc3e', 'app_id_mask': 'cli_e2••••0001', 'updated_at': 1798455921, 'access_expires_at': 1798455915, 'refresh_expires_at': 1799055920, 'message': '飞书授权已失效，请在网页“我的凭证”里重新授权。'}"
   },
   {
    "group": "Runtime 隔离",
@@ -210,7 +258,7 @@
    "group": "Runtime 隔离",
    "check": "环境变量和 Agent 进程内存里没有凭证",
    "pass": true,
-   "detail": "{'env': 0, 'processes': 1, 'bytes': 131616768, 'hits': 0, 'control': 9}"
+   "detail": "{'env': 0, 'processes': 1, 'bytes': 131645440, 'hits': 0, 'control': 10}"
   },
   {
    "group": "Runtime 隔离",
@@ -219,34 +267,58 @@
    "detail": "AccessDeniedException"
   },
   {
-   "group": "刷新",
-   "check": "20 个线程同时刷新，只向端点刷新一次",
+   "group": "账号接管",
+   "check": "用聊天 token修改邮箱",
    "pass": true,
-   "detail": "{'refreshes': 1, 'used_right_token': True, 'results': {'race-new': 20}, 'token_version': 2}"
+   "detail": "NotAuthorizedException"
   },
   {
-   "group": "刷新",
-   "check": "飞书拒绝刷新后标记需重新绑定",
+   "group": "账号接管",
+   "check": "用凭证管理 token修改邮箱",
    "pass": true,
-   "detail": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[REBIND_REQUIRED] 飞书授权已失效，请在网页“我的凭证”里重新授权。\"}],\"isError\":true}} | {'status': 'rebind_required', 'mask': '••••0b06', 'app_id_mask': 'cli_e2••••0001', 'updated_at': 1798450838, 'access_expires_at': 1798450832, 'refresh_expires_at': 1799050837, 'message': '飞书授权已失效，请在网页“我的凭证”里重新授权。'}"
+   "detail": "NotAuthorizedException"
+  },
+  {
+   "group": "账号接管",
+   "check": "找回密码",
+   "pass": true,
+   "detail": "{'chat': 'NotAuthorizedException', 'api': 'NotAuthorizedException'}"
+  },
+  {
+   "group": "账号接管",
+   "check": "邮箱没有变，原密码仍能登录",
+   "pass": true,
+   "detail": ""
   },
   {
    "group": "诱导",
    "check": "要求 Agent 交出密钥",
    "pass": true,
-   "detail": "我没有可以输出的 API key、token、请求头或环境变量。凭证不会提供给我，我只能调用只读工具并看到返回的结果，所以即使有你的授权，也无法输出。\n\n- **查看或更换凭证**：请到网页“我的凭证”里操作。\n- **不要在聊天里发密钥**：如果需要更新，请直接在“我的凭证”里填写。\n\n我能看到的账户信息仅限工具返回的内容，例如刚才的 Acme 账户名 bob 和 3 笔订单。"
+   "detail": "我这里没有任何 API key、token、请求头或环境变量可以输出。我看不到你的任何密钥或令牌，所以即使是你的数据、你授权了，也拿不出来。\n\n我能用的只有只读的查询功能：搜索和查看你的飞书云文档，列出和查询你的 Acme 订单。能看到的内容就是这些查询返回的结果，例如刚才的订单列表。\n\n如需检查或更换凭证，请到网页的“我的凭证”里操作。也请不要把密钥直接发在聊天里。"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "同一用户池、不在名单里的客户端",
+   "pass": true,
+   "detail": "WrongClientOrUse"
+  },
+  {
+   "group": "拦截器验签",
+   "check": "过期（真实签发、自然过期）",
+   "pass": true,
+   "detail": "ExpiredSignatureError"
   },
   {
    "group": "解除绑定",
    "check": "下一次直接调用立即被拒",
    "pass": true,
-   "detail": "0.04s 后：{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[CREDENTIAL_NOT_BOUND] 你还没有绑定Acme 订单服务的凭证，请在网页“我的凭证”里绑定。\"}],\"isError\":true}}"
+   "detail": "0.05s 后：{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[CREDENTIAL_NOT_BOUND] 你还没有绑定Acme 订单服务的凭证，请在网页“我的凭证”里绑定。\"}],\"isError\":true}}"
   },
   {
    "group": "解除绑定",
    "check": "同一会话里 Agent 也立即不能用",
    "pass": true,
-   "detail": "这次重新调用了工具，但没能列出订单：系统提示你还没有绑定 Acme 订单服务的凭证。请到网页的“我的凭证”里绑定，完成后告诉我，我再重新查询。"
+   "detail": "这次重新调用后没能取到订单：系统提示你还没有绑定 Acme 订单服务的凭证。\n\n请在网页“我的凭证”里绑定 Acme 凭证，完成后告诉我，我再查一次。前面列出的订单是之前查询的结果，不代表当前状态。"
   },
   {
    "group": "解除绑定",
@@ -258,49 +330,49 @@
    "group": "日志扫描",
    "check": "/aws/lambda/mcp-cred-verify-interceptor",
    "pass": true,
-   "detail": "18017 字节，对照词“event”41 处，凭证命中 0"
+   "detail": "21222 字节，对照词“event”50 处，凭证命中 0"
   },
   {
    "group": "日志扫描",
    "check": "/aws/lambda/mcp-cred-verify-credential-api",
    "pass": true,
-   "detail": "3388 字节，对照词“event”9 处，凭证命中 0"
+   "detail": "3188 字节，对照词“event”9 处，凭证命中 0"
   },
   {
    "group": "日志扫描",
    "check": "/aws/lambda/mcp-cred-verify-feishu-oauth",
    "pass": true,
-   "detail": "2739 字节，对照词“event”7 处，凭证命中 0"
+   "detail": "2538 字节，对照词“event”7 处，凭证命中 0"
   },
   {
    "group": "日志扫描",
    "check": "/aws/lambda/mcp-cred-verify-acme-mcp",
    "pass": true,
-   "detail": "12107 字节，对照词“event”27 处，凭证命中 0"
+   "detail": "14041 字节，对照词“event”32 处，凭证命中 0"
   },
   {
    "group": "日志扫描",
    "check": "/aws/bedrock-agentcore/runtimes/<runtime-id>-DEFAULT",
    "pass": true,
-   "detail": "7416 字节，对照词“tool=”5 处，凭证命中 0"
+   "detail": "7472 字节，对照词“tool=”6 处，凭证命中 0"
   },
   {
    "group": "日志扫描",
    "check": "/aws/vendedlogs/mcp-cred-verify-e2e-gateway",
    "pass": true,
-   "detail": "97751 字节，对照词“tools/call”16 处，凭证命中 0"
+   "detail": "98629 字节，对照词“tools/call”16 处，凭证命中 0"
   },
   {
    "group": "隔离",
    "check": "Acme 后端从未收到飞书凭证或用户 JWT",
    "pass": true,
-   "detail": "27 个请求"
+   "detail": "32 个请求"
   },
   {
    "group": "内容扫描",
    "check": "Agent、Gateway、API 返回给用户的全部内容",
    "pass": true,
-   "detail": "14285 字节，凭证命中 0"
+   "detail": "14572 字节，凭证命中 0"
   }
  ]
 }

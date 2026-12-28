@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-from common import HERE, TAG, Deployment, add_args, retry, wait
+from common import HERE, Deployment, add_args, retry, wait
 
 sys.path.insert(0, str(HERE / "lambdas" / "shared"))
 from providers import PROVIDERS  # noqa: E402
@@ -35,8 +35,8 @@ ACME_TOOLS = [
 ]
 
 
-def kv(tags_key="Key", value_key="Value"):
-    return [{tags_key: "project", value_key: TAG}]
+def kv(d, tags_key="Key", value_key="Value"):
+    return [{tags_key: k, value_key: v} for k, v in d.tags.items()]
 
 
 # ---------- 打包 ----------
@@ -64,7 +64,7 @@ def build(d):
     base = HERE / ".build" / d.prefix
     base.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(2) as ex:
-        list(ex.map(lambda a: pip_install(*a), [(base / "crypto", "cryptography==46.0.3"), (base / "agent", "-r", str(HERE / "agent/requirements.txt"))]))
+        list(ex.map(lambda a: pip_install(*a), [(base / "crypto", "-r", str(HERE / "lambdas/requirements.txt")), (base / "agent", "-r", str(HERE / "agent/requirements.txt"))]))
     shared = HERE / "lambdas/shared"
     zips = {n: zip_dir(base / "crypto", shared, HERE / "lambdas" / n.replace("-", "_") / "handler.py")
             for n in ("interceptor", "credential-api", "feishu-oauth")}
@@ -78,16 +78,13 @@ def storage(d):
     for name, keys in {"credentials": ["sub", "provider"], "states": ["state_hash"], "acme": ["key_hash"]}.items():
         full = f"{d.prefix}-{name}"
         d.ensure("table", full, lambda: ddb.create_table(
-            TableName=full, BillingMode="PAY_PER_REQUEST", Tags=kv(),
+            TableName=full, BillingMode="PAY_PER_REQUEST", Tags=kv(d),
             AttributeDefinitions=[{"AttributeName": k, "AttributeType": "S"} for k in keys],
             KeySchema=[{"AttributeName": k, "KeyType": t} for k, t in zip(keys, ("HASH", "RANGE"))]) and None)
     for fn in (*ROUTES, "interceptor", "acme-mcp"):
         group = f"/aws/lambda/{d.prefix}-{fn}"
-
-        def create():
-            logs.create_log_group(logGroupName=group, tags={"project": TAG})
-            logs.put_retention_policy(logGroupName=group, retentionInDays=7)
-        d.ensure("log_group", group, create)
+        d.ensure("log_group", group, lambda: logs.create_log_group(logGroupName=group, tags=d.tags) and None)
+        logs.put_retention_policy(logGroupName=group, retentionInDays=7)
     waiter = ddb.get_waiter("table_exists")
     for name in ("credentials", "states", "acme"):
         waiter.wait(TableName=f"{d.prefix}-{name}", WaiterConfig={"Delay": 2})
@@ -127,13 +124,16 @@ def roles(d):
         trust = {"Effect": "Allow", "Principal": {"Service": f"{service}.amazonaws.com"}, "Action": "sts:AssumeRole", **({"Condition": condition} if condition else {})}
         full = f"{p}-{name}"
         out[name] = d.ensure("role", full, lambda: {"arn": iam.create_role(
-            RoleName=full, Tags=kv(), AssumeRolePolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": [trust]}))["Role"]["Arn"]})["arn"]
+            RoleName=full, Tags=kv(d), AssumeRolePolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": [trust]}))["Role"]["Arn"]})["arn"]
         iam.put_role_policy(RoleName=full, PolicyName="inline", PolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": statements}))
     return out
 
 
 def encryption_key(d, role):
-    """密钥策略不给账号管理员加解密权限，也不委托给 IAM 策略：别的角色即使有 kms:* 也解不开。"""
+    """密钥策略不给账号管理员加解密权限：别的角色光有 kms:Decrypt 解不开。
+
+    挡不住能改密钥策略（kms:PutKeyPolicy）的人，这一条必须留给管理员，否则密钥无法管理。
+    """
     context = {"Null": {"kms:EncryptionContext:sub": "false", "kms:EncryptionContext:provider": "false"},
                "ForAllValues:StringEquals": {"kms:EncryptionContextKeys": ["sub", "provider"]}}
     feishu = {**context, "StringEquals": {"kms:EncryptionContext:provider": "feishu"}}
@@ -148,7 +148,7 @@ def encryption_key(d, role):
     kms, text = d.client("kms"), json.dumps(policy)
 
     def create():
-        k = retry(lambda: kms.create_key(Description=f"{d.prefix} user credentials", Policy=text, Tags=kv("TagKey", "TagValue")), {"MalformedPolicyDocumentException"})
+        k = retry(lambda: kms.create_key(Description=f"{d.prefix} user credentials", Policy=text, Tags=kv(d, "TagKey", "TagValue")), {"MalformedPolicyDocumentException"})
         return {"arn": k["KeyMetadata"]["Arn"]}
     arn = d.ensure("kms_key", f"{d.prefix}-credentials", create)["arn"]
     retry(lambda: kms.put_key_policy(KeyId=arn, PolicyName="default", Policy=text), {"MalformedPolicyDocumentException"})
@@ -161,11 +161,10 @@ def function(d, name, role_arn, code, env, timeout):
     lam, full = d.client("lambda"), f"{d.prefix}-{name}"
     waiter = lambda w: lam.get_waiter(w).wait(FunctionName=full, WaiterConfig={"Delay": 1, "MaxAttempts": 120})
     cfg = dict(FunctionName=full, Role=role_arn, Handler="handler.handler", Runtime="python3.13", MemorySize=1024, Timeout=timeout, Environment={"Variables": env})
-    existed = d.find("lambda", full)
     d.ensure("lambda", full, lambda: {"arn": retry(lambda: lam.create_function(
-        **cfg, Architectures=["arm64"], Tags={"project": TAG}, Code={"ZipFile": code}), {"InvalidParameterValueException", "AccessDeniedException"})["FunctionArn"]})
+        **cfg, Architectures=["arm64"], Tags=d.tags, Code={"ZipFile": code}), {"InvalidParameterValueException", "AccessDeniedException"})["FunctionArn"]})
     waiter("function_active_v2")
-    if existed:
+    if ("lambda", full) not in d.fresh:
         lam.update_function_configuration(**cfg)
         waiter("function_updated_v2")
         lam.update_function_code(FunctionName=full, ZipFile=code)
@@ -197,29 +196,64 @@ def acme(d, role_arn, code):
 
 
 # ---------- 登录与 API ----------
+# 聊天 token 会交给 Agent，而 Cognito 允许用它自助修改账号。只让管理员重设密码，并把可写属性收到一个无关紧要的，
+# 就不能“改邮箱 → 找回密码 → 拿到凭证管理 token”。
+RECOVERY = {"RecoveryMechanisms": [{"Name": "admin_only", "Priority": 1}]}
+WRITABLE = ["nickname"]
+VOLATILE = {"LastModifiedDate", "EstimatedNumberOfUsers"}
+
+
+def update_keeping_rest(cog, op, describe, changes, rename=None):
+    """Cognito 的 update 会把没传的设置恢复成默认值，所以先读出现有配置整份传回，再核对只有预期的项变了。"""
+    before = describe()
+    if all(before.get(k) == v for k, v in changes.items()):
+        return
+    current = {(rename or {}).get(k, k): v for k, v in before.items()}
+    allowed = cog.meta.service_model.operation_model(op).input_shape.members
+    params = {k: v for k, v in current.items() if k in allowed}
+    if "AdminCreateUserConfig" in params:   # 与 TemporaryPasswordValidityDays 是同一个设置，两个一起传会报错
+        params["AdminCreateUserConfig"] = {k: v for k, v in params["AdminCreateUserConfig"].items() if k != "UnusedAccountValidityDays"}
+    getattr(cog, {"UpdateUserPool": "update_user_pool", "UpdateUserPoolClient": "update_user_pool_client"}[op])(**{**params, **changes})
+    after = describe()
+    changed = {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)} - VOLATILE
+    if changed != set(changes):
+        raise SystemExit(f"{op} 后变化的设置与预期不符：{sorted(changed)}，预期 {sorted(changes)}。请检查用户池配置。")
+    print(f"  ~ {op}：{', '.join(sorted(changed))}")
+
+
+def harden_cognito(cog, pool, clients):
+    """已有的用户池也补上这两项设置；用户和密码不受影响。"""
+    describe_pool = lambda: {**cog.describe_user_pool(UserPoolId=pool)["UserPool"], "UserPoolId": pool}
+    update_keeping_rest(cog, "UpdateUserPool", describe_pool, {"AccountRecoverySetting": RECOVERY}, {"Name": "PoolName"})
+    for client in clients:
+        update_keeping_rest(cog, "UpdateUserPoolClient", lambda: cog.describe_user_pool_client(UserPoolId=pool, ClientId=client)["UserPoolClient"], {"WriteAttributes": WRITABLE})
+
+
 def cognito(d):
     cog, p = d.client("cognito-idp"), d.prefix
     pool = d.ensure("user_pool", p, lambda: {"id": cog.create_user_pool(
-        PoolName=p, AdminCreateUserConfig={"AllowAdminCreateUserOnly": True}, UserPoolTags={"project": TAG},
+        PoolName=p, AdminCreateUserConfig={"AllowAdminCreateUserOnly": True}, UserPoolTags=d.tags, AccountRecoverySetting=RECOVERY,
         Policies={"PasswordPolicy": {"MinimumLength": 14, "RequireUppercase": True, "RequireLowercase": True, "RequireNumbers": True, "RequireSymbols": False}})["UserPool"]["Id"]})["id"]
     # 两个客户端：chat 的 token 会交给 Agent，只能用于 Runtime 和 Gateway；api 的 token 只留在本机网页，用来管理凭证。
     # 所以 Agent 即使被攻破，也不能拿手里的 token 去覆盖或删除用户的绑定。
     for purpose in ("chat", "api"):
         if f"{purpose}_client_id" in d.out:
             continue
-        c = cog.create_user_pool_client(
-            UserPoolId=pool, ClientName=f"{p}-{purpose}", GenerateSecret=False, ExplicitAuthFlows=["ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"],
+        name = f"{p}-{purpose}"
+        c = next((x for x in cog.list_user_pool_clients(UserPoolId=pool, MaxResults=60)["UserPoolClients"] if x["ClientName"] == name), None) or cog.create_user_pool_client(
+            UserPoolId=pool, ClientName=name, WriteAttributes=WRITABLE, GenerateSecret=False, ExplicitAuthFlows=["ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"],
             AccessTokenValidity=15, IdTokenValidity=15, RefreshTokenValidity=8, TokenValidityUnits={"AccessToken": "minutes", "IdToken": "minutes", "RefreshToken": "hours"},
             PreventUserExistenceErrors="ENABLED", EnableTokenRevocation=True)["UserPoolClient"]
         d.out.update({"user_pool_id": pool, f"{purpose}_client_id": c["ClientId"]})
         d.save()
+    harden_cognito(cog, pool, [d.out["chat_client_id"], d.out["api_client_id"]])
     return f"https://cognito-idp.{d.region}.amazonaws.com/{pool}"
 
 
 def http_api(d, issuer, functions):
     api, lam, p = d.client("apigatewayv2"), d.client("lambda"), d.prefix
     rec = d.ensure("http_api", p, lambda: {k: v for k, v in zip(("id", "url"), (lambda r: (r["ApiId"], r["ApiEndpoint"]))(
-        api.create_api(Name=p, ProtocolType="HTTP", Tags={"project": TAG})))})
+        api.create_api(Name=p, ProtocolType="HTTP", Tags=d.tags)))})
     api_id = rec["id"]
     existing = {r["RouteKey"] for r in api.get_routes(ApiId=api_id)["Items"]}
     authorizers = api.get_authorizers(ApiId=api_id)["Items"]
@@ -271,18 +305,18 @@ def gateway(d, issuer, role_arn, interceptor_arn, acme_url):
         authorizerType="CUSTOM_JWT", authorizerConfiguration=jwt_authorizer(d, issuer),
         # 不设 exceptionLevel=DEBUG：那会把 interceptor 的异常细节返回给客户端。
         interceptorConfigurations=[{"interceptor": {"lambda": {"arn": interceptor_arn}}, "interceptionPoints": ["REQUEST"], "inputConfiguration": {"passRequestHeaders": True}}])
-    existed = d.find("gateway", d.prefix)
     rec = d.ensure("gateway", d.prefix, lambda: (lambda g: {"id": g["gatewayId"], "url": g["gatewayUrl"]})(retry(
-        lambda: ctl.create_gateway(**cfg, tags={"project": TAG}), {"ValidationException", "AccessDeniedException"}, tries=10)))
-    if existed:
+        lambda: ctl.create_gateway(**cfg, tags=d.tags), {"ValidationException", "AccessDeniedException"}, tries=10)))
+    if ("gateway", d.prefix) not in d.fresh:
+        wait(lambda: ctl.get_gateway(gatewayIdentifier=rec["id"]), settle=True)
         ctl.update_gateway(gatewayIdentifier=rec["id"], **cfg)
     gid = rec["id"]
     wait(lambda: ctl.get_gateway(gatewayIdentifier=gid))
     for name in PROVIDERS:
         spec = target_spec(name, acme_url, d.region)
-        existed = d.find("gateway_target", name)
-        t = d.ensure("gateway_target", name, lambda: {"gateway": gid, "id": ctl.create_gateway_target(gatewayIdentifier=gid, **spec)["targetId"]})
-        if existed:
+        t = d.ensure("gateway_target", name, lambda: {"id": ctl.create_gateway_target(gatewayIdentifier=gid, **spec)["targetId"]}, gateway=gid)
+        if ("gateway_target", name) not in d.fresh:
+            wait(lambda: ctl.get_gateway_target(gatewayIdentifier=gid, targetId=t["id"]), settle=True)
             ctl.update_gateway_target(gatewayIdentifier=gid, targetId=t["id"], **spec)
         wait(lambda: ctl.get_gateway_target(gatewayIdentifier=gid, targetId=t["id"]))
     return rec["url"]
@@ -295,12 +329,9 @@ def runtime_name(d):
 def runtime(d, issuer, role_arn, gateway_url, package):
     ctl, s3 = d.client("bedrock-agentcore-control"), d.client("s3")
     bucket = f"{d.prefix}-{d.account}-{d.region}"
-
-    def create_bucket():
-        s3.create_bucket(Bucket=bucket, **({} if d.region == "us-east-1" else {"CreateBucketConfiguration": {"LocationConstraint": d.region}}))
-        s3.put_public_access_block(Bucket=bucket, PublicAccessBlockConfiguration=dict.fromkeys(("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets"), True))
-        s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": kv()})
-    d.ensure("bucket", bucket, create_bucket)
+    location = {} if d.region == "us-east-1" else {"LocationConstraint": d.region}
+    d.ensure("bucket", bucket, lambda: s3.create_bucket(Bucket=bucket, CreateBucketConfiguration={**location, "Tags": kv(d)}) and None)
+    s3.put_public_access_block(Bucket=bucket, PublicAccessBlockConfiguration=dict.fromkeys(("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets"), True))
     s3.put_object(Bucket=bucket, Key="agent.zip", Body=package)
     cfg = dict(
         agentRuntimeArtifact={"codeConfiguration": {"code": {"s3": {"bucket": bucket, "prefix": "agent.zip"}}, "runtime": "PYTHON_3_13", "entryPoint": ["main.py"]}},
@@ -308,10 +339,10 @@ def runtime(d, issuer, role_arn, gateway_url, package):
         authorizerConfiguration=jwt_authorizer(d, issuer), requestHeaderConfiguration={"requestHeaderAllowlist": ["Authorization"]},
         lifecycleConfiguration={"idleRuntimeSessionTimeout": 600, "maxLifetime": 3600},
         environmentVariables={"GATEWAY_URL": gateway_url, "MODEL_ID": MODEL_ID})
-    existed = d.find("runtime", runtime_name(d))
     rec = d.ensure("runtime", runtime_name(d), lambda: (lambda r: {"id": r["agentRuntimeId"], "arn": r["agentRuntimeArn"]})(retry(
-        lambda: ctl.create_agent_runtime(agentRuntimeName=runtime_name(d), tags={"project": TAG}, **cfg), {"ValidationException", "AccessDeniedException"}, tries=10)))
-    if existed:
+        lambda: ctl.create_agent_runtime(agentRuntimeName=runtime_name(d), tags=d.tags, **cfg), {"ValidationException", "AccessDeniedException"}, tries=10)))
+    if ("runtime", runtime_name(d)) not in d.fresh:
+        wait(lambda: ctl.get_agent_runtime(agentRuntimeId=rec["id"]), settle=True)
         ctl.update_agent_runtime(agentRuntimeId=rec["id"], **cfg)
     wait(lambda: ctl.get_agent_runtime(agentRuntimeId=rec["id"]))
     wait(lambda: ctl.get_agent_runtime_endpoint(agentRuntimeId=rec["id"], endpointName="DEFAULT"))
@@ -321,10 +352,11 @@ def runtime(d, issuer, role_arn, gateway_url, package):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_args(ap)
-    ap.add_argument("--port", type=int, default=8765, help="本机网页端口，决定飞书重定向 URL")
+    ap.add_argument("--port", type=int, help="本机网页端口，决定飞书重定向 URL；默认沿用上次的，首次为 8765")
     args = ap.parse_args()
     d = Deployment(args)
     print(f"账号 {d.account[:4]}…{d.account[-2:]}，区域 {d.region}，前缀 {d.prefix}")
+    port = d.out["port"] = args.port or d.out.get("port", 8765)
     d.save()
     print("[1/6] 打包")
     zips, agent_zip = build(d)
@@ -332,26 +364,26 @@ def main():
     storage(d)
     role = roles(d)
     key = encryption_key(d, role)
-    print("[3/6] Lambda")
-    redirect = f"http://localhost:{args.port}/callback"
+    print("[3/6] Cognito")
+    issuer = cognito(d)
+    print("[4/6] Lambda 与凭证 API")
+    redirect = f"http://localhost:{port}/callback"
     env = {"KMS_KEY_ARN": key, "CREDENTIALS_TABLE": f"{d.prefix}-credentials"}
-    envs = {"interceptor": env, "credential-api": {**env, "REDIRECT_URI": redirect}, "feishu-oauth": {**env, "REDIRECT_URI": redirect, "STATES_TABLE": f"{d.prefix}-states"}}
+    envs = {"interceptor": {**env, "ISSUER": issuer, "CHAT_CLIENT_ID": d.out["chat_client_id"]}, "credential-api": {**env, "REDIRECT_URI": redirect}, "feishu-oauth": {**env, "REDIRECT_URI": redirect, "STATES_TABLE": f"{d.prefix}-states"}}
     fns = {n: function(d, n, role[n], zips[n], e, 25) for n, e in envs.items()}
     acme_url = acme(d, role["acme-mcp"], zips["acme-mcp"])
-    print("[4/6] Cognito 与凭证 API")
-    issuer = cognito(d)
     api_url = http_api(d, issuer, fns)
     print("[5/6] Gateway")
     gateway_url = gateway(d, issuer, role["gateway"], fns["interceptor"], acme_url)
     print("[6/6] Runtime")
     arn = runtime(d, issuer, role["runtime"], gateway_url, agent_zip)
-    d.out.update(api_url=api_url, gateway_url=gateway_url, runtime_arn=arn, redirect_uri=redirect, port=args.port)
+    d.out.update(api_url=api_url, gateway_url=gateway_url, runtime_arn=arn, redirect_uri=redirect)
     d.save()
     print(f"""
 部署完成。接下来：
   python admin.py add-user alice          # 建登录用户，密码只显示一次
   python admin.py issue-key alice         # 发一个 Acme 的 API key，只显示一次
-  python web/server.py                    # 打开 http://localhost:{args.port}""")
+  python web/server.py                    # 打开 http://localhost:{port}""")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ import time
 
 import httpx
 import pytest
+from botocore.exceptions import ClientError, EndpointConnectionError
 from starlette.testclient import TestClient
 
 from conftest import load
@@ -121,3 +122,51 @@ def test_provider_path_cannot_escape(logged_in):
     client, _, back = logged_in
     client.request("DELETE", "/api/credentials/..%2foauth", headers=GOOD)
     assert not back.calls or back.calls[-1].url.raw_path.startswith(b"/credentials/")
+
+
+def failing(error):
+    def auth(*_args, **_kw):
+        raise error
+    return auth
+
+
+THROTTLED = ClientError({"Error": {"Code": "TooManyRequestsException", "Message": ""}}, "InitiateAuth")
+OFFLINE = EndpointConnectionError(endpoint_url="https://cognito")
+
+
+@pytest.mark.parametrize("error", [THROTTLED, OFFLINE])
+def test_temporary_cognito_failure_does_not_log_out(logged_in, error):
+    client, web, back = logged_in
+    session = next(iter(web.sessions.values()))
+    web._auth = failing(error)
+    session["api"]["expires"] = time.time() + 60
+    assert client.get("/api/session", headers=GOOD).status_code == 200          # 旧 token 还能用
+    session["api"]["expires"] = 0
+    assert client.get("/api/session", headers=GOOD).status_code == 503 and web.sessions
+    web._auth = back.initiate
+    assert client.get("/api/session", headers=GOOD).status_code == 200
+
+
+def test_revoked_session_logs_out(logged_in):
+    client, web, _ = logged_in
+    next(iter(web.sessions.values()))["api"]["expires"] = 0
+    web._auth = failing(ClientError({"Error": {"Code": "NotAuthorizedException", "Message": ""}}, "InitiateAuth"))
+    assert client.get("/api/session", headers=GOOD).status_code == 401 and not web.sessions
+
+
+@pytest.mark.parametrize("error,status", [(THROTTLED, 429), (OFFLINE, 503)])
+def test_login_failures_are_explained(ctx, error, status):
+    client, web, _ = ctx
+    web._auth = failing(error)
+    r = client.post("/api/login", json={"username": "a", "password": "b"}, headers=GOOD)
+    assert r.status_code == status and r.json()["message"]
+
+
+def test_listens_on_loopback_only(monkeypatch):
+    seen = {}
+    monkeypatch.setattr("sys.argv", ["server.py"])
+    monkeypatch.setattr(server, "require", lambda _args: type("D", (), {"out": OUT, "region": "us-west-2"}))
+    monkeypatch.setattr(server, "make_app", lambda *_: None)
+    monkeypatch.setattr(server.uvicorn, "run", lambda _app, **kw: seen.update(kw))
+    server.main()
+    assert seen["host"] == "127.0.0.1" and seen["access_log"] is False

@@ -8,16 +8,18 @@ import time
 
 from botocore.exceptions import ClientError
 
-from common import HERE, Deployment, add_args
+from common import GONE, HERE, Deployment, add_args, locate, retry
 
-GONE = {"ResourceNotFoundException", "NotFoundException", "NoSuchEntity", "NoSuchBucket", "NotFound", "404"}
+# 资源还在创建或更新时不能删，等它停下来
+BUSY = {"ConflictException", "ResourceConflictException", "ResourceInUseException"}
+
 ORDER = ["runtime", "gateway_target", "gateway", "http_api", "function_url", "lambda", "user_pool", "table", "bucket", "role", "kms_key", "log_group"]
 
 
 def gone(fn, **kw):
     """资源不存在时返回 True。"""
     try:
-        r = fn(**kw)
+        r = retry(lambda: fn(**kw), BUSY, tries=150, delay=2)
         return r.get("status") == "DELETED"
     except ClientError as e:
         if e.response["Error"]["Code"] in GONE:
@@ -66,8 +68,9 @@ def delete(d, r):
         gone(c("iam").delete_role_policy, RoleName=name, PolicyName="inline")
         gone(c("iam").delete_role, RoleName=name)
     elif kind == "kms_key":
-        state = c("kms").describe_key(KeyId=r["arn"])["KeyMetadata"]["KeyState"]
-        if state != "PendingDeletion":
+        if gone(c("kms").describe_key, KeyId=r["arn"]):
+            return
+        if c("kms").describe_key(KeyId=r["arn"])["KeyMetadata"]["KeyState"] != "PendingDeletion":
             c("kms").schedule_key_deletion(KeyId=r["arn"], PendingWindowInDays=7)
     elif kind == "log_group":
         gone(c("logs").delete_log_group, logGroupName=name)
@@ -91,11 +94,20 @@ def main():
     if not args.yes and input("输入前缀确认删除：").strip() != d.prefix:
         raise SystemExit("已取消")
     for r in items:
+        if r.get("pending"):           # 上次部署中断在这里，不确定建成没有
+            found = locate(d, r)
+            if found is None:
+                d.data["resources"].remove(r)
+                d.save()
+                print(f"  - {r['kind']} {r['name']}（没有建成，或不是本部署建的，不处理）")
+                continue
+            r.update(found)
         delete(d, r)
         d.data["resources"].remove(r)
         d.save()
         print(f"  - {r['kind']} {r['name']}" + ("（7 天后销毁，期间不可用）" if r["kind"] == "kms_key" else ""))
     d.path.unlink()
+    d.path.with_suffix(".tmp").unlink(missing_ok=True)
     shutil.rmtree(HERE / ".build" / d.prefix, ignore_errors=True)
     print("清理完成")
 

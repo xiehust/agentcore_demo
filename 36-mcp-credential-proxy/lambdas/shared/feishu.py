@@ -18,6 +18,7 @@ REFRESH_AHEAD = 600     # 到期前多久开始刷新
 STILL_USABLE = 30       # 锁被别人占着时，旧 token 至少还剩这么久才继续用
 LEASE = 60              # 锁的租期，必须大于 Lambda 超时
 WAIT = 5.0              # 旧 token 不可用时，等别人刷新完的最长时间
+RETRY_AFTER = 20        # 结果不明时，隔多久才用同一个 refresh token 再试
 # 飞书明确回应“稍后重试”的错误码，说明 refresh token 没有被消费。
 RETRYABLE_CODES = {20050, 20072}
 
@@ -80,11 +81,11 @@ def authorize_url(app_id, redirect_uri, state, challenge):
         "state": state, "code_challenge": challenge, "code_challenge_method": "S256", "prompt": "consent"})
 
 
-def token_attrs(vault, sub, body, now):
+def token_attrs(seal, body, now):
     """把 token 响应变成要落库的属性。"""
     return {
         "status": ACTIVE,
-        "token_blob": vault.seal(sub, "feishu", {"access_token": body["access_token"], "refresh_token": body.get("refresh_token", "")}),
+        "token_blob": seal({"access_token": body["access_token"], "refresh_token": body.get("refresh_token", "")}),
         "access_expires_at": now + body["expires_in"],
         "refresh_expires_at": now + int(body.get("refresh_token_expires_in") or 0) if body.get("refresh_token") else 0,
         "updated_at": now,
@@ -93,11 +94,11 @@ def token_attrs(vault, sub, body, now):
 
 def exchange_code(vault, sub, item, code, verifier, redirect_uri):
     """用授权码换 token 并落库；期间用户若更换应用或解绑（bind_id 变了），结果作废。"""
-    app = vault.open(sub, "feishu", item["secret_blob"])
+    app, seal = vault.open(sub, "feishu", item["secret_blob"]), vault.sealer(sub, "feishu")
     body = token_request({"grant_type": "authorization_code", "client_id": item["app_id"], "client_secret": app["app_secret"],
                           "code": code, "redirect_uri": redirect_uri, "code_verifier": verifier})
     return vault.update(sub, "feishu", condition="#bind_id = :bind", values={"bind": item["bind_id"]},
-                        set_={**token_attrs(vault, sub, body, int(time.time())), "token_version": item.get("token_version", 0) + 1},
+                        set_={**token_attrs(seal, body, int(time.time())), "token_version": item.get("token_version", 0) + 1},
                         remove=("reason", "lock_owner", "lock_until"))
 
 
@@ -112,8 +113,9 @@ class Unavailable(Exception):
 def access_token(vault, sub, item, sleep=time.sleep, clock=time.time):
     """返回可用的 user_access_token，必要时刷新。
 
-    refresh token 只能用一次，所以用“条件写入 + 租约”保证同一时刻只有一个调用去刷新；
-    新 token 先落库再使用；结果不明时标记需要重新绑定，不冒险重放。
+    refresh token 只能用一次，所以用“条件写入 + 租约”保证同一时刻只有一个调用去刷新；新 token 先落库再使用。
+    只有飞书明确拒绝才要求重新绑定。结果不明时保留绑定，隔一会儿用同一个 refresh token 再试：
+    如果上次其实已经成功，飞书会明确回答“已使用”，那时再要求重新绑定。
     """
     now = int(clock())
     if item["status"] == APP_SAVED:
@@ -130,6 +132,8 @@ def access_token(vault, sub, item, sleep=time.sleep, clock=time.time):
         _mark_rebind(vault, sub, item, "refresh_expired")
         raise Unavailable("REBIND_REQUIRED", PLEASE_REBIND)
 
+    # 需要 KMS 的事都在加锁和发请求之前做完：这里出错不会占着锁，也不会丢掉刷新到的新 token。
+    ready = (vault.open(sub, "feishu", item["token_blob"]), vault.open(sub, "feishu", item["secret_blob"]), vault.sealer(sub, "feishu"))
     owner = uuid.uuid4().hex
     version = item.get("token_version", 0)
     locked = vault.update(
@@ -138,16 +142,17 @@ def access_token(vault, sub, item, sleep=time.sleep, clock=time.time):
         values={"bind": item["bind_id"], "ver": version, "active": ACTIVE, "now": now})
     if not locked:
         return _use_old_or_wait(vault, sub, item, sleep, clock)
-    return _refresh(vault, sub, item, owner, left)
+    return _refresh(vault, sub, item, owner, left, *ready)
 
 
-def _refresh(vault, sub, item, owner, left):
+def _refresh(vault, sub, item, owner, left, old, app, seal):
     mine = {"condition": "#lock_owner = :owner AND #bind_id = :bind", "values": {"owner": owner, "bind": item["bind_id"]}}
-    old = vault.open(sub, "feishu", item["token_blob"])
-    app = vault.open(sub, "feishu", item["secret_blob"])
 
-    def later():
-        vault.update(sub, "feishu", remove=("lock_owner", "lock_until"), **mine)
+    def later(pause=0):
+        if pause:   # 锁多留一会儿，让可能还在途中的上一次请求先有结果
+            vault.update(sub, "feishu", set_={"lock_until": int(time.time()) + pause}, **mine)
+        else:
+            vault.update(sub, "feishu", remove=("lock_owner", "lock_until"), **mine)
         if left > STILL_USABLE:
             return old["access_token"]
         raise Unavailable("TRY_AGAIN", TRY_LATER)
@@ -165,11 +170,12 @@ def _refresh(vault, sub, item, owner, left):
         return later()
     except TokenError as e:
         return later() if e.code in RETRYABLE_CODES else rebind(f"feishu_{e.code}")
-    except Unknown:
-        return rebind("result_unknown")
+    except Unknown as e:
+        _log("refresh", result="unknown", detail=str(e))
+        return later(RETRY_AFTER)
 
-    attrs = {**token_attrs(vault, sub, body, int(time.time())), "token_version": item.get("token_version", 0) + 1}
-    # 先落库再使用。写失败会抛异常，新 token 不会被使用；锁过期后下一次刷新会得到明确的“已使用”并要求重新绑定。
+    attrs = {**token_attrs(seal, body, int(time.time())), "token_version": item.get("token_version", 0) + 1}
+    # 先落库再使用。写失败会抛异常，新 token 不会被使用；租约到期后会再试一次，飞书明确回答“已使用”时才要求重新绑定。
     if not vault.update(sub, "feishu", set_=attrs, remove=("reason", "lock_owner", "lock_until"), **mine):
         raise Unavailable("TRY_AGAIN", "凭证刚刚被更改，请再试一次。")
     _log("refresh", result="ok", token_version=attrs["token_version"])

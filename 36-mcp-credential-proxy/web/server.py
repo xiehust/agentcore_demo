@@ -18,7 +18,7 @@ import httpx
 import uvicorn
 from botocore import UNSIGNED
 from botocore.config import Config
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
@@ -39,6 +39,14 @@ HEADERS = {
 
 class LoginRequired(Exception):
     pass
+
+
+class LoginUnavailable(Exception):
+    """暂时连不上登录服务。用户的会话仍然有效，不登出。"""
+
+
+# 这些才说明登录真的失效了；限流、断网等都是暂时的。
+SESSION_ENDED = {"NotAuthorizedException", "UserNotFoundException", "UserNotConfirmedException", "PasswordResetRequiredException"}
 
 
 class Web:
@@ -72,9 +80,12 @@ class Web:
         if s["expires"] - time.time() < RENEW_AHEAD:
             try:
                 s.update(await run_in_threadpool(self._auth, purpose, "REFRESH_TOKEN_AUTH", REFRESH_TOKEN=s["refresh"]))
-            except ClientError:
-                self.sessions.pop(request.cookies.get(self.cookie, ""), None)
-                raise LoginRequired from None
+            except (ClientError, BotoCoreError) as e:
+                if isinstance(e, ClientError) and e.response["Error"]["Code"] in SESSION_ENDED:
+                    self.sessions.pop(request.cookies.get(self.cookie, ""), None)
+                    raise LoginRequired from None
+                if s["expires"] <= time.time():
+                    raise LoginUnavailable from None
         return s["access"]
 
     async def login(self, request):
@@ -84,9 +95,11 @@ class Web:
             return fail(400, "请输入用户名和密码")
         try:
             tokens = {p: await run_in_threadpool(self._auth, p, "USER_PASSWORD_AUTH", USERNAME=user, PASSWORD=password) for p in ("chat", "api")}
+        except BotoCoreError:
+            raise LoginUnavailable from None
         except (ClientError, LoginRequired) as e:
             limited = isinstance(e, ClientError) and e.response["Error"]["Code"] in ("TooManyRequestsException", "LimitExceededException")
-            return fail(401, "尝试次数过多，请稍后再试" if limited else "用户名或密码不对")
+            return fail(429 if limited else 401, "尝试次数过多，请稍后再试" if limited else "用户名或密码不对")
         sid = secrets.token_urlsafe(32)
         self.sessions[sid] = {**tokens, "user": user, "chat_id": new_chat(), "until": time.time() + SESSION_HOURS * 3600}
         r = JSONResponse({"user": user})
@@ -98,7 +111,7 @@ class Web:
         for purpose in ("chat", "api") if s else ():
             try:
                 await run_in_threadpool(self.cognito.revoke_token, Token=s[purpose]["refresh"], ClientId=self.out[f"{purpose}_client_id"])
-            except ClientError:
+            except (ClientError, BotoCoreError):
                 pass
         r = JSONResponse({})
         r.delete_cookie(self.cookie, path="/")
@@ -145,7 +158,7 @@ class Web:
                 result = "ok" if r.status_code == 200 else "state" if r.json().get("error") in ("invalid_state", "changed") else "failed"
         except LoginRequired:
             result = "login"
-        except (httpx.HTTPError, ValueError):
+        except (LoginUnavailable, httpx.HTTPError, ValueError):
             result = "error"
         return RedirectResponse(f"/?feishu={result}", 303)
 
@@ -233,11 +246,14 @@ def make_app(out, region):
     async def login_required(_request, _exc):
         return fail(401, "登录已过期，请重新登录")
 
+    async def login_unavailable(_request, _exc):
+        return fail(503, "暂时连不上登录服务，请稍后再试")
+
     @asynccontextmanager
     async def lifespan(_app):
         yield
         await web.http.aclose()
-    app = Starlette(lifespan=lifespan, exception_handlers={LoginRequired: login_required}, routes=[
+    app = Starlette(lifespan=lifespan, exception_handlers={LoginRequired: login_required, LoginUnavailable: login_unavailable}, routes=[
         Route("/", index), Route("/callback", web.callback), Mount("/static", StaticFiles(directory=HERE / "static")),
         Route("/api/session", web.whoami), Route("/api/login", web.login, methods=["POST"]), Route("/api/logout", web.logout, methods=["POST"]),
         Route("/api/credentials", web.credentials), Route("/api/credentials/{provider}", web.credential, methods=["PUT", "DELETE"]),

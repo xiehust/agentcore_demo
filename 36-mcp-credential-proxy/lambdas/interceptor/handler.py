@@ -1,11 +1,11 @@
 """Gateway REQUEST interceptor：按 JWT 里的 sub 取该用户的凭证，注入后端请求头。
 
+- 自己再验一次 JWT，不假设调用方一定是 Gateway。
 - 只处理 MCP 的几个必要方法；tools/call 按 `<target>___` 前缀选 provider，未知前缀或白名单外的工具一律拒绝。
 - 每次都写该 provider 的全部 header，客户端自带的同名 header 会被覆盖。
 - 绝不返回 Authorization：一旦返回，Gateway 会把它转发给第三方。
 - 出任何错都返回拒绝，请求不会到后端。日志只有方法、provider、工具名和结果。
 """
-import base64
 import hashlib
 import json
 import os
@@ -13,10 +13,12 @@ import os
 import boto3
 
 import feishu
+from identity import InvalidToken, KeysUnavailable, TokenVerifier
 from providers import route
 from vault import ACTIVE, Vault
 
 vault = Vault(boto3.client("kms"), boto3.client("dynamodb")) if "KMS_KEY_ARN" in os.environ else None
+verifier = TokenVerifier(os.environ["ISSUER"], os.environ["CHAT_CLIENT_ID"]) if "ISSUER" in os.environ else None
 OPEN_METHODS = {"initialize", "ping", "tools/list"}   # 都由 Gateway 自己应答，不需要凭证
 MAX_HEADER = 8192   # 文档上限 4 KB；实测 8 KB 可到达后端，更长会失败，这里提前给出明确错误
 
@@ -27,17 +29,18 @@ class Denied(Exception):
         self.code, self.message = code, message
 
 
-def subject(headers):
-    """签名、签发者、有效期已由 Gateway 的 CUSTOM_JWT 校验，这里只读取 sub。"""
+def subject(headers, verify, log):
     auth = next((v for k, v in (headers or {}).items() if k.lower() == "authorization"), "")
+    scheme, _, token = auth.partition(" ")
     try:
-        part = auth.split(" ", 1)[1].split(".")[1]
-        claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
-        if claims["token_use"] == "access" and isinstance(claims["sub"], str) and claims["sub"]:
-            return claims["sub"]
-    except (IndexError, KeyError, ValueError, TypeError):
-        pass
-    raise Denied("UNAUTHENTICATED", "无法确认用户身份，请重新登录。")
+        if scheme.lower() != "bearer":
+            raise InvalidToken("NoBearer")
+        return verify.subject(token)
+    except InvalidToken as e:
+        log["reason"] = e.reason
+        raise Denied("UNAUTHENTICATED", "无法确认用户身份，请重新登录。") from None
+    except KeysUnavailable:
+        raise Denied("TRY_AGAIN", "暂时无法核对登录状态，请过几秒再试。") from None
 
 
 def credential(store, sub, provider):
@@ -69,14 +72,14 @@ def forward(body, headers=None):
     return {"interceptorOutputVersion": "1.0", "mcp": {"transformedGatewayRequest": request}}
 
 
-def handle(event, store):
+def handle(event, store, verify):
     request = (event.get("mcp") or {}).get("gatewayRequest") or {}
     body = request.get("body")
     method = body.get("method") if isinstance(body, dict) else None
     log = {"event": "request", "method": method if isinstance(method, str) else None}
     tool_call = method == "tools/call"
     try:
-        sub = subject(request.get("headers"))
+        sub = subject(request.get("headers"), verify, log)
         log["user"] = hashlib.sha256(sub.encode()).hexdigest()[:12]
         if method in OPEN_METHODS or (isinstance(method, str) and method.startswith("notifications/")):
             return forward(body)
@@ -102,4 +105,4 @@ def handle(event, store):
 
 
 def handler(event, _context):
-    return handle(event, vault)
+    return handle(event, vault, verifier)

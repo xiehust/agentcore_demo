@@ -1,6 +1,7 @@
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from unittest import mock
 
 import pytest
 
@@ -81,12 +82,52 @@ def test_definite_failure_requires_rebind(vault, fake, bound, mode):
     assert code(vault) == "REBIND_REQUIRED" and len(fake.calls) == 1      # 不再重放
 
 
+def expire_lock(vault):
+    vault.update("alice", "feishu", condition="#status = :s", values={"s": "active"}, set_={"lock_until": 0})
+
+
 @pytest.mark.parametrize("mode", ["drop", "html"])
-def test_unknown_result_requires_rebind(vault, fake, bound, mode):
+def test_unknown_result_keeps_binding_and_recovers(vault, fake, bound, mode):
+    """飞书一次 502 或断连，不该让用户重新授权。"""
     bound(left=300)
     fake.mode = mode
+    assert get(vault) == "access-0"                                    # 旧 token 没过期，继续用
+    assert get(vault) == "access-0" and len(fake.calls) == 1           # 冷却期内不重复请求
+    fake.mode = "ok"
+    expire_lock(vault)
+    assert get(vault) == "access-1"
+
+
+def test_unknown_result_with_expired_token_asks_to_retry(vault, fake, bound, monkeypatch):
+    monkeypatch.setattr(feishu, "WAIT", 0.3)
+    bound(left=-10)
+    fake.mode = "html"
+    assert code(vault) == "TRY_AGAIN" and code(vault) == "TRY_AGAIN" and len(fake.calls) == 1
+    fake.mode = "ok"
+    expire_lock(vault)
+    assert get(vault) == "access-1"
+
+
+def test_lost_response_ends_in_rebind_only_after_feishu_says_used(vault, fake, bound):
+    bound(left=300)
+    fake.mode = "lost"
+    assert get(vault) == "access-0" and vault.get("alice", "feishu")["status"] == "active"
+    expire_lock(vault)
     assert code(vault) == "REBIND_REQUIRED"
-    assert vault.get("alice", "feishu")["reason"] == "result_unknown"
+    assert vault.get("alice", "feishu")["reason"] == "feishu_20073"
+
+
+@pytest.mark.parametrize("broken", ["decrypt", "generate_data_key"])
+def test_kms_failure_neither_holds_lock_nor_loses_new_token(vault, fake, bound, broken):
+    bound(left=-10)
+    real = vault.kms
+    vault.kms = mock.Mock(wraps=real)
+    getattr(vault.kms, broken).side_effect = RuntimeError("kms down")
+    with pytest.raises(RuntimeError):
+        get(vault)
+    vault.kms = real
+    assert not fake.calls and "lock_owner" not in vault.get("alice", "feishu")
+    assert get(vault) == "access-1"                                    # KMS 恢复后立即可用
 
 
 @pytest.mark.parametrize("mode", [20050, 20072, "throttle", "refused"])

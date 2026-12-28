@@ -31,12 +31,19 @@ class Vault:
     def _aad(context):
         return json.dumps(context, sort_keys=True).encode()
 
-    def seal(self, sub, provider, secret: dict) -> str:
+    def sealer(self, sub, provider):
+        """先向 KMS 要好数据密钥，返回一个不再访问网络的加密函数。每个返回值只用一次。"""
         ctx = self._context(sub, provider)
         key = self.kms.generate_data_key(KeyId=self.key_id, KeySpec="AES_256", EncryptionContext=ctx)
-        nonce = os.urandom(12)
-        data = AESGCM(key["Plaintext"]).encrypt(nonce, json.dumps(secret).encode(), self._aad(ctx))
-        return json.dumps({"v": 1, "k": _b64(key["CiphertextBlob"]), "n": _b64(nonce), "c": _b64(data)})
+
+        def seal(secret: dict) -> str:
+            nonce = os.urandom(12)
+            data = AESGCM(key["Plaintext"]).encrypt(nonce, json.dumps(secret).encode(), self._aad(ctx))
+            return json.dumps({"v": 1, "k": _b64(key["CiphertextBlob"]), "n": _b64(nonce), "c": _b64(data)})
+        return seal
+
+    def seal(self, sub, provider, secret: dict) -> str:
+        return self.sealer(sub, provider)(secret)
 
     def open(self, sub, provider, blob: str) -> dict:
         ctx, b = self._context(sub, provider), json.loads(blob)

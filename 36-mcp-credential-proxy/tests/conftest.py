@@ -1,6 +1,7 @@
 import base64
 import http.client
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -11,16 +12,19 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import boto3
+import jwt
 import pytest
+from cryptography.hazmat.primitives.asymmetric import rsa
 from moto import mock_aws
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "lambdas" / "shared"))
+sys.path[:0] = [str(ROOT), str(ROOT / "lambdas" / "shared")]
 os.environ.update(AWS_DEFAULT_REGION="us-west-2", AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test", AWS_SESSION_TOKEN="test",
                   REDIRECT_URI="http://localhost:8765/callback")
 os.environ.pop("AWS_PROFILE", None)
 
 import feishu  # noqa: E402
+from identity import TokenVerifier  # noqa: E402
 from vault import ACTIVE, Vault  # noqa: E402
 
 
@@ -89,6 +93,10 @@ class FakeFeishu:
                 time.sleep(fake.delay)
                 if fake.mode == "drop":
                     return self.connection.close()
+                if fake.mode == "lost":           # 飞书已经处理并消费了 refresh token，但响应丢了
+                    fake.mode = "ok"
+                    fake.answer(form)
+                    return self.connection.close()
                 status, body = fake.answer(form)
                 raw = body if isinstance(body, bytes) else json.dumps(body).encode()
                 self.send_response(status)
@@ -148,6 +156,32 @@ def bound(vault, fake):
     return make
 
 
-def jwt(sub, **claims):
-    enc = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).rstrip(b"=").decode()
-    return f"{enc({'alg': 'RS256'})}.{enc({'sub': sub, 'token_use': 'access', **claims})}.sig"
+ISSUER, CHAT_CLIENT = "https://cognito-idp.us-west-2.amazonaws.com/us-west-2_test", "chat-client"
+KEY, OTHER_KEY = (rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2))
+
+
+def make_jwt(sub, key=KEY, kid="k1", alg="RS256", **claims):
+    """按 Cognito access token 的格式签发；默认各项都合法。"""
+    body = {"sub": sub, "token_use": "access", "client_id": CHAT_CLIENT, "iss": ISSUER, "exp": int(time.time()) + 900, **claims}
+    return jwt.encode({k: v for k, v in body.items() if v is not None}, key, algorithm=alg, headers={"kid": kid})
+
+
+@pytest.fixture
+def jwks(monkeypatch):
+    """模拟 Cognito 的公钥地址，走真实的 PyJWKClient，并记录取了几次。"""
+    state = {"calls": [], "fail": None}
+    public = {**json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(KEY.public_key())), "kid": "k1", "use": "sig", "alg": "RS256"}
+
+    class Opener:
+        def open(self, request, timeout):
+            state["calls"].append(request.full_url)
+            if state["fail"]:
+                raise state["fail"]
+            return io.BytesIO(json.dumps({"keys": [public]}).encode())
+    monkeypatch.setattr("jwt.jwks_client.urllib.request.build_opener", lambda *_: Opener())
+    return state
+
+
+@pytest.fixture
+def verifier(jwks):
+    return TokenVerifier(ISSUER, CHAT_CLIENT)

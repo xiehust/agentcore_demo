@@ -72,11 +72,12 @@ def feishu_schema(d, name, apply):
     live = {t["name"]: t for t in r.json()["tools"]}
     same = True
     for tool in sorted(current | live):
-        a, b = current.get(tool, {}).get("inputSchema"), live.get(tool, {}).get("inputSchema")
-        same &= a == b
-        print(f"{tool}：{'参数一致' if a == b else '参数不同'}")
-        if a != b:
-            print("  静态：", json.dumps(a, ensure_ascii=False), "\n  实际：", json.dumps(b, ensure_ascii=False))
+        for field, label in (("inputSchema", "参数"), ("description", "说明")):    # 说明会进入模型上下文，也要人看过再更新
+            a, b = current.get(tool, {}).get(field), live.get(tool, {}).get(field)
+            same &= a == b
+            print(f"{tool}：{label}{'一致' if a == b else '不同'}")
+            if a != b:
+                print("  静态：", json.dumps(a, ensure_ascii=False), "\n  实际：", json.dumps(b, ensure_ascii=False))
     if set(live) != set(current):
         raise SystemExit("飞书返回的工具与白名单不一致，没有更新。请检查应用权限。")
     if apply:
