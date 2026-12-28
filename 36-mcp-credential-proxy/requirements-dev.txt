@@ -1,0 +1,4 @@
+-r requirements.txt
+cryptography>=46
+moto[dynamodb,kms]>=5.1
+pytest>=8

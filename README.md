@@ -30,6 +30,7 @@
 |---|---|
 | [13-private-idp-workaround](13-private-idp-workaround/README.md) | AgentCore Identity 无法访问私有 IdP 时的绕行方案：用 VPC 内的 interceptor Lambda 验签入站 JWT、工具 Lambda 自行换取出站令牌，9/9 项验证通过。 |
 | [20-consent-portal](20-consent-portal/README.md) | 介绍 Identity 的托管 Consent Portal，并与自建回调的 3LO 方案对比；附 Google Calendar 可部署示例。 |
+| [36-mcp-credential-proxy](36-mcp-credential-proxy/README.md) | 用户在 Runtime 的 personal agent 里使用自己的 MCP 凭证，而 Runtime 始终拿不到：凭证存 DynamoDB + KMS，由 Gateway REQUEST interceptor 按 JWT 的 sub 取出并注入请求头。含飞书（自带应用、OAuth 授权与自动刷新）和静态 API key 两个例子、本机网页、端到端验收与清理脚本。 |
 
 ### 网络与安全
 

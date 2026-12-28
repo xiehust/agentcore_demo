@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `36-mcp-credential-proxy`: per-user MCP credential proxy — a Gateway REQUEST interceptor looks up each user's credential by JWT `sub` (DynamoDB + KMS envelope encryption) and injects it as a request header, so the Runtime agent never holds it. Covers Feishu (bring-your-own app, OAuth with PKCE, single-use refresh token handling) and a static API key service, with a localhost web UI, unit tests, end-to-end checks and cleanup.
 - `34-relationship-agent-memory`: relationship-centric agent memory demo — async extraction of people, relations and events into a bi-temporal Neptune Analytics graph, answers ranked by validity, closeness and relevance, cascading "forget a person" deletion across graph, index and AgentCore Memory with an audit trail; includes a portal, a deck and an architecture doc.
 - `31-runtime-privileged-mode`: Runtime instances privileged mode demo — the agent starts dockerd in its session, runs Postgres 16 and Redis 7 containers and passes 5 pytest integration tests; a standard-mode runtime from the same image is the control (apt and dockerd fail).
 - `29-gateway-interceptor-search-routing`: Probe semgrep fixes — `mcp_client.py` calls `raise_for_status()`; intentional waits annotated with `nosemgrep: arbitrary-sleep`.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 凭证代理</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <section class="login-intro">
+      <p class="mark"><img src="/static/icon.svg" alt="" width="28" height="28">MCP 凭证代理</p>
+      <h1>把密钥交给网关，<br>不交给 Agent</h1>
+      <p>在这里绑定你自己的飞书应用和 API key。Agent 能用它们查资料，但看不到它们。</p>
+      <div class="route route-static" aria-label="凭证路径"></div>
+    </section>
+    <form id="login-form" class="login-form" autocomplete="on">
+      <h2>登录</h2>
+      <label>用户名<input name="username" autocomplete="username" required autofocus></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">登录</button>
+      <p class="form-error" role="alert"></p>
+      <p class="hint">还没有账号？运行 <code>python admin.py add-user 名字</code>，密码只显示一次。</p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <p class="mark"><img src="/static/icon.svg" alt="" width="22" height="22">MCP 凭证代理</p>
+      <p class="who"><span id="who"></span><button id="logout" class="quiet" type="button">退出</button></p>
+    </header>
+    <nav class="tabs" aria-label="页面">
+      <button type="button" data-tab="creds" aria-pressed="true">我的凭证</button>
+      <button type="button" data-tab="chat" aria-pressed="false">聊天</button>
+    </nav>
+    <div class="work" data-tab="creds">
+      <section class="creds" aria-labelledby="creds-title">
+        <h2 id="creds-title">我的凭证</h2>
+        <p class="hint">保存后只显示末尾几位，网页和接口都读不回原文。</p>
+        <div id="cards"></div>
+      </section>
+      <section class="chat" aria-labelledby="chat-title">
+        <div class="chat-head">
+          <h2 id="chat-title">聊天</h2>
+          <button id="reset" class="quiet" type="button">新对话</button>
+        </div>
+        <div id="route" class="route" aria-label="凭证路径"></div>
+        <div id="log" class="log" aria-live="polite"></div>
+        <form id="ask" class="ask">
+          <textarea name="prompt" rows="1" maxlength="4000" placeholder="问点什么，Enter 发送" aria-label="消息" required></textarea>
+          <button class="primary" type="submit">发送</button>
+        </form>
+      </section>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
