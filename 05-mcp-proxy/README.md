@@ -79,3 +79,11 @@ aws iam put-role-policy \
 替换`test_agentcore_mcp.py` runtime_arn为部署好的arn，运行 `python test_agentcore_mcp.py`. 
 注意控制台会打印出 mcp http 地址，这个地址就是mcp server 调用地址。
 “mcp endpoint: https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3xxx%3Aruntime%2Ffeishu_mcp-xxx/invocations?qualifier=DEFAULT”
+
+`test_client2.py` 从环境变量读取地址和 Cognito access token。`setup_cognito_s2s.sh` 会把 token 写进 `.cognito-s2.env`（已被 git 忽略）；token 会过期，过期后换成新的：
+
+```bash
+export MCP_URL='<上面打印的 mcp endpoint>'
+export ACCESS_TOKEN="$(grep '^ACCESS_TOKEN=' .cognito-s2.env | cut -d= -f2-)"
+python test_client2.py
+```
