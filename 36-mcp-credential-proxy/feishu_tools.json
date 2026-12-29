@@ -1,0 +1,26 @@
+{
+  "tools": [
+    {
+      "name": "search-doc",
+      "description": "搜索飞书云文档。根据关键词在当前用户有权限的云文档中搜索，只能搜到 doc、docx 类型。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "搜索关键词" }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "fetch-doc",
+      "description": "查看飞书云文档。根据文档 ID 获取文档的完整内容；很长的文档可以分段读取。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "docID": { "type": "string", "description": "文档 ID，即文档链接里 /docx/ 或 /wiki/ 后面的部分" }
+        },
+        "required": ["docID"]
+      }
+    }
+  ]
+}

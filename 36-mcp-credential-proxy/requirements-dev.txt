@@ -1,0 +1,4 @@
+-r requirements.txt
+-r lambdas/requirements.txt
+moto[dynamodb,kms]>=5.1
+pytest>=8
