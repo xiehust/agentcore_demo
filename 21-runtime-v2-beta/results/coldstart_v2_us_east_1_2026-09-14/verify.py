@@ -27,7 +27,7 @@ def verify():
     run, dep = load("run.json"), load("deployments.json")
     assert run["exit_code"] == 0 and run["cleanup_complete"] and run["measurement_complete"]
     assert run["region"] == dep["region"] == "us-east-1"
-    assert run["account"] == dep["account"] == "434444145045"
+    assert run["account"] == dep["account"]
     for path, digest in run["source_sha256"].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
     assert set(dep["runtimes"]) == {"500mb"}

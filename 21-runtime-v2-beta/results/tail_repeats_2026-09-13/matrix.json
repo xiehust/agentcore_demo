@@ -1,7 +1,7 @@
 {
   "started_iso": "2026-09-13T13:49:14.771337+00:00",
   "region": "us-west-2",
-  "account": "434444145045",
+  "account": "123456789012",
   "cells": {
     "500mb_c100_r1": {
       "size": "500mb",
@@ -11,7 +11,7 @@
       "folder": "results/tail_repeats_2026-09-13/500mb_c100_r1",
       "runtime": {
         "id": "tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "2d7a51f5-32cf-4a1e-ae73-dcb32e504a6e",
@@ -27,9 +27,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c"
           },
           "agentRuntimeId": "tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
           "agentRuntimeVersion": "1",
@@ -52,13 +52,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
           "agentRuntimeName": "tail_500mb_c100_r1_9cb3ef89",
           "agentRuntimeId": "tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:15.656783+00:00",
           "lastUpdatedAt": "2026-09-13 13:52:18.756816+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -69,11 +69,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r1_9cb3ef89-3vJ0Lg2b4c"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
             }
           },
           "protocolConfiguration": {
@@ -115,7 +115,7 @@
       "folder": "results/tail_repeats_2026-09-13/2gb_c200_r1",
       "runtime": {
         "id": "tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "3bc7b05f-b429-4eb3-aba7-5deac2fd8c3a",
@@ -131,9 +131,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7"
           },
           "agentRuntimeId": "tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
           "agentRuntimeVersion": "1",
@@ -156,13 +156,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
           "agentRuntimeName": "tail_2gb_c200_r1_eb63983b",
           "agentRuntimeId": "tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:16.285887+00:00",
           "lastUpdatedAt": "2026-09-13 13:53:04.848387+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -173,11 +173,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r1_eb63983b-uV1f8hF5Q7"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
             }
           },
           "protocolConfiguration": {
@@ -219,7 +219,7 @@
       "folder": "results/tail_repeats_2026-09-13/500mb_c100_r2",
       "runtime": {
         "id": "tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "78e6190d-e2b9-4c98-b3c3-743b14cf5849",
@@ -235,9 +235,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck"
           },
           "agentRuntimeId": "tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
           "agentRuntimeVersion": "1",
@@ -260,13 +260,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
           "agentRuntimeName": "tail_500mb_c100_r2_81f9b3ab",
           "agentRuntimeId": "tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:16.970977+00:00",
           "lastUpdatedAt": "2026-09-13 13:52:20.096561+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -277,11 +277,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r2_81f9b3ab-KDlO9vB9ck"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
             }
           },
           "protocolConfiguration": {
@@ -323,7 +323,7 @@
       "folder": "results/tail_repeats_2026-09-13/2gb_c200_r2",
       "runtime": {
         "id": "tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "9e250b6d-3c3c-4416-a2d5-65479738f545",
@@ -339,9 +339,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg"
           },
           "agentRuntimeId": "tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
           "agentRuntimeVersion": "1",
@@ -364,13 +364,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
           "agentRuntimeName": "tail_2gb_c200_r2_de2daf34",
           "agentRuntimeId": "tail_2gb_c200_r2_de2daf34-LMWbYXEFdg",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:17.649145+00:00",
           "lastUpdatedAt": "2026-09-13 13:53:06.183649+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -381,11 +381,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r2_de2daf34-LMWbYXEFdg"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
             }
           },
           "protocolConfiguration": {
@@ -427,7 +427,7 @@
       "folder": "results/tail_repeats_2026-09-13/500mb_c100_r3",
       "runtime": {
         "id": "tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "e415ec48-7582-4538-bac7-f8e16ff97fd2",
@@ -443,9 +443,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo"
           },
           "agentRuntimeId": "tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
           "agentRuntimeVersion": "1",
@@ -468,13 +468,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
           "agentRuntimeName": "tail_500mb_c100_r3_5a6b1ff4",
           "agentRuntimeId": "tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:18.235967+00:00",
           "lastUpdatedAt": "2026-09-13 13:52:21.590366+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -485,11 +485,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_500mb_c100_r3_5a6b1ff4-3H5FGb6xgo"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
             }
           },
           "protocolConfiguration": {
@@ -531,7 +531,7 @@
       "folder": "results/tail_repeats_2026-09-13/2gb_c200_r3",
       "runtime": {
         "id": "tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
-        "arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
+        "arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
         "create_response": {
           "ResponseMetadata": {
             "RequestId": "77b9faa2-ed8a-4fb7-aa98-35d2ef0f4c90",
@@ -547,9 +547,9 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r3_03bf06e7-6KISXy34KU"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r3_03bf06e7-6KISXy34KU"
           },
           "agentRuntimeId": "tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
           "agentRuntimeVersion": "1",
@@ -572,13 +572,13 @@
             },
             "RetryAttempts": 0
           },
-          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
+          "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
           "agentRuntimeName": "tail_2gb_c200_r3_03bf06e7",
           "agentRuntimeId": "tail_2gb_c200_r3_03bf06e7-6KISXy34KU",
           "agentRuntimeVersion": "1",
           "createdAt": "2026-09-13 13:49:18.876414+00:00",
           "lastUpdatedAt": "2026-09-13 13:53:07.860980+00:00",
-          "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+          "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
           "networkConfiguration": {
             "networkMode": "PUBLIC"
           },
@@ -589,11 +589,11 @@
           },
           "description": "Temporary repeated V2 tail-latency experiment",
           "workloadIdentityDetails": {
-            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/tail_2gb_c200_r3_03bf06e7-6KISXy34KU"
+            "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:workload-identity-directory/default/workload-identity/tail_2gb_c200_r3_03bf06e7-6KISXy34KU"
           },
           "agentRuntimeArtifact": {
             "containerConfiguration": {
-              "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+              "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
             }
           },
           "protocolConfiguration": {
@@ -632,10 +632,10 @@
     "500mb_c100_r1": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -654,10 +654,10 @@
     "2gb_c200_r1": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -676,10 +676,10 @@
     "500mb_c100_r2": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -698,10 +698,10 @@
     "2gb_c200_r2": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -720,10 +720,10 @@
     "500mb_c100_r3": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -742,10 +742,10 @@
     "2gb_c200_r3": {
       "agentRuntimeArtifact": {
         "containerConfiguration": {
-          "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
+          "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/agentcore-coldstart-pingpong@sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3"
         }
       },
-      "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+      "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
       "networkConfiguration": {
         "networkMode": "PUBLIC"
       },
@@ -764,7 +764,7 @@
   },
   "images": {
     "500mb": {
-      "registryId": "434444145045",
+      "registryId": "123456789012",
       "repositoryName": "agentcore-coldstart-pingpong",
       "imageDigest": "sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87",
       "imageTags": [
@@ -778,7 +778,7 @@
       "imageStatus": "ACTIVE"
     },
     "2gb": {
-      "registryId": "434444145045",
+      "registryId": "123456789012",
       "repositoryName": "agentcore-coldstart-pingpong",
       "imageDigest": "sha256:4f3ae6ceae8dfae54b04a56288a5046c4bb52be5854c995e5b17b923f99f83a3",
       "imageTags": [
@@ -796,19 +796,19 @@
   "quiet_seconds": 180,
   "original_matrix": "results/coldstart_v2_matrix_2026-09-11/matrix.json",
   "baseline_evidence_sha256": {
-    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/smoke.json": "74a5a858cef49e86a03b6fcd73dc58ad675c29edf88e4cb218534dbbe9386388",
+    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/smoke.json": "3f29de66c9098d950789462078dcc01a32367d2453eb02337aee86b04966bdc7",
     "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/summary.json": "4d050b97f9589c7930239ca5afc06d06c498129438a5052aafb3d9f68f8656fd",
     "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/cleanup.json": "71873d6dd8369e026aaf1de3fab1bfaa881f60ae07f01684e86e4fe70875118f",
-    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/client_result.json": "b5b1fa1fe6da8da0af4f2ee1701813ccaa62a7085272c8f5bdae0a2cfd4afa52",
-    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/raw.json": "eeb8c2e6109cd5c0a53414367e503e121db2c04568d8b2ac5d5469c8222a8001",
-    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/client_plan.json": "334aa71ea4166574f6b22615f6dae56103f2f5fd85efae704ac3415a8633bf97",
-    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/smoke.json": "48c8380fb8e0c00c2fac0701b4ebb5c55e205dca4fd0af1b6d74367e33aee091",
+    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/client_result.json": "120a1c1e0932ef1dba58300d13c6936e3726a66755fda330af0bd4dea31e8f95",
+    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/raw.json": "285a4c9486cb9ac0f12b5825ad5db51a68397c6a0204ba86c375d470d22e89df",
+    "results/coldstart_v2_multiprocess_500mb_2026-09-11/c100/client_plan.json": "3d7de1354c5b10d78fda2ac15520f57466e8784ab85bfca7454108c0ee6483a4",
+    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/smoke.json": "28fcaa5499ec9e6e45abb47caf5ed96fb14625c582ca81f29d2c07a7f3a68533",
     "results/coldstart_v2_matrix_2026-09-11/2gb_c200/summary.json": "17483abf6546d5ae5ac6299db9ff0f6e42eda99ba600c304ab92b129227fbf03",
     "results/coldstart_v2_matrix_2026-09-11/2gb_c200/cleanup.json": "b50182365dc8dd5306326d8f68ff289fbef491e64f2a0f0dec3ef73bbe982ee4",
-    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/client_result.json": "6aa586d720e5acb5e6369f23c56a5444af910381b690f826d58bb8541c7a8ece",
-    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/raw.json": "b066cf9661d28b34aa545fb6f9b89120634f365f064aaaac9648d0d01ad149c1",
-    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/client_plan.json": "d073a747608e39a02dbc03f019334e59a38616e6418ba8a9827ec5020385500e",
-    "results/coldstart_v2_matrix_2026-09-11/matrix.json": "7d62bdd2e01240a714df8215f64168708934dc09580aba92d2f960d64b152955"
+    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/client_result.json": "0bb6422e88003857e746c0f31540777bd8e420af4983fd0af46f317f4f8b9f0a",
+    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/raw.json": "36f85d4d02bb2cd8518e5e777a9049753707def591e83de6463707e28fda571f",
+    "results/coldstart_v2_matrix_2026-09-11/2gb_c200/client_plan.json": "dcbd5ffa9310bdf4e0e395d8cf25064873286b8e37a711eb9e9ec2406cced93c",
+    "results/coldstart_v2_matrix_2026-09-11/matrix.json": "2a3fb4f233b295c2a08f60a68f738d8b7c1c70fbb61118f26033ec25fdd2b1f9"
   },
   "source_sha256": {
     "21-runtime-v2-beta/repeat_tail_latency.py": "9b503899c3a35956120cd0181a0c4ec6dde7f6e6e37ee46ff9ffc999d9348934",

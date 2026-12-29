@@ -4,7 +4,7 @@
 
 ## 配置与口径
 
-- 时间：2026-09-14 05:52:33–06:00:23 UTC；区域 `us-east-1`，账号 `434444145045`。
+- 时间：2026-09-14 05:52:33–06:00:23 UTC；区域 `us-east-1`，账号 `<ACCOUNT_ID>`。
 - 创建明确指定 `platformVersion=V2`，GetAgentRuntime 回显 `READY` / `V2`。
 - 复用 `agentcore-coldstart-pingpong:500mb`，按 digest 固定：`sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87`；ECR 压缩大小 401,204,053 bytes。
 - 复用 `AgentCoreColdstartRole`，PUBLIC/HTTP；idle 60 秒、maxLifetime 600 秒。没有修改 IAM、镜像或配额。

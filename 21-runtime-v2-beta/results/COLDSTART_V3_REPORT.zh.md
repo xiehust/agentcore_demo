@@ -21,7 +21,7 @@
 - [botocore 更新日志](https://github.com/boto/botocore/blob/1.43.96/CHANGELOG.rst)：1.43.95 加入 Create/Update/GetAgentRuntime 的 `platformVersion`；1.43.96 加入 Runtime/Endpoint 的 `DELETE_FAILED` 状态。本轮对三个操作均检查到该字段。
 - 运行前查询 [PyPI boto3 元数据](https://pypi.org/pypi/boto3/json)，并下载版本化的官方 botocore wheel。核验 wheel SHA-256，再逐个比对实际加载的控制面、数据面 service model 与 wheel 内的 JSON，两者一致。`AWS_DATA_PATH` 未设置，模型搜索路径也保存在证据中；因此不仅是“版本号看起来已升级”。
 - 创建请求仍明确设置 **`platformVersion="V2"`**，不依赖默认值。未实测 Update 路径、默认平台选择、其他区域或 V1 对照。
-- 区域 `us-west-2`，账号 `434444145045`。15 格全部新建 Runtime、全部重新采样，未将 beta 样本混入 v3。历史入口与证据保持不变。
+- 区域 `us-west-2`，账号 `<ACCOUNT_ID>`。15 格全部新建 Runtime、全部重新采样，未将 beta 样本混入 v3。历史入口与证据保持不变。
 
 详细来源与模型 hash：[`coldstart_v3_2026-09-17/sdk.json`](coldstart_v3_2026-09-17/sdk.json)。最新版本是本轮查询时的结果，不代表未来仍为最新。
 

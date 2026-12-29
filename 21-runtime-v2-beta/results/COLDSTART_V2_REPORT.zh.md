@@ -21,7 +21,7 @@
 
 ## 环境与测量方法
 
-- 区域 **us-west-2**，账号 `434444145045`；私有 boto3 / botocore **1.43.87**，Python **3.12.3**；新运行记录的客户端 CPU affinity 为 0–7。
+- 区域 **us-west-2**，账号 `<ACCOUNT_ID>`；私有 boto3 / botocore **1.43.87**，Python **3.12.3**；新运行记录的客户端 CPU affinity 为 0–7。
 - 每格使用独立临时 Runtime，均在 READY 后核验 `platformVersion="V2"`。统一为 **PUBLIC / HTTP**、`idleRuntimeSessionTimeout=60`、`maxLifetime=600`，角色为 `AgentCoreColdstartRole`。
 - 工作负载仅为 ping-pong 探针，校验 HTTP 200 / `pong` 和完整响应，不调用 LLM。大镜像通过 padding 增大，应用不读取这些填充内容；不能代表启动时加载大模型或大量业务文件的应用。
 - 三档镜像均按 digest URI 固定部署。标签是档位名称，大小使用 **MiB（2²⁰ 字节）**；未压缩大小取已有镜像元数据，ECR 压缩大小取本次清单的 `imageSizeInBytes`。

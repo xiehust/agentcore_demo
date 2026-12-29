@@ -1,6 +1,6 @@
 # Claude Agent SDK on AgentCore Runtime V2 · 分阶段延迟探针
 
-日期：2026-10-14（UTC），us-west-2，账号 434444145045。
+日期：2026-10-14（UTC），us-west-2，账号 `<ACCOUNT_ID>`。
 Agent 用 Claude Agent SDK 0.2.166（自带 Claude Code CLI 2.1.299）+ Bedrock `global.anthropic.claude-haiku-5-5`，
 部署为 `platformVersion="V2"` 的 Runtime，`GetAgentRuntime` 回显 `V2`。
 
@@ -375,7 +375,7 @@ cd lambda-microvm                                                  # Lambda Micr
 
 - AgentCore：Runtime `casdk_v2_lazy-gFFK95CiPF`、`casdk_v2_eager-axDR2vBa8N`，IAM 角色 `ClaudeSdkV2ProbeRole`，ECR 仓库 `claude-sdk-v2-probe`；
 - Lambda MicroVM：镜像 `casdk-mvm-lazy`、`casdk-mvm-lazy-validated`、`casdk-mvm-eager`，角色 `ClaudeSdkMicrovmBuildRole`、
-  `ClaudeSdkMicrovmExecRole`，S3 桶 `casdk-microvm-434444145045-us-west-2`；
+  `ClaudeSdkMicrovmExecRole`，S3 桶 `casdk-microvm-<ACCOUNT_ID>-us-west-2`；
 - 上述资源的 5 个 CloudWatch 日志组。原始测量数据保存在 `results/`。
 
 重新测试时按「运行」一节重新部署，测完用下面的命令清理（不带 `--yes` 为预览）：

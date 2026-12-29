@@ -10,24 +10,24 @@
   },
   "deployment": {
     "region": "us-west-2",
-    "account": "434444145045",
-    "bucket": "casdk-microvm-434444145045-us-west-2",
-    "artifact_uri": "s3://casdk-microvm-434444145045-us-west-2/claude-sdk-v2-probe/cc252be455850c6a.zip",
+    "account": "123456789012",
+    "bucket": "casdk-microvm-123456789012-us-west-2",
+    "artifact_uri": "s3://casdk-microvm-123456789012-us-west-2/claude-sdk-v2-probe/cc252be455850c6a.zip",
     "base_image_arn": "arn:aws:lambda:us-west-2:aws:microvm-image:al2023-1",
     "memory_mib": 4096,
     "model_id": "global.anthropic.claude-haiku-5-5",
     "build_role": {
       "name": "ClaudeSdkMicrovmBuildRole",
-      "arn": "arn:aws:iam::434444145045:role/ClaudeSdkMicrovmBuildRole"
+      "arn": "arn:aws:iam::123456789012:role/ClaudeSdkMicrovmBuildRole"
     },
     "execution_role": {
       "name": "ClaudeSdkMicrovmExecRole",
-      "arn": "arn:aws:iam::434444145045:role/ClaudeSdkMicrovmExecRole"
+      "arn": "arn:aws:iam::123456789012:role/ClaudeSdkMicrovmExecRole"
     },
     "images": {
       "lazy": {
         "name": "casdk-mvm-lazy",
-        "arn": "arn:aws:lambda:us-west-2:434444145045:microvm-image:casdk-mvm-lazy",
+        "arn": "arn:aws:lambda:us-west-2:123456789012:microvm-image:casdk-mvm-lazy",
         "version": "1.0",
         "env": {
           "AGENT_START": "lazy",
@@ -45,7 +45,7 @@
       },
       "lazy-validated": {
         "name": "casdk-mvm-lazy-validated",
-        "arn": "arn:aws:lambda:us-west-2:434444145045:microvm-image:casdk-mvm-lazy-validated",
+        "arn": "arn:aws:lambda:us-west-2:123456789012:microvm-image:casdk-mvm-lazy-validated",
         "version": "1.0",
         "env": {
           "AGENT_START": "lazy",
@@ -63,7 +63,7 @@
       },
       "eager": {
         "name": "casdk-mvm-eager",
-        "arn": "arn:aws:lambda:us-west-2:434444145045:microvm-image:casdk-mvm-eager",
+        "arn": "arn:aws:lambda:us-west-2:123456789012:microvm-image:casdk-mvm-eager",
         "version": "1.0",
         "env": {
           "AGENT_START": "eager",
