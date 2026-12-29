@@ -328,7 +328,27 @@ ElastiCache Serverless 自动建的 3 个托管 interface endpoint 是否单独�
 KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 ```
 
-顺序：Scheduler、Pipe → Runtime（及日志组）→ state machine、Lambda、日志组 → Memory、ECR、SQS、DynamoDB → OpenSearch 集合、策略、VPC endpoint → ElastiCache → Neptune private endpoint、图（`--skip-snapshot`）→ Cognito → IAM 角色 → NAT、EIP、ENI 释放后删安全组、子网、路由表、IGW、VPC。最后列出仍带 `Project=relmem-demo` 标签的资源（应为空）。Lambda 和 Runtime 的 VPC 网卡是异步释放的，脚本会等待，可能要 10 到 20 分钟。
+顺序：Scheduler、Pipe → Runtime（及日志组）→ state machine、Lambda、日志组 → Memory、ECR、SQS、DynamoDB → OpenSearch 集合、策略、VPC endpoint → ElastiCache → Neptune private endpoint、图（`--skip-snapshot`）→ Cognito → IAM 角色 → NAT、EIP、ENI 释放后删安全组、子网、路由表、IGW、VPC。最后列出仍带 `Project=relmem-demo` 标签的资源（应为空）。Lambda 和 Runtime 的 VPC 网卡是异步释放的，脚本最多等 30 分钟。脚本出错也会继续往下走，最后仍返回 0，所以要看输出，不能只看退出码。
+
+2026-12-29 用它删除了 12-09 的部署，前后约 50 分钟，已逐项确认没有残留。第一遍没有删干净，有两处漏删（脚本没有改，以后清理还会遇到）：
+
+| 漏删 | 原因 | 处理 |
+| --- | --- | --- |
+| NAT 用的 EIP，会继续计费 | NAT 刚删完就释放 EIP，这时 NAT 的网卡还没消失，释放失败；脚本屏蔽了这个错误，也不重试 | 重跑 `./cleanup.sh` |
+| 两张 Lambda 网卡，以及被它们占用的安全组、子网、路由表和 VPC | 脚本先删了 Lambda 的执行角色，网卡解除挂载后停在 `available`，30 分钟内没有自动删除。推测是 Lambda 要用这个角色才能删网卡 | 手动删掉这两张网卡，再重跑 `./cleanup.sh` |
+
+重跑是安全的，已经删掉的资源只会报"不存在"。删网卡前先确认列出来的是本 demo 的：
+
+```bash
+source .state.env; export AWS_DEFAULT_REGION=$REGION
+aws ec2 describe-network-interfaces \
+  --filters "Name=vpc-id,Values=$VPC_ID" Name=status,Values=available "Name=description,Values=AWS Lambda VPC ENI-relmem-demo-worker*" \
+  --query 'NetworkInterfaces[].NetworkInterfaceId' --output text
+aws ec2 delete-network-interface --network-interface-id <上面列出的 ID>   # 每张执行一次
+./cleanup.sh
+```
+
+最后的标签查询有延迟，刚删掉的 NAT、VPC endpoint、Cognito 用户池可能还会列出来，以各服务自己的查询结果为准。
 
 ## 已知限制
 
