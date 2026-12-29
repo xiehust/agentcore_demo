@@ -1,6 +1,6 @@
 # DeepSeek Harness (dsh) on AgentCore Runtime — cold-start benchmark results
 
-- **Test date:** 2026-11-12 05:54–06:56 UTC · **Region:** us-east-1 · **Account:** …5045
+- **Test date:** 2026-11-12 05:54–06:56 UTC · **Region:** us-east-1 · **Account:** …9012
 - **Agent:** `dsh headless` (npm `@deepseek-ai/dsh` `0.2.2-rc.1`) behind a Node HTTP wrapper · **Model:** `deepseek.v3.2` (both from `deployments.json`)
 - **Reported by the container during the test:** dsh `0.2.2-rc.1`, model `deepseek.v3.2`, image tag `dsh-0.2.2-rc.1`, `dsh-0.2.2-rc.1-pin`
 - **Runtimes** (platform version · uncompressed docker / compressed ECR image · image · env):
