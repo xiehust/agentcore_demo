@@ -28,7 +28,7 @@ This guide shows how to use the test client with AWS Bedrock AgentCore Runtime.
 
    For this project, the ARN is:
    ```
-   arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx
+   arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx
    ```
 
 ## Basic Usage
@@ -37,7 +37,7 @@ This guide shows how to use the test client with AWS Bedrock AgentCore Runtime.
 ```bash
 python test_client.py \
   --mode agentcore \
-  --runtime-arn arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx \
+  --runtime-arn arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx \
   -n 10 -c 3 \
   -p "What is machine learning?"
 ```
@@ -45,7 +45,7 @@ python test_client.py \
 ### With Environment Variable
 ```bash
 # Set ARN once
-export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx"
+export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx"
 
 # Use in commands
 python test_client.py --mode agentcore --runtime-arn $RUNTIME_ARN -n 10 -c 3
@@ -168,7 +168,7 @@ python test_client.py \
 ### Test Both Modes
 ```bash
 # Set variables
-export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx"
+export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx"
 export TEST_PROMPT="What is artificial intelligence?"
 
 # Test HTTP endpoint
@@ -234,7 +234,7 @@ Active Tasks: 0
 Starting Concurrent Load Test
 ======================================================================
 Target: AWS Bedrock AgentCore Runtime
-Runtime ARN: arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx
+Runtime ARN: arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx
 Region: us-west-2
 Total Requests: 10
 Concurrent Workers: 5
@@ -293,7 +293,7 @@ Parameter validation failed: Invalid value for parameter agentRuntimeArn
 **Solution**: Verify ARN format
 ```bash
 # Correct format:
-arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx
+arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx
 
 # Get from config:
 cat src/.bedrock_agentcore.yaml | grep agent_arn
@@ -320,7 +320,7 @@ cat src/.bedrock_agentcore.yaml | grep agent_arn
 
 ```bash
 # Set environment
-export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx"
+export RUNTIME_ARN="arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx"
 
 # Quick test (unique sessions)
 python test_client.py --mode agentcore --runtime-arn $RUNTIME_ARN -n 5 -c 2

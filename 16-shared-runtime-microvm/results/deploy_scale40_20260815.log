@@ -64,9 +64,9 @@ Login Succeeded
 #17 exporting to image
 #17 exporting layers done
 #17 writing image sha256:131decb8e87b694331618acda995e78331df837662b974d0ef67a18c70f77009 done
-#17 naming to 434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
+#17 naming to <ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
 #17 DONE 0.0s
-The push refers to repository [434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
+The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
 38454e6bb4bd: Preparing
 4c8ee4fdc68a: Preparing
 66fda04beea4: Preparing
@@ -107,4 +107,4 @@ created Runtime shared_runtime_microvm-oGddGiDWRD
 == [3/4] wait for READY ==
   status=CREATING
   status=READY
-== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-oGddGiDWRD) ==
+== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-oGddGiDWRD) ==

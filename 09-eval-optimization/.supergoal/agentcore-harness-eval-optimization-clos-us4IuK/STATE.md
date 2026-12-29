@@ -32,7 +32,7 @@ Updated by each phase as it runs. Cleared at the start of the next phase, so thi
 Append-only log of anything noteworthy during execution.
 
 - 2026-06-26 — Plan locked, 6 phases. Mode: Full real AgentCore · customer-support FAQ agent · thorough.
-- 2026-06-26 — Pre-flight green: 7/7 foundational tools (uv, python3, node v26, npm, aws CLI, valid creds acct 434444145045, region us-west-2). Project-level build/test/lint deferred to phase 1 (greenfield). git baseline e83cdd0 captured.
+- 2026-06-26 — Pre-flight green: 7/7 foundational tools (uv, python3, node v26, npm, aws CLI, valid creds acct `<ACCOUNT_ID>`, region us-west-2). Project-level build/test/lint deferred to phase 1 (greenfield). git baseline e83cdd0 captured.
 - 2026-06-26 — Status READY_TO_DISPATCH, current phase 1.
 - 2026-06-26 — Phase 1 DONE (6/6). uv project + py3.12 venv; agentcore CLI present (starter-toolkit 0.3.9); preflight PASS; config.json written; full AgentCore API surface (harness/eval/optimization/abtest) present in boto3 1.43.36 — no degradation needed. MEMORY_SAVED: agentcore-api-surface.
 - 2026-06-26 — Phase 2 DONE (5/5). Strands support agent (5 tools, weak baseline) in agent/; 9 unit tests pass; smoke vs real Bedrock shows correct single + multi-tool use. Added pythonpath=["."] to pytest config. MEMORY_SAVED: none.

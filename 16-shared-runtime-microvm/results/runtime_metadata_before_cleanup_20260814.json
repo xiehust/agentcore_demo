@@ -1,13 +1,13 @@
 {
   "capturedAt": "2026-08-14T16:50:00Z",
   "runtime": {
-    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji",
+    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/shared_runtime_microvm-KkqELu3xji",
     "agentRuntimeName": "shared_runtime_microvm",
     "agentRuntimeId": "shared_runtime_microvm-KkqELu3xji",
     "agentRuntimeVersion": "3",
     "createdAt": "2026-08-14T15:59:19.876573+00:00",
     "lastUpdatedAt": "2026-08-14T16:06:38.528910+00:00",
-    "roleArn": "arn:aws:iam::434444145045:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-6b8cf5ef59",
+    "roleArn": "arn:aws:iam::123456789012:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-6b8cf5ef59",
     "networkConfiguration": {
       "networkMode": "PUBLIC"
     },
@@ -18,7 +18,7 @@
     },
     "agentRuntimeArtifact": {
       "containerConfiguration": {
-        "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1"
+        "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1"
       }
     },
     "environmentVariables": {
@@ -37,7 +37,7 @@
     "name": "DEFAULT",
     "liveVersion": "3",
     "status": "READY",
-    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji/runtime-endpoint/DEFAULT"
+    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/shared_runtime_microvm-KkqELu3xji/runtime-endpoint/DEFAULT"
   },
   "image": {
     "repositoryName": "launchpad-agents",

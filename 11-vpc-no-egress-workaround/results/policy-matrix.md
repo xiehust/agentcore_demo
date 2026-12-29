@@ -25,7 +25,7 @@ every row, because the method's `authorizationType` is `AWS_IAM`.
 The denial message names the caller as the gateway's assumed-role session:
 
 ```
-User: arn:aws:sts::434444145045:assumed-role/acdemo-noegress-gw-role/gateway-session-<uuid>
+User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/acdemo-noegress-gw-role/gateway-session-<uuid>
 is not authorized to perform: execute-api:Invoke ...
 with an explicit deny in a resource-based policy
 ```

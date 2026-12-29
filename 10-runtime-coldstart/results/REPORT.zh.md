@@ -1,6 +1,6 @@
 # AgentCore Runtime 冷启动基准测试 — 结果报告
 
-- **日期:** 2026-07-09(UTC) · **区域:** us-west-2 · **账号:** …5045
+- **日期:** 2026-07-09(UTC) · **区域:** us-west-2 · **账号:** …9012
 - **Agent:** 运行在 `bedrock-agentcore` SDK(`BedrockAgentCoreApp`)上的 ping-pong 服务,不调用任何 LLM——测得的是纯基础设施延迟。
 - **镜像**(未压缩 docker / 压缩后 ECR):
   - `coldstart_ping_500mb` — 501 MB / 383 MB

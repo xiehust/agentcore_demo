@@ -18,7 +18,7 @@
 
 实现依据：[AWS Nitro Sandbox 数据盘配置](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-sandboxes-run-firecracker.html#nitro-sandboxes-attach-storage)。本次采用其中 raw-file 后端方案，不共享可写 ext4，不在 guest 运行时从父实例挂载。
 
-- 日期：2026-11-17 UTC。复用专用实例 `i-062d42b82e041af2d`，账号 `434444145045`，`us-east-1a`，机型 `m7g.xlarge`，4 vCPU / 16 GiB 标称内存；没有新建实例、EBS 或 IAM 资源。
+- 日期：2026-11-17 UTC。复用专用实例 `i-062d42b82e041af2d`，账号 `<ACCOUNT_ID>`，`us-east-1a`，机型 `m7g.xlarge`，4 vCPU / 16 GiB 标称内存；没有新建实例、EBS 或 IAM 资源。
 - 父/guest kernel：`6.18.62-127.179.amzn2023.aarch64`；Firecracker `1.18.0`，Node `v24.20.0`，stock DSH `0.2.2-rc.1`；父启动时保留 8 GiB Nitro CMA pool。
 - 每个 guest：2 vCPU、2048 MiB 内存、CPU overcommit=true、debug=false。两种模式顺序执行，各自在内部同时运行 A、B。
 - 程序仍来自独立解包的 initramfs；每个 VM 配置 1 个 virtio 数据盘，`is_root_device=false`、`is_read_only=false`、`cache_type=Writeback`。只给 guest 自己的映像，不共享可写后端。

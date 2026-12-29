@@ -1,7 +1,7 @@
 fatal: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 shared session : shared-smoke-6c1249d716-4dccf7cf71594f3b9f0f7977d553c56d
 users          : alice, bob, carol
-runtime        : arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji
+runtime        : arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji
 
 == phase 1: warmup and command-channel fingerprint ==
   [PASS] warmup: latency_ms=4070.2 error=None
@@ -11,7 +11,7 @@ SMOKE TEST FAILED
 results: results/multiuser_20260814T160000Z.json
 shared session : shared-smoke-e44dd3840b-6a364270a0a3409ebee73e4747e349dc
 users          : alice, bob, carol
-runtime        : arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji
+runtime        : arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji
 
 == phase 1: warmup and command-channel fingerprint ==
   [PASS] warmup: latency_ms=4919.1 error=None
@@ -52,7 +52,7 @@ SMOKE TEST FAILED
 results: results/multiuser_20260814T160116Z.json
 shared session : shared-smoke-dded98afdb-525c5b96a921406a85bc58d3d7d1a420
 users          : alice, bob, carol
-runtime        : arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji
+runtime        : arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji
 
 == phase 1: warmup and command-channel fingerprint ==
   [PASS] warmup: latency_ms=13073.6 error=None
@@ -93,7 +93,7 @@ SMOKE TEST FAILED
 results: results/multiuser_20260814T160338Z.json
 shared session : shared-smoke-47b7799c40-d459a9abe8144a8eafd0c87442e89d4a
 users          : alice, bob, carol
-runtime        : arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji
+runtime        : arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji
 
 == phase 1: warmup and command-channel fingerprint ==
   [PASS] warmup: latency_ms=14216.4 error=None

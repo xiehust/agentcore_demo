@@ -12,7 +12,7 @@
 
 ## 测试环境与部署
 
-- 实测日期：2026-11-17 UTC；账号 `434444145045`，区域 `us-east-1` / AZ `us-east-1a`。
+- 实测日期：2026-11-17 UTC；账号 `<ACCOUNT_ID>`，区域 `us-east-1` / AZ `us-east-1a`。
 - 专用父实例：`i-062d42b82e041af2d`，`m7g.xlarge`，Graviton ARM64，4 vCPU（4 核、每核 1 线程）、16 GiB 标称内存。
 - AMI：`ami-04bde3808fe5f70cf`，`al2023-ami-2023.12.20261112.0-kernel-6.18-arm64`，AWS owner `137112412989`。
 - 实际父/guest kernel：`6.18.62-127.179.amzn2023.aarch64`，启动参数 `nitro_enclaves.mempool=8G@0`。内核日志确认 8192 MiB CMA pool、4 个 slot；首次检查运行中 slot 为 0。

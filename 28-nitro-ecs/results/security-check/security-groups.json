@@ -16,8 +16,8 @@
                 }
             ],
             "VpcId": "vpc-013652ef94def6946",
-            "SecurityGroupArn": "arn:aws:ec2:us-east-1:434444145045:security-group/sg-0fd15d4ec4dcdc2ae",
-            "OwnerId": "434444145045",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-0fd15d4ec4dcdc2ae",
+            "OwnerId": "123456789012",
             "GroupName": "dsh-nitro-ecs-20261117-task_sg",
             "Description": "Dedicated ECS Nitro DSH demo",
             "IpPermissions": [
@@ -27,7 +27,7 @@
                     "ToPort": 8080,
                     "UserIdGroupPairs": [
                         {
-                            "UserId": "434444145045",
+                            "UserId": "123456789012",
                             "GroupId": "sg-032c91bd3595c68a1"
                         }
                     ],
@@ -53,8 +53,8 @@
                 }
             ],
             "VpcId": "vpc-013652ef94def6946",
-            "SecurityGroupArn": "arn:aws:ec2:us-east-1:434444145045:security-group/sg-008454db23713ae9d",
-            "OwnerId": "434444145045",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-008454db23713ae9d",
+            "OwnerId": "123456789012",
             "GroupName": "dsh-nitro-ecs-20261117-host_sg",
             "Description": "Dedicated ECS Nitro DSH demo",
             "IpPermissions": []
@@ -75,8 +75,8 @@
                 }
             ],
             "VpcId": "vpc-013652ef94def6946",
-            "SecurityGroupArn": "arn:aws:ec2:us-east-1:434444145045:security-group/sg-032c91bd3595c68a1",
-            "OwnerId": "434444145045",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-032c91bd3595c68a1",
+            "OwnerId": "123456789012",
             "GroupName": "dsh-nitro-ecs-20261117-probe_sg",
             "Description": "Dedicated ECS Nitro DSH demo",
             "IpPermissions": []
