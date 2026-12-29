@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 # AgentCore toolkit build cache (large dependency bundles) — keep .bedrock_agentcore.yaml, ignore the dir
 .bedrock_agentcore/
+# Written by preflight.py and the deploy scripts: account ID and resource ARNs.
+# Keep your local copy, scripts/teardown.py reads it.
+/config.json
+/deployment.json

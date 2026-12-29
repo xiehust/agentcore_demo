@@ -791,8 +791,8 @@ scripts/local_baseline.py ──HTTP 127.0.0.1──▶ 本地 Docker 中的同�
 | `dsh_shmhook_v2` | `dsh_coldstart_shmhook_v2` | V2 | `dsh-0.2.2-rc.1-pin` | 4 | `read` | `/dev/shm` + hook（11-16） |
 
 `dsh_pinctl_v2`、`dsh_pin_v2` 沿用了最初创建时的名称，名称与现在的用途不对应。
-`dsh_v2`、`dsh_prewarm_v2` 只在 11-12 测过，11-14 时已不存在、没有重建（记在 `deployments.json` 的
-`removed_runtimes` 里）。11-14 的 5 个 runtime 用同一个 `-pin` 镜像（带 `/warmup` 处理逻辑；
+`dsh_v2`、`dsh_prewarm_v2` 只在 11-12 测过，11-14 时已不存在、没有重建（部署时记在本地 `deployments.json` 的
+`removed_runtimes` 里，该文件不提交到 git）。11-14 的 5 个 runtime 用同一个 `-pin` 镜像（带 `/warmup` 处理逻辑；
 不设 `DSH_HOOK` 时行为与 11-12 相同）。`-pin` 镜像比基础镜像多了 pinner、
 清单和 python3（1,089 MB，ECR 压缩后 291 MB）；ping / agent 的处理逻辑相同。
 

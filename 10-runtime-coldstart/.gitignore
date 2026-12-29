@@ -3,3 +3,6 @@ __pycache__/
 *.bin
 .build/
 deployments_microvm.json
+# Deployment state written by the scripts: holds the account ID and resource ARNs.
+# Keep your local copy, cleanup reads it.
+/deployments.json

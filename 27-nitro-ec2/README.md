@@ -62,7 +62,7 @@ guest 每轮从新的 RAM-backed initramfs 启动，没有 DSH 预热，也不�
 
 ## 准备专用 EC2 父实例
 
-以下是手动部署步骤，执行前核对账号/区域。已完成的真实部署信息在 `deployment.json` 和实测报告中；不要再次运行这些创建命令来覆盖既有测试资源。使用独占、无其他 Sandbox 的测试实例，内存池与重启只作用于新父实例，不修改开发机内核。
+以下是手动部署步骤，执行前核对账号/区域。已完成的真实部署信息在实测报告中；不要再次运行这些创建命令来覆盖既有测试资源。使用独占、无其他 Sandbox 的测试实例，内存池与重启只作用于新父实例，不修改开发机内核。
 
 1. 选择支持的机型。例如官方示例 `m7i.4xlarge`（x86_64），也可按支持列表选 Graviton；不要用 flex、metal 或开启 nested virtualization 的实例。
 2. 使用对应架构的 AL2023 kernel 6.18 AMI。已有子网、安全组、实例 profile 由你提供。建议用 SSM，不开放公网 guest 8080；若使用 SSH，只允许管理来源。
@@ -205,6 +205,6 @@ bash -n scripts/build_guest.sh guest/sandbox-init
 
 2026-11-17 初版（部署前）本地验证：19 项 unittest 全部通过，Python 编译、Node/Bash 语法与 whitespace 检查通过；使用已缓存的 `dsh-coldstart:dsh-0.2.2-rc.1` 镜像，在 `--network none` 下运行本 demo 包装器，stock DSH 的 startup 和第二次调用均成功，未调用模型。该初版验证阶段没有安装新依赖、创建云资源或运行 Nitro 硬件测试。
 
-开发机本身仍没有 Nitro Sandbox 设备；后续硬件验证在专用 EC2 父实例 `i-062d42b82e041af2d` 上完成，见 [实测报告](TEST_REPORT.zh.md) 和 `deployment.json`。最终 28 项离线测试通过。真实部署修复了 npm 包内多平台/musl 插件依赖筛选，以及 IMDS `Token` → CLI `SessionToken` 的格式转换。
+开发机本身仍没有 Nitro Sandbox 设备；后续硬件验证在专用 EC2 父实例 `i-062d42b82e041af2d` 上完成，见 [实测报告](TEST_REPORT.zh.md)。最终 28 项离线测试通过。真实部署修复了 npm 包内多平台/musl 插件依赖筛选，以及 IMDS `Token` → CLI `SessionToken` 的格式转换。
 
 部署辅助代码：`parent_user_data.sh` 保留内存池并重启新实例；`prepare_parent.sh` 安装和构建；`ssm_command.py` 单次提交、有界等待、分片下载；`run_startup_benchmark.sh` / `run_agent_benchmark.sh` 是实际使用的批次；`collect_evidence.sh` / `unpack_evidence.py` / `analyze_results.py` 归档与审计。实例已停止；重新运行应使用新的输出目录，不覆盖原始证据，且 Agent 扩样需先确认任务和答案评判方式。

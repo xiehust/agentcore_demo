@@ -142,8 +142,9 @@ preflight.py      prerequisite + capability check -> config.json
 ## Security notes
 
 - No credentials or secrets are committed; AWS auth comes from the standard credential chain.
-- `config.json` / `deployment.json` / `.bedrock_agentcore.yaml` contain only account id, region, model
-  id, and resource ARNs (no secrets). `.gitignore` excludes the virtualenv, caches, and the toolkit
-  build cache (`.bedrock_agentcore/`).
+- `config.json` / `deployment.json` / `.bedrock_agentcore.yaml` contain your account id, region, model
+  id, and resource ARNs (no secrets). They are generated locally and git-ignored; keep them, because
+  `scripts/teardown.py` needs `deployment.json`. `.gitignore` also excludes the virtualenv, caches, and
+  the toolkit build cache (`.bedrock_agentcore/`).
 - The toolkit auto-creates a least-privilege execution role; scope it further for production.
 ```

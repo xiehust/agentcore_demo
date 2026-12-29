@@ -136,6 +136,6 @@ preflight.py      前置条件 + 能力检查 -> config.json
 ## 安全说明
 
 - 不提交任何凭证或密钥;AWS 认证来自标准凭证链。
-- `config.json` / `deployment.json` / `.bedrock_agentcore.yaml` 只含账号 id、区域、模型 id 和资源 ARN
-  (无密钥)。`.gitignore` 排除了虚拟环境、缓存,以及工具链的构建缓存(`.bedrock_agentcore/`)。
+- `config.json` / `deployment.json` / `.bedrock_agentcore.yaml` 含账号 id、区域、模型 id 和资源 ARN
+  (无密钥),在本地生成且不提交到 git;`scripts/teardown.py` 清理时要读 `deployment.json`,请保留。`.gitignore` 还排除了虚拟环境、缓存,以及工具链的构建缓存(`.bedrock_agentcore/`)。
 - 工具链会自动创建一个最小权限的执行角色;生产环境请进一步收紧。
