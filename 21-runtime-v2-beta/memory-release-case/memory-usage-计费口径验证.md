@@ -4,14 +4,13 @@
 
 > ⚠️ 2026-09-13 修订：早前版本的结论"内存恒按 8GB 规格计费、与用量无关"**是错的**。
 > 并发 A/B 对照证明该指标会跟着用量涨、也会在无负载时衰减，但**释放后永不下降**——
-> 是只涨不落的高水位。已按此重写全部内存相关结论。相关工单见
-> [TT-agentcore-memory-billing.md](TT-agentcore-memory-billing.md)。
+> 是只涨不落的高水位。已按此重写全部内存相关结论。
 
 - Runtime: `session_snapshot_test-C5bkUXCPHn`（us-west-2，VPC 模式，**platformVersion 字段不存在 = v1 口径**）
 - Endpoint: `test_endpoint` → v12（镜像 `v13-wsv2-memstat-20260912`，1GB ballast）
 - lifecycle: `idleRuntimeSessionTimeout=60` / `maxLifetime=600`（原为 900/28800，为让计费窗口有界而改）
 - 12 个 session，4 种负载形态，每 session 保持 60s、逐秒采样；另加 1 组 360 秒并发 A/B 对照
-- 工具：[test_ws_coldstart_v2.py](test_ws_coldstart_v2.py) + [collect_usage_logs.py](collect_usage_logs.py) + [hyst.py](hyst.py) + [test_dropcache.py](test_dropcache.py)
+- 工具：`test_ws_coldstart_v2.py`（未收录） + [collect_usage_logs.py](collect_usage_logs.py) + [hyst.py](hyst.py) + `test_dropcache.py`（未收录）
 
 ## 结论速览
 
@@ -45,7 +44,7 @@ guest 侧全部用 `memwatch interval_s=1.0` 逐秒读 `/proc/meminfo`。**每�
 
 | 实验 | 脚本 | 时间轴 |
 |---|---|---|
-| `spike2g` | [test_ws_coldstart_v2.py](test_ws_coldstart_v2.py) | 连上 → 立刻 alloc 2048MB → 高位撑 **20s** → `free()` → 低位再撑 **40s** |
+| `spike2g` | `test_ws_coldstart_v2.py`（未收录） | 连上 → 立刻 alloc 2048MB → 高位撑 **20s** → `free()` → 低位再撑 **40s** |
 | `flat4g` | 同上 | 连上 → alloc 4096MB → 撑 **60s** 不释放 |
 | `cachepress` | 临时脚本，结果在 `results/cachepress_20260912_212045/` | 每 **5s** 加一级 2048MB（2048→4096→6144）→ 到顶立刻 `free()` → 释放后采 **45s** |
 | A/B 对照 | [hyst.py](hyst.py) | 前 **60s** 空转 → **t+61s** alloc 4096MB → 撑 **60s** → **t+121s** 释放 → 尾段 **240s**。A 组同时间轴但从不 alloc |
@@ -303,8 +302,7 @@ t+131s   5.308
 - 文档明确"遥测值与实际账单可能不一致"。以上全部基于 USAGE_LOGS 遥测，**不是账单**。要定论需拿真实账单核对。
 - `spin` 受 GIL 限制只跑满 1 核，2 倍差异的成因未分离（需单核 spin 对照）。
 - **钉住与衰减的机制未查明**：不知道 microVM 是否启用 balloon / free page reporting，
-  也不知道平台是取滑动最大值、EWMA 还是 host RSS。已向 AWS 开 TT 询问（见
-  [TT-agentcore-memory-billing.md](TT-agentcore-memory-billing.md)）。
+  也不知道平台是取滑动最大值、EWMA 还是 host RSS。已向 AWS 反馈询问。
 - `faef1d9e` 存活期稳定在 7.07~7.15 而非 8.00，为何没有饱和到顶仍未解释。
 - 未测：session 之间（同一 microVM 复用）高水位是否会重置。这直接影响长生命周期 runtime 的成本模型。
 
