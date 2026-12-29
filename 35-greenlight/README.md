@@ -2,7 +2,7 @@
 
 [![讲解视频：Greenlight 出规则，Strands Box 守出口](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/greenlight-strands-box.zh-CN.mp4)
 
-**[讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/greenlight-strands-box.zh-CN.mp4)（6 分 43 秒，中文配音和字幕）**，[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/greenlight-strands-box.zh-CN.srt)：两者各是什么、怎么配合、怎么启动、怎么放到 AgentCore Runtime、有什么限制。启动步骤从 3:40 开始，放到 Runtime 从 4:47 开始，限制从 5:47 开始。
+**[讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/greenlight-strands-box.zh-CN.mp4)（6 分 43 秒，中文配音和字幕）**（[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/greenlight-strands-box/20261229/greenlight-strands-box.zh-CN.srt)）：两者各是什么、怎么配合、怎么启动、怎么放到 AgentCore Runtime、有什么限制。启动步骤从 3:40 开始，放到 Runtime 从 4:47 开始，限制从 5:47 开始。
 
 一句话：**Greenlight 写规则、检查规则；Strands Box 把 Agent 关起来，在唯一的出口执行规则。** 两者也可以分开用。目前都是预览版。
 
