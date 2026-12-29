@@ -19,10 +19,7 @@
         "version": "0.3.3"
       },
       "platformVersion": "V2",
-      "modelId": "global.anthropic.claude-sonnet-5-5",
-      "additionalPolicies": [
-        "../../agentcore/box-telemetry-policy-agent.json"
-      ]
+      "modelId": "global.anthropic.claude-sonnet-5-5"
     }
   ],
   "memories": [
@@ -56,36 +53,10 @@
       "boundRuntime": "agent",
       "discoveryPrefix": "AGENTCORE_GATEWAY_BOX",
       "enableApplicationLogs": true,
-      "enableTraces": true,
       "tags": {
         "agentcore:template": "agent-python-strands-box-container"
       },
-      "targets": [
-        {
-          "name": "egress-github",
-          "targetType": "passthrough",
-          "passthrough": {
-            "endpoint": "https://api.github.com",
-            "protocolType": "CUSTOM"
-          }
-        },
-        {
-          "name": "bedrock",
-          "targetType": "passthrough",
-          "passthrough": {
-            "endpoint": "https://bedrock-runtime.us-west-2.amazonaws.com",
-            "protocolType": "CUSTOM"
-          },
-          "outboundAuth": {
-            "type": "GATEWAY_IAM_ROLE",
-            "service": "bedrock",
-            "region": "us-west-2"
-          }
-        }
-      ],
-      "additionalPolicies": [
-        "agentcore/box-bedrock-policy.json"
-      ]
+      "targets": []
     }
   ]
 }

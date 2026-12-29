@@ -1,5 +1,9 @@
 # 30 · Runtime 上运行 Strands Box
 
+[![讲解视频：把 Agent 关进盒子，在 AgentCore Runtime 上运行 Strands Box](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/runtime-strands-box/20261229/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/runtime-strands-box/20261229/runtime-strands-box.zh-CN.mp4)
+
+**[讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/runtime-strands-box/20261229/runtime-strands-box.zh-CN.mp4)（5 分 58 秒，中文配音和字幕，含真实录屏）**（[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/runtime-strands-box/20261229/runtime-strands-box.zh-CN.srt)）：本地和云上各跑一遍，看 Box 怎么拦、怎么放行、怎么查日志，再讲原理和代码。演示从 0:53 开始，原理从 2:55 开始，代码从 4:08 开始，启动命令从 4:44 开始，限制从 5:15 开始。
+
 本 demo 按 AWS 文档 [Get started with Strands Box on AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html) 搭建：一个 Strands agent 跑在 AgentCore Runtime 会话里的 Strands Box 沙箱中，agent 发出的每个网络请求都先由 Box 按策略检查，没有放行的主机一律拒绝。
 
 > Strands Box 目前是 preview，命令和行为在 GA 前可能变化。
@@ -10,21 +14,24 @@
 
 - 本地 `agentcore dev`：未放行时访问 `api.github.com` 返回 `Tunnel connection failed: 403 Forbidden`；在 profile 加一条 `[egress.github]` 后可以访问，`example.com` 仍被拒。
 - 部署到 AgentCore Runtime 后行为相同，Runtime 日志里能查到 Box 的 `deny` 决策记录。
-- 测试资源已按文档的清理步骤全部删除。
+- 2026-12-29 用 AgentCore CLI 1.8.0、本机 box 0.4.1（镜像内仍是 0.3.3）复测：本地拦截、放行、`agentcore build` 和调用已部署的 Runtime，结果都一致。
+- 两次测试的 AWS 资源都已删除，见[清理](#清理)。
 
 ## 目录结构
 
 | 路径 | 说明 |
 | --- | --- |
-| `BoxSandboxDemo/` | `agentcore create --template agent-python-strands-box-container` 生成的项目，只改了下面两处 |
+| `BoxSandboxDemo/` | `agentcore create --template agent-python-strands-box-container` 生成的项目，改动见下面两行 |
 | `BoxSandboxDemo/app/agent/main.py` | agent 代码。在模板基础上加了文档里的 `fetch_site` 工具 |
-| `BoxSandboxDemo/.box/agent/local/profile.toml` | Box profile：packs、策略文件、启动命令、文件权限、允许的出站主机。`bedrock.region` 改成了 `us-west-2` |
+| `BoxSandboxDemo/.box/agent/local/profile.toml` | Box profile：packs、策略文件、启动命令、文件权限、允许的出站主机。`bedrock.region` 改成了 `us-west-2`；放行 GitHub 的那两行没有写进去，留到第 3 步加 |
 | `BoxSandboxDemo/.box/agent/local/aws-metadata-block.dw` | 模板自带的 Dogwood 策略，禁止访问实例元数据服务 |
 | `BoxSandboxDemo/agentcore/agentcore.json` | 项目声明：Runtime（V2、容器）、Memory、Box gateway `agent-box-egress` |
 | `BoxSandboxDemo/agentcore/cdk/` | CLI 生成的 CDK 应用，不需要手改 |
 | `show_stream.py` | 把 `agentcore invoke` 的 SSE 流拼成可读文本（非文档内容，仅为方便阅读输出） |
 
-仓库里没有放这些文件，它们由 CLI 在运行时生成：`agentcore/.cli/`（部署状态，含账号 ARN）、`agentcore/.env.local`、`.box/agent/aws/`（build 派生的 Runtime 侧 profile）、`agentcore/box-*-policy.json`、`node_modules/`、`.venv/`。`agentcore/aws-targets.json` 保持为 `[]`，第一次 deploy 时 CLI 会按当前账号和 region 自动写入 `default` 目标。
+仓库里放的是 build 之前的状态。下面这些由 CLI 在运行时生成，已写进 `.gitignore`：`agentcore/.cli/`（部署状态，含账号 ID 和堆栈 ARN）、`agentcore/.env.local`、`.box/agent/aws/`（build 派生的 Runtime 侧 profile）、`agentcore/box-bedrock-policy.json`、`agentcore/box-telemetry-policy-agent.json`、`node_modules/`、`.venv/`。
+
+`agentcore/aws-targets.json` 在仓库里是 `[]`，第一次 deploy 时 CLI 会把当前账号和 region 写成 `default` 目标。build 还会改写 `agentcore.json`、`box-gateway-targets.json` 和 `agentcore/cdk/package*.json`。这几个文件受 git 跟踪，**提交前先看一眼 diff，不要把账号 ID 提交上去**；部署状态只在你部署用的那份目录里，清理也要在那里做。
 
 ## 前置条件
 
@@ -76,8 +83,10 @@ agentcore create --name BoxSandboxDemo --template agent-python-strands-box-conta
 终端 1：
 
 ```bash
-agentcore dev
+agentcore dev --no-traces
 ```
+
+`--no-traces` 关掉本地追踪收集。CLI 1.8.0 对容器项目默认会把收集端口开在 `0.0.0.0` 上，同一网络里的其他机器也能连到；本 demo 用不到它。加上之后，对外没有新增监听，Agent 的端口只在 `127.0.0.1:8080`。
 
 CLI 会构建镜像，并在容器里用 `box run` 启动 agent。看到 `Application startup complete` 后，在终端 2 调用：
 
@@ -98,6 +107,15 @@ FETCH FAILED: URLError: <urlopen error Tunnel connection failed: 403 Forbidden>
 
 profile 里没有任何规则放行 `api.github.com`，Box 的出站代理拒绝了 CONNECT 请求，所以 Python 看到的是代理返回的 403。
 
+想看 Box 自己的记录，在 `agentcore dev` 还在运行时查容器里的历史：
+
+```bash
+C=$(docker ps -q --filter name=agentcore-dev-agent)
+docker exec $C sh -c '/opt/box/box runs history "$(ls ~/.strands/box/r)"'
+```
+
+每个请求一行，包括去问模型的请求。被拦的是 `deny  net:connect  api.github.com:443  <default-deny>`。
+
 `agentcore dev` 启动日志里有几行值得看，它们说明了 Box 做了什么：
 
 ```
@@ -109,7 +127,7 @@ strands-box: note[B0201]: [agent] runs /app/.venv/bin/opentelemetry-instrument w
 strands-box: note[B0701]: [ingress] 0.0.0.0:8080 is relayed to the agent's port 8081, at most 8192 callers at once
 ```
 
-- 模型调用由沙箱外的 Box 用本机 AWS 身份签名，agent 进程本身拿不到凭证。
+- 模型调用由沙箱外的 Box 用本机 AWS 身份签名，agent 进程本身拿不到凭证。启动前先用 `aws sts get-caller-identity` 确认身份：CLI 解析不到凭证时只提示一句，Box 随后会改用机器自己的角色（例如 EC2 实例角色）去签名。
 - agent 只能读 `/app`，只能执行列出的路径，`.venv` 不可写。
 - Box 监听 8080（Runtime 的 HTTP 协议端口），转发给沙箱里监听 8081 的 agent。
 
@@ -122,7 +140,7 @@ strands-box: note[B0701]: [ingress] 0.0.0.0:8080 is relayed to the agent's port 
 destinations = ["api.github.com"]
 ```
 
-允许访问哪些主机只在 profile 里声明，其他地方都不用改。重新 `agentcore dev`，再调用一次，同时试两个站点：
+允许访问哪些主机只在 profile 里声明，其他地方都不用改。重新 `agentcore dev --no-traces`，再调用一次，同时试两个站点：
 
 ```bash
 agentcore invoke --local --runtime agent \
@@ -136,6 +154,8 @@ agentcore invoke --local --runtime agent \
 1. **github**: The call returned the text "Design for failure." ...
 2. **example**: The call failed with this error: `FETCH FAILED: URLError: <urlopen error Tunnel connection failed: 403 Forbidden>`.
 ```
+
+**两种 403 要分清**：`api.github.com` 对未登录的访问按来源 IP 限流，共用出口 IP 的机器可能会拿到 `HTTPError: HTTP Error 403: Forbidden`。这是 GitHub 回的，请求已经放行；Box 拦的那种带 `Tunnel connection failed`。拿不准就用上一步的 `box runs history` 看是 `permit` 还是 `deny`。
 
 需要凭证的主机可以给这条规则加 `secret.ref`：`aws://` 表示用 SigV4 签名的 AWS 服务，`env://` 表示从环境变量取 API key。详见 [Profiles](https://strandsagents.com/docs/user-guide/box/profiles/)。
 
@@ -152,10 +172,15 @@ agentcore deploy --region us-west-2
 adding gateway target 'egress-github' to 'agent-box-egress' for api.github.com
 adding target 'bedrock' to gateway 'agent-box-egress' in agentcore.json, for the boxed agent's model calls
 adding 'agentcore/box-bedrock-policy.json' to gateway 'agent-box-egress' additionalPolicies in agentcore.json, so its role can call the Bedrock model
+adding agentcore/box-telemetry-policy-agent.json to additionalPolicies of 'agent', so its box can send telemetry to CloudWatch
+writing agentcore/box-bedrock-policy.json
+writing agentcore/box-telemetry-policy-agent.json
+updating CDK dependencies: @aws/agentcore-cdk 1.6.0 -> 1.8.0
+synthesizing CloudFormation templates
 built project 'BoxSandboxDemo'
 ```
 
-build 会改写 `agentcore.json`（加 target 和 `additionalPolicies`），并生成 `box-bedrock-policy.json`。仓库里提交的是 build 之前的版本，target 为空，你自己 build 时会重新生成。要增删主机，改 profile 再 build，不要直接改 gateway。
+build 会改写 `agentcore.json`（加 target 和 `additionalPolicies`），并生成上面两个策略文件。仓库里提交的是 build 之前的版本，target 为空，你自己 build 时会重新生成。CLI 比生成项目时的 1.6.0 新时，还会顺带升级 CDK 依赖。要增删主机，改 profile 再 build，不要直接改 gateway。
 
 第一次部署约 6 分钟（CloudFormation 堆栈 13:24 开始，13:30 `CREATE_COMPLETE`），主要时间花在 CodeBuild 构建镜像。
 
@@ -291,6 +316,8 @@ url = "${{ inputs.gateway.url }}/egress-github"
 
 文件里的注释说明：这两个 AWS key 只是让沙箱里的 boto3 能构造请求，本身不能认证任何东西；Box 用 Runtime 执行角色给每个请求签名。所以即使 agent 被诱导打印环境变量，也拿不到真实凭证。
 
+本地 `agentcore dev` 时占位值不一样：沙箱里的 `AWS_ACCESS_KEY_ID` 是 AWS 文档公开的示例密钥 `AKIAIOSFODNN7EXAMPLE`，同样不能认证任何东西。
+
 ### 在 AgentCore Runtime 上的结构
 
 ```mermaid
@@ -307,7 +334,7 @@ flowchart LR
     end
 
     box -->|"permit: bedrock / egress-github<br/>用执行角色 SigV4 签名"| gw["AgentCore Gateway<br/>agent-box-egress<br/>(AWS_IAM, 只允许本 Runtime 执行角色)"]
-    gw -->|"target: bedrock"| bedrock["Amazon Bedrock"]
+    gw -->|"target: bedrock<br/>用网关自己的角色签名"| bedrock["Amazon Bedrock"]
     gw -->|"target: egress-github"| gh["api.github.com"]
     box -->|"[egress.agentcore] 直连"| mem["AgentCore Memory"]
     box -.->|"deny: example.com<br/>403 Forbidden"| x["被拒绝"]
@@ -316,7 +343,7 @@ flowchart LR
 
 - 外层：AgentCore Runtime 给每个会话一个独立的 microVM，会话之间有硬件虚拟化边界。
 - 内层：Box 在 microVM 里再套一层 OS 沙箱和策略层，管 agent 在会话内能做什么。
-- 出口：允许的 Bedrock 和第三方主机都经 Box gateway 出去。gateway 用 `AWS_IAM` 入站认证，资源策略只允许该 Runtime 的执行角色调用。Memory 调用直连 AgentCore 数据面，同样先经过 Box 的策略检查。
+- 出口：允许的 Bedrock 和第三方主机都经 Box gateway 出去。签名分两段：Box 用 Runtime 执行角色签给 gateway，gateway 再用自己的 IAM 角色去调 Bedrock。gateway 用 `AWS_IAM` 入站认证，资源策略只允许该 Runtime 的执行角色调用。Memory 调用直连 AgentCore 数据面，同样先经过 Box 的策略检查。
 - 默认的 `contained` 模式不需要 VPC。创建时加 `--containment private-vpc`，Runtime 还会放进一个没有互联网出口的私有 VPC（文档估计约 USD 88/月，本 demo 未测）。
 
 博客的建议：Box 的可信代码（解释器、协议拦截器）比 microVM 多，bug 可能导致策略被绕过。云上多租户场景建议把 Box 和每会话独立的 microVM 组合使用，最简单的做法就是本 demo 的方式：在 AgentCore Runtime 里跑 Box。细粒度策略交给 Box，工具调用策略交给 AgentCore Policy，会话隔离交给 microVM。
@@ -383,14 +410,23 @@ aws logs delete-log-group --region <region> --log-group-name /aws/bedrock-agentc
 aws logs delete-log-group --region <region> --log-group-name /aws/codebuild/<codebuild-project-name>
 ```
 
+5. 可选：删除 CDK 引导桶里的构建文件（官方清理步骤没有提到）。CLI 把源码压缩包和堆栈模板传到引导桶的 `strands-box/` 前缀下，删堆栈不会删它们。这个桶是整个账号共用的，先确认文件属于本项目、没有别的堆栈在引用，再按完整的 key 删除：
+
+```bash
+aws s3api list-objects-v2 --bucket cdk-hnb659fds-assets-<account-id>-<region> --prefix strands-box/ \
+  --query 'Contents[].[LastModified,Key]' --output text
+```
+
+桶默认开了版本控制，只删对象会留下旧版本，30 天后由生命周期规则清掉；想立即删除，用 `aws s3api delete-object` 带上 `--version-id`。
+
 Amazon ECR 仓库的 AWS KMS key 会进入 Pending deletion 状态，30 天后自动删除。
 
-本次实测的清理结果：堆栈 `DELETE_COMPLETE`；`DELETE_SKIPPED` 只有一个 Lambda 日志组，已和 Runtime、CodeBuild 两个日志组一起删除；复查 Runtime、Gateway、Memory、ECR 仓库和日志组均无残留。
+实测的清理结果（2026-12-29，删堆栈约 6 分钟）：堆栈 `DELETE_COMPLETE`；`DELETE_SKIPPED` 只有一个 Lambda 日志组，已和 Runtime、CodeBuild 两个日志组以及引导桶里的 3 个构建文件一起删除；复查 Runtime、Gateway、Memory、ECR 仓库、CodeBuild 项目、IAM 角色和日志组均无残留，只剩等待自动删除的 KMS key。账号级的 CDK bootstrap 和 Transaction Search 不属于本项目，没有动。
 
 ## 文档没写清的地方
 
 - **部署 region**：文档没说怎么选。实测 CLI 第一次 deploy 按当前凭证和 region 创建 `default` 目标，用全局参数 `--region` 可以指定；profile 里的 `bedrock.region` 只影响本地 dev。
-- **box 版本**：本机安装的是 box 0.4.0，`agentcore.json` 里固定的镜像内版本是 0.3.3，两者不一致也能正常 build 和运行。文档没说明版本兼容范围。
+- **box 版本**：本机安装的是 box 0.4.0（复测时 0.4.1），`agentcore.json` 里固定的镜像内版本是 0.3.3，两者不一致也能正常 build 和运行。文档没说明版本兼容范围。
 - **`agentcore dev` 的凭证**：本地运行时 Box 用本机 AWS 身份给 Bedrock 调用签名（启动日志 `B0602` 警告），所以本机要有能调用 Bedrock 的凭证。
 - **默认模型**：模板默认 `global.anthropic.claude-sonnet-5-5`，账号需要有该推理配置文件的访问权限。
 
