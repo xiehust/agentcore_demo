@@ -59,7 +59,7 @@ cd 21-runtime-v2-beta
 `agentcore-coldstart-pingpong:500mb` 与执行角色 `AgentCoreColdstartRole`，
 可用 `--image` / `--role` 覆盖。镜像必须与 `--region` 同区域。
 
-## 最新可用性复测（2026-09-14，账号 434444145045）
+## 最新可用性复测（2026-09-14，账号 `<ACCOUNT_ID>`）
 
 **us-east-1 已开通 Runtime V2，端到端验证通过。** 复用该区域现有 500mb 镜像（按 digest 固定）
 与执行角色，使用私有 boto3/botocore 1.43.87 创建临时 Runtime；约 185.34 秒后 Runtime 和
@@ -77,7 +77,7 @@ DEFAULT endpoint 就绪，`GetAgentRuntime` 明确回显 `platformVersion=V2`。
 含 smoke 共 31 个 session 均已停止，临时 Runtime 已确认删除，原始数据独立核验通过。
 详见[本轮报告及证据](results/coldstart_v2_us_east_1_2026-09-14/REPORT.zh.md)。
 
-## 前次可用性复测（2026-09-11，账号 434444145045）
+## 前次可用性复测（2026-09-11，账号 `<ACCOUNT_ID>`）
 
 使用现有 `.venv` 私有 SDK 1.43.87，分别运行 `check_v2.py --region us-west-2` 和
 `check_v2.py --region us-east-1`；未修改脚本、镜像或角色权限。
@@ -157,7 +157,7 @@ V2 为 1.056 GB-equivalent，同期默认平台为 2.187。V2 未读大镜像的
 .venv/bin/python -B verify_memory_v2.py .state-memory-v2/2026-09-11
 ```
 
-## 历史验证结果（2026-09-08 至 2026-09-09，账号 434444145045）
+## 历史验证结果（2026-09-08 至 2026-09-09，账号 `<ACCOUNT_ID>`）
 
 | 区域 | platformVersion | 结果 |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ V2 为 1.056 GB-equivalent，同期默认平台为 2.187。V2 未读大镜像的
 | us-east-2 | V2 | `ValidationException: platformVersion is not enabled for this account.`（镜像与角色权限已就位，确认是 allowlist 拒绝） |
 | us-east-1（2026-09-09） | V2 | `ValidationException: platformVersion is not enabled for this account.`（镜像与角色权限已就位，确认是 allowlist 拒绝） |
 
-**当时结论：账号 434444145045 在 us-west-2 / us-east-2 / us-east-1 均尚未开通 Runtime V2**，需按 Chorus 文档第 10 节提交 allowlist 请求。当前状态以上方最新复测为准。
+**当时结论：账号 `<ACCOUNT_ID>` 在 us-west-2 / us-east-2 / us-east-1 均尚未开通 Runtime V2**，需按 Chorus 文档第 10 节提交 allowlist 请求。当前状态以上方最新复测为准。
 
 判定方式：只要 `CreateAgentRuntime(platformVersion=...)` 返回
 `platformVersion is not enabled for this account`，账号就尚未放开 V2；

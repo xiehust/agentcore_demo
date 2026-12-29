@@ -2,7 +2,7 @@
 
 **验证范围：Code Interpreter 与 Runtime 冷启动压测**  
 **区域：宁夏 `cn-northwest-1`、北京 `cn-north-1`**  
-**账号：`447150580482`；AWS profile：`agentcore_cn`**  
+**账号：`<ACCOUNT_ID>`；AWS profile：`agentcore_cn`**  
 **Owner：River**  
 **测试日期：2026-09-21 至 2026-09-22，时间均为 UTC**  
 **资源状态补充复核：2026-09-22 07:06 UTC**

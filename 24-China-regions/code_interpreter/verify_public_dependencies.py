@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -15,7 +16,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", default="agentcore_cn")
     parser.add_argument("--region", default="cn-northwest-1")
-    parser.add_argument("--expected-account", default="447150580482")
+    parser.add_argument("--expected-account", default=os.environ.get("EXPECTED_ACCOUNT_ID"),
+                        help="Abort unless STS returns this account (default: $EXPECTED_ACCOUNT_ID)")
     parser.add_argument("--output", required=True)
     parser.add_argument("--network", choices=["default", "PUBLIC"], default="default")
     parser.add_argument("--cleanup-resource", action="store_true",

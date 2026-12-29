@@ -1,3 +1,7 @@
 deploy.log
 deploy_microvm.log
 AWS_ISSUE_v2_lazy_page_in.md
+# Deployment state written by the scripts: holds the account ID and resource ARNs.
+# Keep your local copy, cleanup reads it.
+/deployment.json
+/lambda-microvm/microvm_deployment.json

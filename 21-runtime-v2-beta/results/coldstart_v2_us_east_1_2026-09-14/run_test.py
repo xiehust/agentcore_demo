@@ -25,10 +25,10 @@ from coldstart_v2_multiprocess import stop_unresolved
 
 def run():
     save = original.save
-    region, account = "us-east-1", "434444145045"
+    region = "us-east-1"
     session = boto3.Session(region_name=region)
     cfg = Config(connect_timeout=15, read_timeout=60, retries={"total_max_attempts": 1})
-    assert session.client("sts", config=cfg).get_caller_identity()["Account"] == account
+    account = session.client("sts", config=cfg).get_caller_identity()["Account"]
     control = session.client("bedrock-agentcore-control", config=cfg)
     image = session.client("ecr", config=cfg).describe_images(
         repositoryName="agentcore-coldstart-pingpong", imageIds=[{"imageTag": "500mb"}])["imageDetails"][0]

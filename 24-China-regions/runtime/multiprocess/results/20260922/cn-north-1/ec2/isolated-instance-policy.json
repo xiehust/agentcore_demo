@@ -6,14 +6,14 @@
       "Action": [
         "s3:GetObject"
       ],
-      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-447150580482/input/*"
+      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-123456789012/input/*"
     },
     {
       "Effect": "Allow",
       "Action": [
         "s3:PutObject"
       ],
-      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-447150580482/results/*"
+      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-123456789012/results/*"
     },
     {
       "Effect": "Allow",
@@ -21,7 +21,7 @@
         "bedrock-agentcore:InvokeAgentRuntime",
         "bedrock-agentcore:StopRuntimeSession"
       ],
-      "Resource": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:runtime/cn_runtime24_e998bbe3a7_*"
+      "Resource": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:runtime/cn_runtime24_e998bbe3a7_*"
     },
     {
       "Effect": "Allow",
@@ -35,7 +35,7 @@
       ],
       "Resource": [
         "arn:aws-cn:bedrock-agentcore:cn-north-1:aws:code-interpreter/aws.codeinterpreter.v1",
-        "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:code-interpreter/aws.codeinterpreter.v1"
+        "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:code-interpreter/aws.codeinterpreter.v1"
       ]
     },
     {
@@ -57,14 +57,14 @@
         "ecr:GetDownloadUrlForLayer",
         "ecr:DescribeImages"
       ],
-      "Resource": "arn:aws-cn:ecr:cn-north-1:447150580482:repository/cn-runtime24-e998bbe3a7"
+      "Resource": "arn:aws-cn:ecr:cn-north-1:123456789012:repository/cn-runtime24-e998bbe3a7"
     },
     {
       "Effect": "Allow",
       "Action": [
         "s3:PutObject"
       ],
-      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-447150580482/isolated/*"
+      "Resource": "arn:aws-cn:s3:::cn-ec2-bench-f5060bb011-123456789012/isolated/*"
     }
   ]
 }

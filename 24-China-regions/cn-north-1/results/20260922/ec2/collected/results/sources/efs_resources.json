@@ -4,8 +4,8 @@
   "sessions": [],
   "identity": {
     "UserId": "AIDAWQHCAMMBLM24L4TGP",
-    "Account": "447150580482",
-    "Arn": "arn:aws-cn:iam::447150580482:user/agentcore-test-user",
+    "Account": "123456789012",
+    "Arn": "arn:aws-cn:iam::123456789012:user/agentcore-test-user",
     "ResponseMetadata": {
       "RequestId": "9bd8da64-e43f-4c9a-93b5-47b2d5386cf1",
       "HTTPStatusCode": 200,
@@ -22,10 +22,10 @@
   "subnet": {
     "AvailabilityZoneId": "cnn1-az1",
     "MapCustomerOwnedIpOnLaunch": false,
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "AssignIpv6AddressOnCreation": false,
     "Ipv6CidrBlockAssociationSet": [],
-    "SubnetArn": "arn:aws-cn:ec2:cn-north-1:447150580482:subnet/subnet-097a802b1f7c5c3a8",
+    "SubnetArn": "arn:aws-cn:ec2:cn-north-1:123456789012:subnet/subnet-097a802b1f7c5c3a8",
     "EnableDns64": false,
     "Ipv6Native": false,
     "PrivateDnsNameOptionsOnLaunch": {
@@ -63,10 +63,10 @@
       },
       "RetryAttempts": 0
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "CreationToken": "cn_ci_efs_53c6d40f78",
     "FileSystemId": "fs-0fdffaca3f1fa9fa8",
-    "FileSystemArn": "arn:aws-cn:elasticfilesystem:cn-north-1:447150580482:file-system/fs-0fdffaca3f1fa9fa8",
+    "FileSystemArn": "arn:aws-cn:elasticfilesystem:cn-north-1:123456789012:file-system/fs-0fdffaca3f1fa9fa8",
     "CreationTime": "2026-09-22 05:12:34+00:00",
     "LifeCycleState": "creating",
     "Name": "cn_ci_efs_53c6d40f78",
@@ -79,7 +79,7 @@
     },
     "PerformanceMode": "generalPurpose",
     "Encrypted": true,
-    "KmsKeyId": "arn:aws-cn:kms:cn-north-1:447150580482:key/75c211eb-a852-41d5-9ebf-6285cfb847d2",
+    "KmsKeyId": "arn:aws-cn:kms:cn-north-1:123456789012:key/75c211eb-a852-41d5-9ebf-6285cfb847d2",
     "ThroughputMode": "bursting",
     "Tags": [
       {
@@ -113,7 +113,7 @@
       }
     ],
     "AccessPointId": "fsap-0746b08f9ed31a81c",
-    "AccessPointArn": "arn:aws-cn:elasticfilesystem:cn-north-1:447150580482:access-point/fsap-0746b08f9ed31a81c",
+    "AccessPointArn": "arn:aws-cn:elasticfilesystem:cn-north-1:123456789012:access-point/fsap-0746b08f9ed31a81c",
     "FileSystemId": "fs-0fdffaca3f1fa9fa8",
     "PosixUser": {
       "Uid": 1000,
@@ -127,7 +127,7 @@
         "Permissions": "0770"
       }
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "LifeCycleState": "creating"
   },
   "mount_target": {
@@ -143,7 +143,7 @@
       },
       "RetryAttempts": 0
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "MountTargetId": "fsmt-0593f099897908535",
     "FileSystemId": "fs-0fdffaca3f1fa9fa8",
     "SubnetId": "subnet-097a802b1f7c5c3a8",
@@ -158,7 +158,7 @@
     "Path": "/",
     "RoleName": "cn_ci_efs_53c6d40f78",
     "RoleId": "AROAWQHCAMMBB4SF75UJA",
-    "Arn": "arn:aws-cn:iam::447150580482:role/cn_ci_efs_53c6d40f78",
+    "Arn": "arn:aws-cn:iam::123456789012:role/cn_ci_efs_53c6d40f78",
     "CreateDate": "2026-09-22 05:14:00+00:00",
     "AssumeRolePolicyDocument": {
       "Version": "2012-10-17",
@@ -171,10 +171,10 @@
           "Action": "sts:AssumeRole",
           "Condition": {
             "StringEquals": {
-              "aws:SourceAccount": "447150580482"
+              "aws:SourceAccount": "123456789012"
             },
             "ArnLike": {
-              "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:*"
+              "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:*"
             }
           }
         }
@@ -203,7 +203,7 @@
       "RetryAttempts": 0
     },
     "codeInterpreterId": "cn_ci_efs_53c6d40f78-eXhLPXpSHB",
-    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:code-interpreter-custom/cn_ci_efs_53c6d40f78-eXhLPXpSHB",
+    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:code-interpreter-custom/cn_ci_efs_53c6d40f78-eXhLPXpSHB",
     "createdAt": "2026-09-22 05:14:12.481513+00:00",
     "status": "CREATING"
   }

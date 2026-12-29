@@ -2,8 +2,8 @@
   "at": "2026-09-22T05:21:28.508255+00:00",
   "identity": {
     "UserId": "AROAWQHCAMMBJQOUF2IKZ:i-0ab621bda76e7f0af",
-    "Account": "447150580482",
-    "Arn": "arn:aws-cn:sts::447150580482:assumed-role/cn-ec2-bench-0eec9b6240/i-0ab621bda76e7f0af",
+    "Account": "123456789012",
+    "Arn": "arn:aws-cn:sts::123456789012:assumed-role/cn-ec2-bench-0eec9b6240/i-0ab621bda76e7f0af",
     "ResponseMetadata": {
       "RequestId": "60763af5-ede8-429e-b712-90e22ace6b2e",
       "HTTPStatusCode": 200,
@@ -25,14 +25,14 @@
   "botocore": "1.43.87",
   "settings": {
     "region": "cn-north-1",
-    "account": "447150580482",
+    "account": "123456789012",
     "load_role_name": "cn-ec2-bench-0eec9b6240",
     "cold_samples": 100,
     "warm_samples": 500,
     "concurrency": 50,
     "runtimes": {
-      "baseline": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:runtime/cn_runtime24_ec55b7f117_baseline-zcut37GVyp",
-      "scale": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:runtime/cn_runtime24_ec55b7f117_scale-9gxMJk2Ys6"
+      "baseline": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:runtime/cn_runtime24_ec55b7f117_baseline-zcut37GVyp",
+      "scale": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:runtime/cn_runtime24_ec55b7f117_scale-9gxMJk2Ys6"
     },
     "load_client": {
       "kind": "EC2",

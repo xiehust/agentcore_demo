@@ -4,7 +4,7 @@
 它在同一目录里新增了一套完整的部署、路由、回收和测试代码，与原有的单 session 压测脚本
 （`scripts/load_test*.py`）并存、互不影响。
 
-> 状态：已于 2026-09-08 在 `us-west-2`（账号 `434444145045`）实际部署并跑通短程与长程
+> 状态：已于 2026-09-08 在 `us-west-2`（账号 `<ACCOUNT_ID>`）实际部署并跑通短程与长程
 > 场景（30 用户 × 2 轮，含故障注入）。用户 workspace 使用 **Amazon S3 Files**（跨 session 共享的
 > BYO 文件系统）；不能使用 AgentCore managed session storage 的原因见 §5.3。实测数据见文末。
 > 测试结束后请运行 `bash infra/destroy.sh` 释放资源。
@@ -261,7 +261,7 @@ curl -s http://<alb>/v1/pool | jq
 原始数据：`results/pool_short_*.json`、`results/pool_long_*.json`、`results/pool_*_s3files_*.log`。
 部署形态：Runtime VPC 模式，复用账号里 `agentcore-vpc` 的两个私有子网（各自经 NAT 出网；默认 VPC 的
 Elastic IP 配额已满，脚本支持 `RUNTIME_SUBNET_IDS` 复用）；S3 Files 文件系统 `fs-0a452ec5c8d9b4901`
-挂 S3 桶 `srpool-workspaces-434444145045-us-west-2`，访问点 root `/users`，每个 microVM 挂到 `/mnt/users`。
+挂 S3 桶 `srpool-workspaces-<ACCOUNT_ID>-us-west-2`，访问点 root `/users`，每个 microVM 挂到 `/mnt/users`。
 
 ### 5.1 路由与容量
 

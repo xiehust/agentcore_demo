@@ -14,9 +14,9 @@
     "RetryAttempts": 0
   },
   "codeInterpreterId": "cn_ci_efs_120715bd7f-FoxnNjfYyO",
-  "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:code-interpreter-custom/cn_ci_efs_120715bd7f-FoxnNjfYyO",
+  "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:code-interpreter-custom/cn_ci_efs_120715bd7f-FoxnNjfYyO",
   "name": "cn_ci_efs_120715bd7f",
-  "executionRoleArn": "arn:aws-cn:iam::447150580482:role/cn_ci_efs_120715bd7f",
+  "executionRoleArn": "arn:aws-cn:iam::123456789012:role/cn_ci_efs_120715bd7f",
   "networkConfiguration": {
     "networkMode": "VPC",
     "vpcConfig": {
@@ -32,9 +32,9 @@
   "filesystemConfigurations": [
     {
       "efsConfiguration": {
-        "accessPointArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:447150580482:access-point/fsap-0abf9e902a5423200",
+        "accessPointArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:123456789012:access-point/fsap-0abf9e902a5423200",
         "mountPath": "/mnt/efs",
-        "fileSystemArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:447150580482:file-system/fs-0951a92f04a3e9c3a"
+        "fileSystemArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:123456789012:file-system/fs-0951a92f04a3e9c3a"
       }
     }
   ],

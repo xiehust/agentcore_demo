@@ -18,7 +18,7 @@
                 "ecr:GetDownloadUrlForLayer"
             ],
             "Resource": [
-                "arn:aws:ecr:us-west-2:434444145045:repository/*"
+                "arn:aws:ecr:us-west-2:${ACCOUNT_ID}:repository/*"
             ]
         },
         {
@@ -28,7 +28,7 @@
                 "logs:CreateLogGroup"
             ],
             "Resource": [
-                "arn:aws:logs:us-west-2:434444145045:log-group:/aws/bedrock-agentcore/runtimes/*"
+                "arn:aws:logs:us-west-2:${ACCOUNT_ID}:log-group:/aws/bedrock-agentcore/runtimes/*"
             ]
         },
         {
@@ -37,7 +37,7 @@
                 "logs:DescribeLogGroups"
             ],
             "Resource": [
-                "arn:aws:logs:us-west-2:434444145045:log-group:*"
+                "arn:aws:logs:us-west-2:${ACCOUNT_ID}:log-group:*"
             ]
         },
         {
@@ -47,7 +47,7 @@
                 "logs:PutLogEvents"
             ],
             "Resource": [
-                "arn:aws:logs:us-west-2:434444145045:log-group:/aws/bedrock-agentcore/runtimes/*:log-stream:*"
+                "arn:aws:logs:us-west-2:${ACCOUNT_ID}:log-group:/aws/bedrock-agentcore/runtimes/*:log-stream:*"
             ]
         },
         {
@@ -89,8 +89,8 @@
                 "bedrock-agentcore:GetWorkloadAccessTokenForUserId"
             ],
             "Resource": [
-                "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default",
-                "arn:aws:bedrock-agentcore:us-west-2:434444145045:workload-identity-directory/default/workload-identity/*"
+                "arn:aws:bedrock-agentcore:us-west-2:${ACCOUNT_ID}:workload-identity-directory/default",
+                "arn:aws:bedrock-agentcore:us-west-2:${ACCOUNT_ID}:workload-identity-directory/default/workload-identity/*"
             ]
         },
         {
@@ -107,7 +107,7 @@
                 "dynamodb:Scan"
             ],
             "Resource": [
-                "arn:aws:dynamodb:us-west-2:434444145045:table/*"
+                "arn:aws:dynamodb:us-west-2:${ACCOUNT_ID}:table/*"
             ]
         },
         {

@@ -15,14 +15,14 @@
           "ecr:BatchGetImage",
           "ecr:GetDownloadUrlForLayer"
         ],
-        "Resource": "arn:aws-cn:ecr:cn-north-1:447150580482:repository/cn-runtime24-ec55b7f117"
+        "Resource": "arn:aws-cn:ecr:cn-north-1:123456789012:repository/cn-runtime24-ec55b7f117"
       },
       {
         "Effect": "Allow",
         "Action": [
           "logs:DescribeLogGroups"
         ],
-        "Resource": "arn:aws-cn:logs:cn-north-1:447150580482:log-group:*"
+        "Resource": "arn:aws-cn:logs:cn-north-1:123456789012:log-group:*"
       },
       {
         "Effect": "Allow",
@@ -32,7 +32,7 @@
           "logs:DescribeLogStreams",
           "logs:PutLogEvents"
         ],
-        "Resource": "arn:aws-cn:logs:cn-north-1:447150580482:log-group:/aws/bedrock-agentcore/runtimes/cn_runtime24_ec55b7f117*"
+        "Resource": "arn:aws-cn:logs:cn-north-1:123456789012:log-group:/aws/bedrock-agentcore/runtimes/cn_runtime24_ec55b7f117*"
       }
     ]
   }

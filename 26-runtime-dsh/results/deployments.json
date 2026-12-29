@@ -1,14 +1,14 @@
 {
   "region": "us-east-1",
-  "account": "434444145045",
-  "ecr_repo": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart",
+  "account": "123456789012",
+  "ecr_repo": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart",
   "model_id": "deepseek.v3.2",
   "dsh_version": "0.2.2-rc.1",
   "runtimes": {
     "dsh_pinctl_v2": {
       "name": "dsh_coldstart_diag_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_diag_v2-AOKFaPB42V",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_diag_v2-AOKFaPB42V",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -20,8 +20,8 @@
     },
     "dsh_pin_v2": {
       "name": "dsh_coldstart_deepwarm_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_deepwarm_v2-JtPUNzHJHb",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_deepwarm_v2-JtPUNzHJHb",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -33,8 +33,8 @@
     },
     "dsh_hook_v2": {
       "name": "dsh_coldstart_hook_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_hook_v2-RhzWdq7acU",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_hook_v2-RhzWdq7acU",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -57,8 +57,8 @@
     },
     "dsh_hookpin_v2": {
       "name": "dsh_coldstart_hookpin_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_hookpin_v2-gB1bxTFMrP",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_hookpin_v2-gB1bxTFMrP",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -81,8 +81,8 @@
     },
     "dsh_pinhook_v2": {
       "name": "dsh_coldstart_pinhook_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_pinhook_v2-6Ne9rhE0i3",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_pinhook_v2-6Ne9rhE0i3",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -105,8 +105,8 @@
     },
     "dsh_shm_v2": {
       "name": "dsh_coldstart_shm_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_shm_v2-cXLRiS4qS6",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_shm_v2-cXLRiS4qS6",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -118,8 +118,8 @@
     },
     "dsh_shmhook_v2": {
       "name": "dsh_coldstart_shmhook_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_shmhook_v2-laQp1HFha6",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_shmhook_v2-laQp1HFha6",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1-pin",
       "docker_size_bytes": 1142414931,
       "ecr_size_bytes": 305069446,
       "platform_version": "V2",
@@ -144,8 +144,8 @@
   "removed_runtimes": {
     "dsh": {
       "name": "dsh_coldstart_base",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_base-SOYSAe9VAa",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_base-SOYSAe9VAa",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
       "docker_size_bytes": 1105337345,
       "ecr_size_bytes": 293053545,
       "platform_version": "V1",
@@ -158,8 +158,8 @@
     },
     "dsh_prewarm": {
       "name": "dsh_coldstart_prewarm",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_prewarm-iuau6D5gbC",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_prewarm-iuau6D5gbC",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
       "docker_size_bytes": 1105337345,
       "ecr_size_bytes": 293053545,
       "platform_version": "V1",
@@ -172,8 +172,8 @@
     },
     "dsh_v2": {
       "name": "dsh_coldstart_base_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_base_v2-iRw1Rt7Vfp",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_base_v2-iRw1Rt7Vfp",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
       "docker_size_bytes": 1105337345,
       "ecr_size_bytes": 293053545,
       "platform_version": "V2",
@@ -187,8 +187,8 @@
     },
     "dsh_prewarm_v2": {
       "name": "dsh_coldstart_prewarm_v2",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/dsh_coldstart_prewarm_v2-TYS2tl8uBz",
-      "image_uri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/dsh_coldstart_prewarm_v2-TYS2tl8uBz",
+      "image_uri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-dsh-coldstart:dsh-0.2.2-rc.1",
       "docker_size_bytes": 1105337345,
       "ecr_size_bytes": 293053545,
       "platform_version": "V2",
@@ -201,6 +201,6 @@
       "note": "runtime not found at deploy 2026-11-14T15:24:57.208663+00:00"
     }
   },
-  "iam_role": "arn:aws:iam::434444145045:role/AgentCoreDshColdstartRole",
+  "iam_role": "arn:aws:iam::123456789012:role/AgentCoreDshColdstartRole",
   "deployed_at": "2026-11-16T06:05:14.607212+00:00"
 }

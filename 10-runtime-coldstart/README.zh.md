@@ -178,7 +178,7 @@ scripts/deploy.sh        ECR + IAM + 3 个 runtime（幂等），生成 deployme
 scripts/gen_report.py    从记录数据重新生成 REPORT.md 与 REPORT.zh.md
 scripts/cleanup.sh       资源清理（--dry-run | --yes）
 coldstart_test.py        基准测试客户端（--smoke | --full）
-deployments.json         生成文件：ARN + 镜像大小
+deployments.json         deploy.sh 生成，不提交到 git：ARN + 镜像大小（results/ 里有脱敏副本）
 results/                 原始探测数据、summary.json、REPORT.md、REPORT.zh.md
 
 microvm/app.py               同一 agent + 生命周期钩子服务（:9000），用于 Lambda MicroVMs

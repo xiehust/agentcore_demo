@@ -116,7 +116,7 @@ def main():
                     if cleaned else "Runtime 会话已发出成功的 Stop；其他资源清理结果尚未完整确认。")
     text = f"""# AgentCore Runtime 中国区实测报告
 
-2026-09-21，账号 `447150580482`，区域 `cn-northwest-1`。
+2026-09-21，账号 `<ACCOUNT_ID>`，区域 `cn-northwest-1`。
 **最终一轮四项验收{'全部通过' if all_pass else '未全部通过'}**。
 这里的冷启动和从 0 扩容采用“全新用户会话”的可观测口径，不能据此声称已清空平台内部预热池。
 

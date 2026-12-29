@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 import traceback
@@ -39,7 +40,10 @@ class Lab:
         self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {
             "name": "cn_ci_efs_" + uuid.uuid4().hex[:10], "created_at": now(), "sessions": []}
         identity = self.client("sts").get_caller_identity()
-        assert identity["Account"] == "447150580482"
+        self.account = identity["Account"]
+        assert self.account == os.environ.get("EXPECTED_ACCOUNT_ID", self.account), "Unexpected AWS account"
+        assert self.state.get("identity", identity)["Account"] == self.account, \
+            "Saved resources belong to a different account"
         self.state["identity"] = identity
         self.persist()
 
@@ -147,9 +151,9 @@ class Lab:
                 AssumeRolePolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": [{
                     "Effect": "Allow", "Principal": {"Service": "bedrock-agentcore.amazonaws.com"},
                     "Action": "sts:AssumeRole",
-                    "Condition": {"StringEquals": {"aws:SourceAccount": "447150580482"},
+                    "Condition": {"StringEquals": {"aws:SourceAccount": self.account},
                                   "ArnLike": {"aws:SourceArn":
-                                      f"arn:aws-cn:bedrock-agentcore:{self.region}:447150580482:*"}}}]}),
+                                      f"arn:aws-cn:bedrock-agentcore:{self.region}:{self.account}:*"}}}]}),
                 Tags=[{"Key": "Experiment", "Value": name}])["response"]
             self.state["role"] = response["Role"]
             self.persist()

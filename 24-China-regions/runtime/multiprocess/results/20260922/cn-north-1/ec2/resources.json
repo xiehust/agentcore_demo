@@ -2,11 +2,11 @@
   "created_at": "2026-09-22T08:12:18.464143+00:00",
   "name": "cn-ec2-bench-f5060bb011",
   "region": "cn-north-1",
-  "account": "447150580482",
+  "account": "123456789012",
   "identity": {
     "UserId": "AIDAWQHCAMMBLM24L4TGP",
-    "Account": "447150580482",
-    "Arn": "arn:aws-cn:iam::447150580482:user/agentcore-test-user",
+    "Account": "123456789012",
+    "Arn": "arn:aws-cn:iam::123456789012:user/agentcore-test-user",
     "ResponseMetadata": {
       "RequestId": "d8d11119-03a6-49ff-b092-865ed05921ad",
       "HTTPStatusCode": 200,
@@ -42,14 +42,14 @@
       "at": "2026-09-22T08:32:21.479349+00:00"
     }
   ],
-  "bucket_intent": "cn-ec2-bench-f5060bb011-447150580482",
-  "bucket": "cn-ec2-bench-f5060bb011-447150580482",
+  "bucket_intent": "cn-ec2-bench-f5060bb011-123456789012",
+  "bucket": "cn-ec2-bench-f5060bb011-123456789012",
   "role_intent": "cn-ec2-bench-f5060bb011",
   "role": {
     "Path": "/",
     "RoleName": "cn-ec2-bench-f5060bb011",
     "RoleId": "AROAWQHCAMMBDZF4C5ZBS",
-    "Arn": "arn:aws-cn:iam::447150580482:role/cn-ec2-bench-f5060bb011",
+    "Arn": "arn:aws-cn:iam::123456789012:role/cn-ec2-bench-f5060bb011",
     "CreateDate": "2026-09-22 08:12:23+00:00",
     "AssumeRolePolicyDocument": {
       "Version": "2012-10-17",
@@ -76,7 +76,7 @@
     "Path": "/",
     "InstanceProfileName": "cn-ec2-bench-f5060bb011",
     "InstanceProfileId": "AIPAWQHCAMMBMXEPU4IG4",
-    "Arn": "arn:aws-cn:iam::447150580482:instance-profile/cn-ec2-bench-f5060bb011",
+    "Arn": "arn:aws-cn:iam::123456789012:instance-profile/cn-ec2-bench-f5060bb011",
     "CreateDate": "2026-09-22 08:12:23+00:00",
     "Roles": []
   },
@@ -85,10 +85,10 @@
     "subnet": {
       "AvailabilityZoneId": "cnn1-az1",
       "MapCustomerOwnedIpOnLaunch": false,
-      "OwnerId": "447150580482",
+      "OwnerId": "123456789012",
       "AssignIpv6AddressOnCreation": false,
       "Ipv6CidrBlockAssociationSet": [],
-      "SubnetArn": "arn:aws-cn:ec2:cn-north-1:447150580482:subnet/subnet-097a802b1f7c5c3a8",
+      "SubnetArn": "arn:aws-cn:ec2:cn-north-1:123456789012:subnet/subnet-097a802b1f7c5c3a8",
       "EnableDns64": false,
       "Ipv6Native": false,
       "PrivateDnsNameOptionsOnLaunch": {
@@ -138,7 +138,7 @@
         ],
         "Tags": [],
         "VpcId": "vpc-06e0b7c2406a2073b",
-        "OwnerId": "447150580482"
+        "OwnerId": "123456789012"
       }
     ]
   },
@@ -332,7 +332,7 @@
     "EnaSupport": true,
     "Hypervisor": "xen",
     "IamInstanceProfile": {
-      "Arn": "arn:aws-cn:iam::447150580482:instance-profile/cn-ec2-bench-f5060bb011",
+      "Arn": "arn:aws-cn:iam::123456789012:instance-profile/cn-ec2-bench-f5060bb011",
       "Id": "AIPAWQHCAMMBMXEPU4IG4"
     },
     "NetworkInterfaces": [
@@ -355,7 +355,7 @@
         "Ipv6Addresses": [],
         "MacAddress": "02:ff:c8:c5:df:f9",
         "NetworkInterfaceId": "eni-0bb1e3c7b5dcf97b3",
-        "OwnerId": "447150580482",
+        "OwnerId": "123456789012",
         "PrivateDnsName": "ip-172-31-45-228.cn-north-1.compute.internal",
         "PrivateIpAddress": "172.31.45.228",
         "PrivateIpAddresses": [

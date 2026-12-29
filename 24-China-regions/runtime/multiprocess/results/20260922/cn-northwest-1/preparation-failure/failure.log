@@ -11,7 +11,7 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^
   File "/opt/china-multiprocess/venv/lib64/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
     raise error_class(parsed_response, operation_name)
-botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::447150580482:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-447150580482/isolated/progress.json" because no identity-based policy allows the s3:PutObject action
+botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::<ACCOUNT_ID>:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-<ACCOUNT_ID>/isolated/progress.json" because no identity-based policy allows the s3:PutObject action
 
 During handling of the above exception, another exception occurred:
 
@@ -39,7 +39,7 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^
   File "/opt/china-multiprocess/venv/lib64/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
     raise error_class(parsed_response, operation_name)
-botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::447150580482:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-447150580482/isolated/results.tar.gz" because no identity-based policy allows the s3:PutObject action
+botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::<ACCOUNT_ID>:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-<ACCOUNT_ID>/isolated/results.tar.gz" because no identity-based policy allows the s3:PutObject action
 
 During handling of the above exception, another exception occurred:
 
@@ -57,4 +57,4 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^
   File "/opt/china-multiprocess/venv/lib64/python3.12/site-packages/boto3/s3/transfer.py", line 458, in upload_file
     raise S3UploadFailedError(
-boto3.exceptions.S3UploadFailedError: Failed to upload /opt/china-multiprocess/isolated-results.tar.gz to cn-ec2-bench-32629c0c37-447150580482/isolated/results.tar.gz: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::447150580482:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-447150580482/isolated/results.tar.gz" because no identity-based policy allows the s3:PutObject action
+boto3.exceptions.S3UploadFailedError: Failed to upload /opt/china-multiprocess/isolated-results.tar.gz to cn-ec2-bench-32629c0c37-<ACCOUNT_ID>/isolated/results.tar.gz: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws-cn:sts::<ACCOUNT_ID>:assumed-role/cn-ec2-bench-32629c0c37/i-0c62090e8472b2c83 is not authorized to perform: s3:PutObject on resource: "arn:aws-cn:s3:::cn-ec2-bench-32629c0c37-<ACCOUNT_ID>/isolated/results.tar.gz" because no identity-based policy allows the s3:PutObject action

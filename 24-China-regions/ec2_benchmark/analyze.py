@@ -38,7 +38,7 @@ def main():
     assert cleanup["ec2_state"] == infra["instance"]["State"]["Name"] == "stopped"
     assert all(row["absent"] for row in cleanup["deleted_resources"])
     assert identity["region"] == "cn-northwest-1"
-    assert identity["accountId"] == "447150580482"
+    assert identity["accountId"] == infra["account"]
     assert identity["instanceId"] == infra["instance"]["InstanceId"]
     assert identity["instanceType"] == "t3.small"
     assert identity["instanceId"] in env["sts"]["Arn"]
@@ -198,7 +198,7 @@ Runtime 在首次 Invoke 内完成用户会话分配，不能把两者数值直�
 
 | 项目 | 实测值 |
 | --- | --- |
-| AWS 账号 / profile | 447150580482 / agentcore_cn |
+| AWS 账号 / profile | `<ACCOUNT_ID>` / agentcore_cn |
 | EC2 | `{identity['instanceId']}` |
 | 区域 / 可用区 | `{identity['region']}` / `{identity['availabilityZone']}` |
 | 实例规格 | `{identity['instanceType']}`，2 vCPU / 2 GiB，x86_64 |

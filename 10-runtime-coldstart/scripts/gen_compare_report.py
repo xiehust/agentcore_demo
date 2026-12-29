@@ -40,7 +40,8 @@ def latest_raw(raw_dir: Path) -> dict:
 
 
 def collect():
-    ac_dep = json.loads((HERE / "deployments.json").read_text())
+    ac_path = HERE / "deployments.json"
+    ac_dep = json.loads((ac_path if ac_path.exists() else RESULTS / "deployments.json").read_text())
     mv_dep = json.loads((HERE / "deployments_microvm.json").read_text())
     ac = {(c["size"], c["concurrency"]): c
           for c in json.loads((RESULTS / "summary.json").read_text())["cells"]}

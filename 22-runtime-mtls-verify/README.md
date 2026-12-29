@@ -20,7 +20,7 @@
 
 ## 部署与调用
 
-脚本是针对本次账号/VPC 的实验脚本，常量位于 `lab.py`。不要直接用于其他账号；部署前确认账号、区域、子网 CIDR 和命名无冲突。资源创建后立即记录到 `.state/resources.json`；中断后重跑前先核对记录及 AWS 实际状态，不要删除该文件。
+脚本是针对本次账号/VPC 的实验脚本，常量位于 `lab.py`。运行前用 `LAB_ACCOUNT_ID` 指定拥有这些 VPC 资源的账号，凭证不属于该账号时脚本会退出。不要直接用于其他账号；部署前确认账号、区域、子网 CIDR 和命名无冲突。资源创建后立即记录到 `.state/resources.json`；中断后重跑前先核对记录及 AWS 实际状态，不要删除该文件。
 
 ```bash
 uv venv .venv
@@ -28,6 +28,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m unittest -v test_agent test_lab
 
 # 以下会创建收费资源。必须依次执行，不要同时启动多个部署进程。
+export LAB_ACCOUNT_ID=<ACCOUNT_ID>
 .venv/bin/python lab.py infra
 .venv/bin/python lab.py bootstrap
 .venv/bin/python lab.py runtime
@@ -147,16 +148,16 @@ print(json.dumps(call_runtime({"prompt": prompt}), indent=2, ensure_ascii=False)
 
 | 资源 | ID / 地址 |
 |---|---|
-| AWS 账号 / 区域 | `434444145045` / `us-west-2` |
+| AWS 账号 / 区域 | `<ACCOUNT_ID>` / `us-west-2` |
 | 复用 VPC | `vpc-0edf3a4e323c23b22` |
 | 新 K3s EC2 | `i-0834964d0054f3491`，`t4g.small` |
 | 私网 K8s API | `https://172.31.27.40:6443` |
 | 新隔离子网 | `subnet-032b21959bdb16c4f`，`172.31.240.0/24` |
 | 新路由表 | `rtb-0d47448fbecbd7e53`，只有 VPC local 和 S3 prefix-list 路由 |
 | Runtime ID | `mtls22_20260909-7894oR9BB3` |
-| Runtime ARN | `arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/mtls22_20260909-7894oR9BB3` |
+| Runtime ARN | `arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/mtls22_20260909-7894oR9BB3` |
 | Runtime SG / K3s SG | `sg-064f19379af0835c1` / `sg-0e160ab9e9918a10d` |
-| ECR 镜像 tag | `434444145045.dkr.ecr.us-west-2.amazonaws.com/mtls22-20260909:6b2be755c9e3` |
+| ECR 镜像 tag | `<ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/mtls22-20260909:6b2be755c9e3` |
 | 镜像 digest | `sha256:a930df402e3315c4908783832852409e6a27d9e020a9c6b3c64f8845bf39aeb3` |
 | Secrets Manager | `mtls22-20260909/kubernetes-client` |
 
@@ -266,7 +267,7 @@ AgentCore Identity 已有 API Key、OAuth2 等凭证接口；截至本次文档�
 
 **11:48 UTC（北京时间 19:48）更新：** 后台额外等待 60 分钟后再次超时，任务已退出，不再自动重试。只读复查确认 Runtime 返回 `ResourceNotFoundException`，上述服务网卡仍为 `in-use`，子网、路由表及关联、Runtime SG 仍存在；SG 规则为空。尚未查明服务网卡滞留原因，不能宣称所有资源均已删除。
 
-建议向 AWS Support 提供账号 `434444145045`、区域 `us-west-2`、Runtime ID `mtls22_20260909-7894oR9BB3`、ENI ID `eni-03662f51ca15cda8a` 及其 attachment `ela-attach-0f1bba63dea489051`，确认服务侧释放状态。未提交支持工单，也未强制拆卸网卡。待确认网卡已释放后，再运行上述清理命令完成收尾。
+建议向 AWS Support 提供账号 `<ACCOUNT_ID>`、区域 `us-west-2`、Runtime ID `mtls22_20260909-7894oR9BB3`、ENI ID `eni-03662f51ca15cda8a` 及其 attachment `ela-attach-0f1bba63dea489051`，确认服务侧释放状态。未提交支持工单，也未强制拆卸网卡。待确认网卡已释放后，再运行上述清理命令完成收尾。
 
 清理核对记录：`.state/cleanup-verification.json`。断点进度：`.state/resources.json` 的 `cleanup_done`。不要丢失状态文件，也不要同时启动多个清理进程。已开始清理的状态不能直接用于重新部署；上文调用命令和证书续签命令需要在重新部署环境后才能使用。
 

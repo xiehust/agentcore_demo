@@ -2,7 +2,7 @@
   "plan": {
     "size": "1gb",
     "region": "us-west-2",
-    "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
+    "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
     "concurrency": 1,
     "process_count": 1,
     "start_method": "spawn",
@@ -54,7 +54,7 @@
         {
           "operation": "invoke",
           "session_id": "84a4308b65044254a2960be46059c607e8b4413b",
-          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
+          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
           "attempt": 1,
           "pid": 3819488,
           "started_iso": "2026-09-11T08:23:27.186355+00:00",
@@ -95,7 +95,7 @@
         {
           "operation": "invoke",
           "session_id": "84a4308b65044254a2960be46059c607e8b4413b",
-          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
+          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
           "attempt": 2,
           "pid": 3819488,
           "started_iso": "2026-09-11T08:23:30.056104+00:00",
@@ -136,7 +136,7 @@
         {
           "operation": "stop",
           "session_id": "84a4308b65044254a2960be46059c607e8b4413b",
-          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
+          "runtime_arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/mpmatrix_1gb_c1_601d4814-GgjPUFEGVG",
           "attempt": 1,
           "pid": 3819488,
           "started_iso": "2026-09-11T08:23:30.194378+00:00",

@@ -22,16 +22,16 @@
       {
         "SecurityGroupRuleId": "sgr-0c9acdc87e22ccb76",
         "GroupId": "sg-040d03b6d253d1c49",
-        "GroupOwnerId": "447150580482",
+        "GroupOwnerId": "123456789012",
         "IsEgress": false,
         "IpProtocol": "tcp",
         "FromPort": 2049,
         "ToPort": 2049,
         "ReferencedGroupInfo": {
           "GroupId": "sg-02b4c907a70fbe1be",
-          "UserId": "447150580482"
+          "UserId": "123456789012"
         },
-        "SecurityGroupRuleArn": "arn:aws-cn:ec2:cn-north-1:447150580482:security-group-rule/sgr-0c9acdc87e22ccb76"
+        "SecurityGroupRuleArn": "arn:aws-cn:ec2:cn-north-1:123456789012:security-group-rule/sgr-0c9acdc87e22ccb76"
       }
     ],
     "ResponseMetadata": {

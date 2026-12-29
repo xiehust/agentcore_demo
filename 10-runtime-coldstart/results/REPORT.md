@@ -1,6 +1,6 @@
 # AgentCore Runtime cold-start benchmark — results
 
-- **Date:** 2026-07-09 (UTC) · **Region:** us-west-2 · **Account:** …5045
+- **Date:** 2026-07-09 (UTC) · **Region:** us-west-2 · **Account:** …9012
 - **Agent:** ping-pong on the `bedrock-agentcore` SDK (`BedrockAgentCoreApp`), no LLM calls — pure infrastructure latency.
 - **Images** (uncompressed docker / compressed ECR):
   - `coldstart_ping_500mb` — 501 MB / 383 MB

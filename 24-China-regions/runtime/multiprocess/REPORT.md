@@ -34,7 +34,7 @@ Owner：River。测试日期：2026-09-22；以下时间均为 UTC。
 | Python / boto3 / botocore | 3.12.14 / 1.43.87 / 1.43.87 | 同左 |
 | 连续压测程序窗口（含初始等待） | 08:20:38–08:22:18 | 08:19:21–08:20:51 |
 
-使用 profile `agentcore_cn`、账号 `447150580482`。实例通过 IMDSv2、STS 实例角色和
+使用 profile `agentcore_cn`、账号 `<ACCOUNT_ID>`。实例通过 IMDSv2、STS 实例角色和
 `os.cpu_count()` / CPU affinity 验证区域、身份及 8 vCPU。管理工作站只部署、调度、下载和分析；
 镜像构建、容器自测及全部计时 Invoke 在对应区域 EC2 完成。
 

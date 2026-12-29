@@ -14,7 +14,7 @@ manage.py 后续默认只创建不超过 100 并发的测试矩阵。以下原�
 
 ## 环境
 
-- 使用 profile agentcore_cn，验证账号 447150580482。
+- 使用 profile agentcore_cn，验证账号 `<ACCOUNT_ID>`。
 - 每区新建一台 c6g.2xlarge：8 vCPU、16 GiB、ARM64，非 CPU 积分实例。
   EC2 DescribeInstanceTypes / AZ offerings 已确认两区有该规格。
 - 新实例通过 SSM 管理，无 SSH 入站，IMDSv2，8 GiB 加密 gp3。

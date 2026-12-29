@@ -3,12 +3,12 @@
   "region": "us-west-2",
   "provider": {
     "capacityProviderId": "capacity_provider_arm_m7g_large-1HB6aXJTVr",
-    "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr",
+    "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr",
     "name": "capacity_provider_arm_m7g_large",
     "status": "READY",
     "description": "ARM64 m7g.large capacity provider for shared runtime load tests",
     "permissionsConfiguration": {
-      "capacityProviderOperatorRoleArn": "arn:aws:iam::434444145045:role/service-role/AmazonBedrockAgentCoreCapacityProviderDefaultRole_we458"
+      "capacityProviderOperatorRoleArn": "arn:aws:iam::123456789012:role/service-role/AmazonBedrockAgentCoreCapacityProviderDefaultRole_we458"
     },
     "computeConfiguration": {
       "ec2Configuration": {
@@ -23,7 +23,7 @@
             "capacityReservationSpecification": {
               "capacityReservationPreference": "open"
             },
-            "instanceProfileArn": "arn:aws:iam::434444145045:instance-profile/AmazonBedrockAgentCoreCapacityProviderDefaultInstanceRole_w2pfl"
+            "instanceProfileArn": "arn:aws:iam::123456789012:instance-profile/AmazonBedrockAgentCoreCapacityProviderDefaultInstanceRole_w2pfl"
           }
         },
         "vpcConfiguration": {
@@ -57,15 +57,15 @@
     "lastUpdatedAt": "2026-08-13 02:50:33+00:00"
   },
   "runtime": {
-    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_multiuser_m7g-EZpQed4lPW",
+    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/shared_runtime_multiuser_m7g-EZpQed4lPW",
     "agentRuntimeVersion": "1",
     "agentRuntimeArtifact": {
       "containerConfiguration": {
-        "containerUri": "434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-v1"
+        "containerUri": "123456789012.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-v1"
       }
     },
     "capacityProviderConfiguration": {
-      "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr"
+      "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr"
     }
   },
   "scope": "Existing container runtime, new isolated session; no package installation or configuration changes",
@@ -279,7 +279,7 @@
     "requested_at": "2026-09-10T05:56:35Z",
     "api_status": 202,
     "request_id": "c75acb16-2d44-4fc3-9f16-e1c93e2dc3e6",
-    "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:434444145045:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr",
+    "capacityProviderArn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:capacity-provider/capacity_provider_arm_m7g_large-1HB6aXJTVr",
     "sessionId": "probe-0d52a12e2f884bae8a66974713a3ed56",
     "status": "Deprovisioning",
     "terminal_deletion_verified": true,

@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import tarfile
 import time
@@ -37,14 +38,15 @@ class Lab:
         self.aws = boto3.Session(profile_name="agentcore_cn", region_name=region)
         self.cfg = Config(connect_timeout=10, read_timeout=120, retries={"total_max_attempts": 1})
         identity = self.client("sts").get_caller_identity()
-        if identity["Account"] != "447150580482":
+        self.account = identity["Account"]
+        if self.account != os.environ.get("EXPECTED_ACCOUNT_ID", self.account):
             raise RuntimeError("Unexpected AWS account")
         self.state = json.loads(self.path.read_text()) if self.path.exists() else {
             "created_at": now(), "name": "cn-ec2-bench-" + uuid.uuid4().hex[:10],
             "region": region, "account": identity["Account"], "identity": identity,
             "commands": []}
-        if self.state["region"] != region:
-            raise ValueError("Saved resources belong to a different region")
+        if self.state["region"] != region or self.state["account"] != self.account:
+            raise ValueError("Saved resources belong to a different account or region")
         self.persist()
 
     def client(self, service):
@@ -61,7 +63,7 @@ class Lab:
         name = self.state["name"]
         region = self.state["region"]
         if "bucket" not in self.state:
-            bucket = name + "-447150580482"
+            bucket = name + "-" + self.account
             self.state["bucket_intent"] = bucket
             self.persist()
             s3.create_bucket(Bucket=bucket, CreateBucketConfiguration={"LocationConstraint": region})
@@ -87,9 +89,9 @@ class Lab:
         self.state["managed_policy"] = managed_policy
         runtime_state = json.loads(Path(self.args.runtime_output, "resources.json").read_text())
         runtime_prefix = runtime_state["name"].replace("-", "_")
-        runtime_arn = f"arn:aws-cn:bedrock-agentcore:{region}:447150580482:runtime/{runtime_prefix}_*"
+        runtime_arn = f"arn:aws-cn:bedrock-agentcore:{region}:{self.account}:runtime/{runtime_prefix}_*"
         ci_arns = [f"arn:aws-cn:bedrock-agentcore:{region}:{account}:code-interpreter/aws.codeinterpreter.v1"
-                   for account in ("aws", "447150580482")]
+                   for account in ("aws", self.account)]
         statements = [
             {"Effect": "Allow", "Action": ["s3:GetObject"],
              "Resource": f"arn:aws-cn:s3:::{self.state['bucket']}/input/*"},

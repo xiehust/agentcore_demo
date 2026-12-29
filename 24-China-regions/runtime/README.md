@@ -1,6 +1,6 @@
 # AgentCore Runtime 中国区性能验证
 
-使用 `agentcore_cn`、`cn-northwest-1`、账号 `447150580482`，
+使用 `agentcore_cn`、`cn-northwest-1`、账号 `<ACCOUNT_ID>`，
 验证最小 HTTP Runtime 的冷启动、热请求和 50 并发扩容。
 
 验证计划见 [PLAN.md](PLAN.md)，实测结论见 [REPORT.md](REPORT.md)。
@@ -39,7 +39,8 @@ python3 -m venv .venv
 .venv/bin/python lab.py cleanup --output results/my-run
 ```
 
-所有命令默认 `--profile agentcore_cn --region cn-northwest-1`。
+所有命令默认 `--profile agentcore_cn --region cn-northwest-1`，账号取自当前凭证；
+设置 `EXPECTED_ACCOUNT_ID` 后，凭证不属于该账号时中止。
 `deploy` 的镜像构建和控制面等待不计入 Runtime 请求延迟。
 `run` 启动异步任务；`collect` 的退出码不表示验收通过，请查看
 `benchmark_summary.json` 中各项 `status`。远端 benchmark 任一验收失败会退出 1，

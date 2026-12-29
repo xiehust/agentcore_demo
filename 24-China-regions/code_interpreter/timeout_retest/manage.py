@@ -5,6 +5,7 @@ import concurrent.futures
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import tarfile
 import time
@@ -43,9 +44,12 @@ class Lab:
         self.aws = boto3.Session(profile_name="agentcore_cn", region_name=region)
         self.cfg = Config(connect_timeout=10, read_timeout=120, retries={"total_max_attempts": 1})
         identity = self.client("sts").get_caller_identity()
-        assert identity["Account"] == "447150580482"
+        self.account = identity["Account"]
+        assert self.account == os.environ.get("EXPECTED_ACCOUNT_ID", self.account), "Unexpected AWS account"
         self.state = json.loads(self.path.read_text()) if self.path.exists() else {
             "name": "ci_timeout_" + uuid.uuid4().hex[:10], "region": region, "created_at": now()}
+        assert self.state.get("bucket", self.account).endswith(self.account), \
+            "Saved resources belong to a different account"
         self.persist()
 
     def client(self, service):
@@ -61,7 +65,7 @@ class Lab:
                           python=python)
         self.persist()
         if "bucket" not in self.state:
-            bucket = self.state["name"].replace("_", "-") + "-447150580482"
+            bucket = self.state["name"].replace("_", "-") + "-" + self.account
             self.state["bucket_intent"] = bucket
             self.persist()
             self.client("s3").create_bucket(Bucket=bucket,
@@ -80,9 +84,9 @@ class Lab:
             self.persist()
         cid = self.state["interpreter"]["codeInterpreterId"]
         custom_arns = [self.state["interpreter"]["codeInterpreterArn"],
-                       f"arn:aws-cn:bedrock-agentcore:{self.region}:447150580482:code-interpreter/{cid}"]
+                       f"arn:aws-cn:bedrock-agentcore:{self.region}:{self.account}:code-interpreter/{cid}"]
         system_arns = [f"arn:aws-cn:bedrock-agentcore:{self.region}:{account}:code-interpreter/aws.codeinterpreter.v1"
-                       for account in ("aws", "447150580482")]
+                       for account in ("aws", self.account)]
         policy = {"Version": "2012-10-17", "Statement": [
             {"Effect": "Allow", "Action": ["bedrock-agentcore:StartCodeInterpreterSession",
                 "bedrock-agentcore:InvokeCodeInterpreter", "bedrock-agentcore:GetCodeInterpreterSession",
@@ -119,7 +123,7 @@ class Lab:
         if self.state.get("command_id"):
             raise RuntimeError("An execution has already been submitted")
         config = {"region": self.region, "instance_id": self.state["instance_id"],
-                  "account": "447150580482", "bucket": self.state["bucket"],
+                  "account": self.account, "bucket": self.state["bucket"],
                   "interpreter": self.state["interpreter"]["codeInterpreterId"],
                   "ttl_seconds": 60, "work_seconds": 180, "observe_seconds": 210}
         save(self.out / "config.json", config)

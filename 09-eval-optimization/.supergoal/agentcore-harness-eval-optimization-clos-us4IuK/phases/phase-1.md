@@ -17,7 +17,7 @@ Fail fast on missing prerequisites or SDK/CLI gaps and lock the toolchain before
 - Install the AgentCore CLI: `npm install -g @aws/agentcore` (Node v26 present). Capture `agentcore --version`. If install fails, record `agentcore_cli: "unavailable"` in config.json and note the boto3 control-plane fallback for later phases.
 - Create repo skeleton: `agent/`, `scripts/`, `docs/`, `dataset/`, `results/`, `tests/`, plus `.gitignore` (ignore `.venv/`, `__pycache__/`, `*.pyc`, any local creds) and a `README.md` stub.
 - Write `preflight.py` that prints a capability + prerequisite report and writes `config.json`:
-  - AWS identity via STS (`aws sts get-caller-identity`) — confirm account 434444145045; resolve region (`us-west-2`).
+  - AWS identity via STS (`aws sts get-caller-identity`) — confirm account `<ACCOUNT_ID>`; resolve region (`us-west-2`).
   - Bedrock model access: list foundation models + inference profiles; pick the cheapest enabled Claude profile as `agent_model_id` (prefer `us.anthropic.claude-haiku-4-5`, else `global.anthropic.claude-sonnet-4-6`). If no Claude access → exit non-zero with exact remediation.
   - CloudWatch Transaction Search status; if disabled, enable it (or record the exact enable step) so phase-4 evals can discover sessions.
   - Probe boto3 for AgentCore ops: build clients `bedrock-agentcore-control` and `bedrock-agentcore`; inspect `client.meta.service_model.operation_names` for harness ops (CreateHarness/InvokeHarness), evaluation ops (batch evaluation / create-evaluation), and optimization/recommendation ops. Record each as `present`/`absent`.
@@ -28,7 +28,7 @@ Fail fast on missing prerequisites or SDK/CLI gaps and lock the toolchain before
 
 - `uv run python -c "import boto3, strands, bedrock_agentcore"` exits 0.
 - `agentcore --version` prints a version, OR config.json records `agentcore_cli: "unavailable"` with the documented fallback.
-- `uv run python preflight.py` prints a report containing the identity (account 434444145045), region `us-west-2`, a Bedrock-model-access line, a Transaction-Search line, and a boto3 capability line for harness/eval/optimization (each present/absent).
+- `uv run python preflight.py` prints a report containing the identity (account `<ACCOUNT_ID>`), region `us-west-2`, a Bedrock-model-access line, a Transaction-Search line, and a boto3 capability line for harness/eval/optimization (each present/absent).
 - `preflight.py` writes `config.json` containing region, agent_model_id, judge, deploy_path, transaction_search, and the capability flags.
 - If Bedrock Claude access is absent, `preflight.py` exits non-zero and prints exact remediation (this is an honest BLOCK).
 - `uv run ruff check .` exits 0.

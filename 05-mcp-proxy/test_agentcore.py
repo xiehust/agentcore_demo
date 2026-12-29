@@ -13,9 +13,8 @@ from dotenv import load_dotenv
 load_dotenv('.cognito-s2.env')
 REGION = 'us-east-1'
 
-# runtime_arn = "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/skills_mcp-zL6Jpj23bp"
-# runtime_arn = "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/skills_mcp3-hfrnA469mY"
-runtime_arn = "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/feishu_mcp-vZoq8mDAuS"
+# ARN of the deployed MCP runtime; set it in .cognito-s2.env or the shell
+runtime_arn = os.environ["RUNTIME_ARN"]
 
 
 runtime_user_pool_id = os.environ.get("POOL_ID")

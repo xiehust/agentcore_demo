@@ -456,8 +456,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.action != "cleanup":
         account = client("sts").get_caller_identity()["Account"]
-        if account != "434444145045" or (S.get("account") and S["account"] != account):
-            raise SystemExit("Wrong AWS account: this lab is pinned to 434444145045")
+        # VPC, subnet and host constants above belong to one account, so name it explicitly.
+        expected = S.get("account") or os.environ.get("LAB_ACCOUNT_ID")
+        if not expected:
+            raise SystemExit("Set LAB_ACCOUNT_ID to the AWS account that owns the VPC constants in lab.py")
+        if account != expected:
+            raise SystemExit("Wrong AWS account: credentials do not match LAB_ACCOUNT_ID or .state/resources.json")
         if S.get("cleanup_done"):
             raise SystemExit("Lab cleanup already started; do not reuse this state for deployment")
     globals()[args.action]()

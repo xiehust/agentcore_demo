@@ -1494,17 +1494,21 @@ def render(dep: dict, summary: dict, raws: list, smokes: list, local: dict | Non
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     p.add_argument("--results", default=str(HERE / "results"), help="results directory")
-    p.add_argument("--deployments", default=str(HERE / "deployments.json"),
-                   help="path to deployments.json")
+    p.add_argument("--deployments", default=None,
+                   help="path to deployments.json (default: the local file written by deploy.sh, "
+                        "else the redacted copy in the results directory)")
     p.add_argument("--platforms", default=None,
                    help="comma-separated platform versions to report, e.g. V2 (default: all measured)")
     p.add_argument("--app", default=str(HERE / "app"),
                    help="directory holding pinner.py and server.mjs (the page-pin sample code)")
     args = p.parse_args(argv)
     results_dir = Path(args.results)
+    local = HERE / "deployments.json"
+    recorded = results_dir / "deployments.json"
+    deployments = Path(args.deployments or (recorded if recorded.exists() and not local.exists() else local))
     try:
         platforms = {v.strip() for v in (args.platforms or "").split(",") if v.strip()}
-        data = scope_inputs(load_inputs(results_dir, Path(args.deployments), Path(args.app)),
+        data = scope_inputs(load_inputs(results_dir, deployments, Path(args.app)),
                             platforms or None)
     except ReportError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

@@ -207,7 +207,7 @@ python test_client.py -n 50 -c 10 -t 600
 ```bash
 python test_client.py \
   --mode agentcore \
-  --runtime-arn arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/agent_entry-5V7YeT6HWx \
+  --runtime-arn arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/agent_entry-5V7YeT6HWx \
   -n 10 -c 3 \
   -p "What is machine learning?"
 ```

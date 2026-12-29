@@ -1,7 +1,7 @@
 {
   "region": "cn-north-1",
-  "account": "447150580482",
-  "bucket": "cn-ec2-bench-0eec9b6240-447150580482",
+  "account": "123456789012",
+  "bucket": "cn-ec2-bench-0eec9b6240-123456789012",
   "instance_id": "i-0ab621bda76e7f0af",
   "run_functional": true,
   "public_interpreter_id": "cn_runtime24_ec55b7f117_public-X94BdJdLva",
@@ -10,14 +10,14 @@
   },
   "runtime": {
     "region": "cn-north-1",
-    "account": "447150580482",
+    "account": "123456789012",
     "load_role_name": "cn-ec2-bench-0eec9b6240",
     "cold_samples": 100,
     "warm_samples": 500,
     "concurrency": 50,
     "runtimes": {
-      "baseline": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:runtime/cn_runtime24_ec55b7f117_baseline-zcut37GVyp",
-      "scale": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:runtime/cn_runtime24_ec55b7f117_scale-9gxMJk2Ys6"
+      "baseline": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:runtime/cn_runtime24_ec55b7f117_baseline-zcut37GVyp",
+      "scale": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:runtime/cn_runtime24_ec55b7f117_scale-9gxMJk2Ys6"
     },
     "load_client": {
       "kind": "EC2",

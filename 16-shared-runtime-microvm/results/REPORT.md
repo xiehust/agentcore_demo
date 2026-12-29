@@ -2,7 +2,7 @@
 
 - 报告日期：2026-08-15（UTC）
 - 测试日期：2026-08-14 至 2026-08-15（UTC）
-- AWS 账号：`434444145045`
+- AWS 账号：`<ACCOUNT_ID>`
 - 区域：`us-west-2`
 - 项目：`16-shared-runtime-microvm/`
 - 模型：`us.anthropic.claude-sonnet-4-6`

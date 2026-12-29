@@ -1,10 +1,10 @@
 {
   "region": "us-east-1",
-  "account": "434444145045",
+  "account": "123456789012",
   "runtimes": {
     "500mb": {
       "id": "coldstart_v2_east1_679e168f-84fYyV9rx4",
-      "arn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
       "create_response": {
         "ResponseMetadata": {
           "RequestId": "94f29503-b92a-45af-8433-ea1215a33612",
@@ -20,9 +20,9 @@
           },
           "RetryAttempts": 0
         },
-        "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
+        "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
         "workloadIdentityDetails": {
-          "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:workload-identity-directory/default/workload-identity/coldstart_v2_east1_679e168f-84fYyV9rx4"
+          "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/coldstart_v2_east1_679e168f-84fYyV9rx4"
         },
         "agentRuntimeId": "coldstart_v2_east1_679e168f-84fYyV9rx4",
         "agentRuntimeVersion": "1",
@@ -45,13 +45,13 @@
           },
           "RetryAttempts": 0
         },
-        "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
+        "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/coldstart_v2_east1_679e168f-84fYyV9rx4",
         "agentRuntimeName": "coldstart_v2_east1_679e168f",
         "agentRuntimeId": "coldstart_v2_east1_679e168f-84fYyV9rx4",
         "agentRuntimeVersion": "1",
         "createdAt": "2026-09-14 05:52:33.598899+00:00",
         "lastUpdatedAt": "2026-09-14 05:55:37.027352+00:00",
-        "roleArn": "arn:aws:iam::434444145045:role/AgentCoreColdstartRole",
+        "roleArn": "arn:aws:iam::123456789012:role/AgentCoreColdstartRole",
         "networkConfiguration": {
           "networkMode": "PUBLIC"
         },
@@ -62,11 +62,11 @@
         },
         "description": "Temporary us-east-1 V2 500mb cold-start sample",
         "workloadIdentityDetails": {
-          "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:434444145045:workload-identity-directory/default/workload-identity/coldstart_v2_east1_679e168f-84fYyV9rx4"
+          "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/coldstart_v2_east1_679e168f-84fYyV9rx4"
         },
         "agentRuntimeArtifact": {
           "containerConfiguration": {
-            "containerUri": "434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
+            "containerUri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87"
           }
         },
         "protocolConfiguration": {

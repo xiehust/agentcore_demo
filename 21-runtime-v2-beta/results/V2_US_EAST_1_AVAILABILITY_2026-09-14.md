@@ -1,6 +1,6 @@
 # us-east-1 Runtime V2 可用性复测
 
-- 时间：2026-09-14 05:26:33–05:29:48 UTC；账号：`434444145045`；区域：`us-east-1`。
+- 时间：2026-09-14 05:26:33–05:29:48 UTC；账号：`<ACCOUNT_ID>`；区域：`us-east-1`。
 - 结论：**当前账号已开通 V2，创建、READY 版本回显和实际调用均通过。**
 - SDK：现有 `.venv` 私有 boto3/botocore 1.43.87；每个 API 禁用自动重试。
 - 镜像：`agentcore-coldstart-pingpong`，按 digest `sha256:8fce75a892c741d4712f9c3bdd2d0a8f429e69bebdd0393ea96c82f461029d87` 固定部署；ECR 大小 401,204,053 bytes。

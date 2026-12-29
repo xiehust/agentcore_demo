@@ -1,5 +1,5 @@
 AgentCore no-VPC-egress workaround verification
-region=us-east-2  account=434444145045  date=2026-07-29T09:52:35Z
+region=us-east-2  account=<ACCOUNT_ID>  date=2026-07-29T09:52:35Z
 gateway=acdemo-noegress-gw-ongnqn4b1t  url=https://acdemo-noegress-gw-ongnqn4b1t.gateway.bedrock-agentcore.us-east-2.amazonaws.com/mcp
 
 ############ Network isolation of the target VPC ############
@@ -105,6 +105,6 @@ unreachable: TimeoutError
 --- unauthenticated direct call (expect 403 Missing Authentication Token) ---
 {"message":"Missing Authentication Token"}HTTP 403
 --- SigV4 direct call as a non-gateway principal (expect 403 explicit deny) ---
-HTTP 403 {"Message":"User: arn:aws:sts::434444145045:assumed-role/admin_role_for_workshop/i-0785d8d0b8b950448 is not authorized to perform: execute-api:Invoke on resource: arn:aws:execute-api:us-east-2:********5045:ip8yrem2t4/pro
+HTTP 403 {"Message":"User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/admin_role_for_workshop/i-0785d8d0b8b950448 is not authorized to perform: execute-api:Invoke on resource: arn:aws:execute-api:us-east-2:<ACCOUNT_ID>:ip8yrem2t4/pro
 --- effective resource policy ---
-{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowAgentCoreGatewayRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::434444145045:role\/acdemo-noegress-gw-role\"},\"Action\":\"execute-api:Invoke\",\"Resource\":\"arn:aws:execute-api:us-east-2:434444145045:ip8yrem2t4\/prod\/*\/*\"},{\"Sid\":\"DenyEveryoneElse\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"execute-api:Invoke\",\"Resource\":\"arn:aws:execute-api:us-east-2:434444145045:ip8yrem2t4\/prod\/*\/*\",\"Condition\":{\"ArnNotEquals\":{\"aws:PrincipalArn\":\"arn:aws:iam::434444145045:role\/acdemo-noegress-gw-role\"}}}]}
+{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowAgentCoreGatewayRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::<ACCOUNT_ID>:role\/acdemo-noegress-gw-role\"},\"Action\":\"execute-api:Invoke\",\"Resource\":\"arn:aws:execute-api:us-east-2:<ACCOUNT_ID>:ip8yrem2t4\/prod\/*\/*\"},{\"Sid\":\"DenyEveryoneElse\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"execute-api:Invoke\",\"Resource\":\"arn:aws:execute-api:us-east-2:<ACCOUNT_ID>:ip8yrem2t4\/prod\/*\/*\",\"Condition\":{\"ArnNotEquals\":{\"aws:PrincipalArn\":\"arn:aws:iam::<ACCOUNT_ID>:role\/acdemo-noegress-gw-role\"}}}]}

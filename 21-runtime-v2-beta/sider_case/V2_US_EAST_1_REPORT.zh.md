@@ -8,7 +8,7 @@
 
 ## 复测范围与方法
 
-- 当前账号 `434444145045`，区域 `us-east-1`，新建临时 Runtime，显式指定 `platformVersion="V2"`，并通过 GetAgentRuntime 核验。
+- 当前账号 `<ACCOUNT_ID>`，区域 `us-east-1`，新建临时 Runtime，显式指定 `platformVersion="V2"`，并通过 GetAgentRuntime 核验。
 - 原 `main.py`、Dockerfile、requirements.txt 保持不变。950 MiB 随机镜像填充不由测试代码主动读取。
 - A 全程空载；B 先采样 60 次，分配并逐页写入 4096 MiB，采样 60 次后释放，再采样 240 次。间隔 1 秒。
 - 保留原 `hyst.py` 的时序；新增区域/ARN/endpoint 参数、内存余量检查、响应校验、超时和增量证据保存。原 memwatch 首次立即采样，所以 60/240 次的首末样本跨度约为 59/239 秒，不强称精确 t+60/t+120。
@@ -17,7 +17,7 @@
 
 ## 镜像与依赖
 
-- ECR：`434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong:sider-v2-20260914`。
+- ECR：`<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong:sider-v2-20260914`。
 - 部署固定 digest：`sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90`。
 - ECR 压缩大小 1,071,340,882 bytes；填充文件总计 996,147,200 bytes（950 MiB）。
 - 本地镜像 ID：`sha256:24cb1285137734baeaf265774a726e1d2125dccddd614ad349a62fdf07842a33`。
@@ -132,7 +132,7 @@ PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
 ```bash
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" AWS_MAX_ATTEMPTS=1 \
   python3 -u sider_case/run_v2.py run --out results/<new-run> \
-  --image 434444145045.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90
+  --image <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90
 # run 自动停止会话、删除 Runtime；日志投递保留到收集完成。
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
   python3 -u sider_case/verify_v2.py collect --out results/<new-run>
@@ -144,7 +144,7 @@ PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
 
 ## 局限
 
-- 原报告指向账号 `687912291502` 的 us-west-2、VPC、原镜像版本；本次账号、区域、网络和依赖解析版本均不同。不是严格单变量 V1/V2 因果对照。
+- 原报告指向另一个账号（ID 已隐去）的 us-west-2、VPC、原镜像版本；本次账号、区域、网络和依赖解析版本均不同。不是严格单变量 V1/V2 因果对照。
 - 一组 A/B 只能判断该次观测窗口，不证明所有工作负载均已修复，也不能断言“永不回收”。
 - 平台 GB 标记遥测不等于 guest GiB、Firecracker VMM 开销或真实账单。此测试不能独立验证计费修复。
 - 未重跑原报告的 CPU、12-session 横向矩阵及 cachepress 辅助实验；本次聚焦最直接检验释放后高位滞留的 A/B。

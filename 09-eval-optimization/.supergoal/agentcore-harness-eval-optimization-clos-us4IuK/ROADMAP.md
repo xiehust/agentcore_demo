@@ -7,7 +7,7 @@
 
 ## Context summary
 
-- **Stack:** Python 3.14 (uv-managed venv) + Strands Agents + `bedrock-agentcore` SDK + boto3; `agentcore` CLI (`@aws/agentcore`, Node 20+) for deploy/eval; AWS account 434444145045, region **us-west-2**.
+- **Stack:** Python 3.14 (uv-managed venv) + Strands Agents + `bedrock-agentcore` SDK + boto3; `agentcore` CLI (`@aws/agentcore`, Node 20+) for deploy/eval; AWS account `<ACCOUNT_ID>`, region **us-west-2**.
 - **Package manager:** `uv` for Python, `npm -g` for the AgentCore CLI.
 - **Build / test / lint commands:** `uv run python -m py_compile <files>` (compile/syntax), `uv run python preflight.py` / script smoke runs, `uv run ruff check .` (lint), `uv run pytest -q` (unit tests for local logic).
 - **Risky areas:** brand-new 2026-GA AgentCore APIs (harness/eval/optimization) may lag installed SDK/CLI; Bedrock model access + CloudWatch Transaction Search must be enabled; real cost + long external waits in an unsupervised run.
@@ -55,7 +55,7 @@ Non-blocking decisions recorded so we can proceed without round-trips. If any ar
 **Acceptance criteria:**
 - [ ] `uv run python -c "import boto3, strands, bedrock_agentcore"` exits 0 (deps installed)
 - [ ] `agentcore --version` prints a version (CLI installed) OR `config.json` records `agentcore_cli: "unavailable"` with the documented fallback path
-- [ ] `uv run python preflight.py` runs and prints a report containing `AWS identity: 434444145045`, the resolved region `us-west-2`, a Bedrock-model-access line, a Transaction-Search line, and a boto3 capability line for harness/eval/optimization (each `present`/`absent`)
+- [ ] `uv run python preflight.py` runs and prints a report containing `AWS identity: <ACCOUNT_ID>`, the resolved region `us-west-2`, a Bedrock-model-access line, a Transaction-Search line, and a boto3 capability line for harness/eval/optimization (each `present`/`absent`)
 - [ ] `preflight.py` writes `config.json` with keys: `region`, `agent_model_id`, `judge`, `deploy_path`, `transaction_search`, and capability flags
 - [ ] If Bedrock Claude access is **absent**, `preflight.py` exits non-zero and prints exact remediation (enable model access in console) — surfaced as a BLOCK, not retried
 - [ ] `uv run ruff check .` exits 0

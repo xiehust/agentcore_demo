@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 CHINA = ROOT.parent
 OUT = ROOT / "results/20260922"
 REGION = "cn-north-1"
-ACCOUNT = "447150580482"
 
 
 def module(name, path):
@@ -55,10 +54,10 @@ class Lab:
             runtime_module.allow(["ecr:GetAuthorizationToken"], "*"),
             runtime_module.allow(["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"],
                                  rt.state["repository"]["repositoryArn"]),
-            runtime_module.allow(["logs:DescribeLogGroups"], f"arn:aws-cn:logs:{REGION}:{ACCOUNT}:log-group:*"),
+            runtime_module.allow(["logs:DescribeLogGroups"], f"arn:aws-cn:logs:{REGION}:{self.runtime.account}:log-group:*"),
             runtime_module.allow(["logs:CreateLogGroup", "logs:CreateLogStream", "logs:DescribeLogStreams",
                                    "logs:PutLogEvents"],
-                                 f"arn:aws-cn:logs:{REGION}:{ACCOUNT}:log-group:/aws/bedrock-agentcore/runtimes/{prefix}*"),
+                                 f"arn:aws-cn:logs:{REGION}:{self.runtime.account}:log-group:/aws/bedrock-agentcore/runtimes/{prefix}*"),
         ])
         self.ec2().deploy()
 
@@ -75,7 +74,7 @@ class Lab:
 
     def build(self):
         ec = self.ec2()
-        cfg = {"region": REGION, "account": ACCOUNT, "instance_id": ec.state["instance"]["InstanceId"],
+        cfg = {"region": REGION, "account": self.runtime.account, "instance_id": ec.state["instance"]["InstanceId"],
                "repository": self.runtime.state["repository"], "bucket": ec.state["bucket"]}
         if (OUT / "ec2/offline_base.json").exists():
             cfg["offline_base"] = json.loads((OUT / "ec2/offline_base.json").read_text())
@@ -198,7 +197,7 @@ class Lab:
         arns = []
         for item in (extra["public_interpreter"], extra["efs_interpreter"]):
             arns += [item["codeInterpreterArn"],
-                     f"arn:aws-cn:bedrock-agentcore:{REGION}:{ACCOUNT}:code-interpreter/{item['codeInterpreterId']}"]
+                     f"arn:aws-cn:bedrock-agentcore:{REGION}:{self.runtime.account}:code-interpreter/{item['codeInterpreterId']}"]
         policy["Statement"].append({"Effect": "Allow", "Resource": arns,
             "Action": ["bedrock-agentcore:StartCodeInterpreterSession", "bedrock-agentcore:InvokeCodeInterpreter",
                        "bedrock-agentcore:StopCodeInterpreterSession", "bedrock-agentcore:GetCodeInterpreterSession",
@@ -213,12 +212,12 @@ class Lab:
         if any(item["label"] == "benchmark" for item in ec.state["commands"]):
             raise RuntimeError("Benchmark already submitted")
         extra = json.loads((OUT / "control.json").read_text())
-        cfg = {"region": REGION, "account": ACCOUNT, "bucket": ec.state["bucket"],
+        cfg = {"region": REGION, "account": self.runtime.account, "bucket": ec.state["bucket"],
                "instance_id": ec.state["instance"]["InstanceId"],
                "run_functional": True,
                "public_interpreter_id": extra["public_interpreter"]["codeInterpreterId"],
                "efs": {"subnet_id": extra["efs_subnet_id"]},
-               "runtime": {"region": REGION, "account": ACCOUNT,
+               "runtime": {"region": REGION, "account": self.runtime.account,
                    "load_role_name": ec.state["role"]["RoleName"],
                    "cold_samples": 100, "warm_samples": 500, "concurrency": 50,
                    "runtimes": {k: v["agentRuntimeArn"] for k, v in self.runtime.state["runtimes"].items()},

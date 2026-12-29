@@ -22,6 +22,7 @@ shared session id, collects every `metadata` event, prints a per-model-call
 table, and renders a verdict.
 
 Usage:
+    export HARNESS_ARN=arn:aws:bedrock-agentcore:<region>:<ACCOUNT_ID>:harness/<harness-id>
     python verify_prompt_cache.py
     python verify_prompt_cache.py --rounds 3 --prompt "Research ..." --region us-west-2
 """
@@ -29,6 +30,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 import uuid
@@ -37,10 +39,7 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError, EventStreamError
 
-DEFAULT_HARNESS_ARN = (
-    "arn:aws:bedrock-agentcore:us-west-2:434444145045:harness/"
-    "myresearchagent_myresearchagent-WNvP7rHZZG"
-)
+DEFAULT_HARNESS_ARN = os.environ.get("HARNESS_ARN")
 DEFAULT_REGION = "us-west-2"
 # A short, deterministic prompt keeps each round to a single fast model call.
 # The harness's own system prompt + tool definitions already form a large
@@ -158,7 +157,9 @@ def print_round(round_no: int, result: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--harness-arn", default=DEFAULT_HARNESS_ARN)
+    parser.add_argument("--harness-arn", default=DEFAULT_HARNESS_ARN,
+                        required=not DEFAULT_HARNESS_ARN,
+                        help="harness ARN from `agentcore status` (default: $HARNESS_ARN)")
     parser.add_argument("--region", default=DEFAULT_REGION)
     parser.add_argument("--prompt", default=DEFAULT_PROMPT)
     parser.add_argument("--rounds", type=int, default=3,

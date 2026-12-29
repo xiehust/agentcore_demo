@@ -25,10 +25,10 @@ def write(status, **extra):
 
 def main():
     aws = boto3.Session(profile_name="agentcore_cn", region_name="cn-northwest-1")
-    assert aws.client("sts").get_caller_identity()["Account"] == "447150580482"
     ec2 = aws.client("ec2", config=Config(connect_timeout=10, read_timeout=20,
                                          retries={"total_max_attempts": 1}))
     state = json.loads((ROOT / "resources.json").read_text())
+    assert aws.client("sts").get_caller_identity()["Account"] == state["identity"]["Account"]
     assert state["security_groups"]["client"] == SG
     deadline = time.monotonic() + 1800
     attempts = 0

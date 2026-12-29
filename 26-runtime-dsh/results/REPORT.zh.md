@@ -1,6 +1,6 @@
 # DeepSeek Harness(dsh)运行在 AgentCore Runtime 上 — 冷启动基准测试结果
 
-- **测试日期:** 2026-11-12 05:54–06:56 UTC · **区域:** us-east-1 · **账号:** …5045
+- **测试日期:** 2026-11-12 05:54–06:56 UTC · **区域:** us-east-1 · **账号:** …9012
 - **Agent:** Node HTTP 包装器后面的 `dsh headless`(npm `@deepseek-ai/dsh` `0.2.2-rc.1`) · **模型:** `deepseek.v3.2`(均来自 `deployments.json`)
 - **测试期间容器自报:** dsh `0.2.2-rc.1`,模型 `deepseek.v3.2`,镜像 tag `dsh-0.2.2-rc.1`, `dsh-0.2.2-rc.1-pin`
 - **Runtime**(平台版本 · 未压缩 docker / 压缩后 ECR 镜像 · 镜像 · 环境变量):

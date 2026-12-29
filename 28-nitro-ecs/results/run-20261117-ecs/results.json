@@ -13,7 +13,7 @@
         "ecs_created_to_started_ms": 17089.99991416931,
         "ecs_image_pull_ms": 128.00002098083496
       },
-      "task_arn": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/359decabad5d477abd4e72c2efc5cf3f",
+      "task_arn": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/359decabad5d477abd4e72c2efc5cf3f",
       "boot_id": "4f8ddc86-542a-4d70-a291-c0a27ebd95b5",
       "ec2_instance_id": "i-05e8d28165b8a0758",
       "responses": [
@@ -57,7 +57,7 @@
         "ecs_created_to_started_ms": 17621.999979019165,
         "ecs_image_pull_ms": 130.00011444091797
       },
-      "task_arn": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/86bb2e88b8b84c3b91b253b5263ff013",
+      "task_arn": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/86bb2e88b8b84c3b91b253b5263ff013",
       "boot_id": "8a06a034-72ad-45cb-8c57-28b945cbb185",
       "ec2_instance_id": "i-05e8d28165b8a0758",
       "responses": [
@@ -98,7 +98,7 @@
   },
   "capacity_anchor": {
     "label": "capacity-anchor",
-    "arn": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
+    "arn": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
     "run_id": "29592a34ffca4918b69d519e56e7b8ed",
     "ip": "10.0.3.243",
     "client_submit_to_running_ms": 70368.25215403223,
@@ -141,16 +141,16 @@
       ],
       "availabilityZone": "us-east-1c",
       "capacityProviderName": "dsh-nitro-ecs-20261117-mi-c",
-      "clusterArn": "arn:aws:ecs:us-east-1:434444145045:cluster/dsh-nitro-ecs-20261117",
+      "clusterArn": "arn:aws:ecs:us-east-1:123456789012:cluster/dsh-nitro-ecs-20261117",
       "connectivity": "CONNECTED",
       "connectivityAt": "2026-11-17T15:41:04.623000+00:00",
-      "containerInstanceArn": "arn:aws:ecs:us-east-1:434444145045:container-instance/dsh-nitro-ecs-20261117/0431e197d4a043798465f4fb609b050f",
+      "containerInstanceArn": "arn:aws:ecs:us-east-1:123456789012:container-instance/dsh-nitro-ecs-20261117/0431e197d4a043798465f4fb609b050f",
       "containers": [
         {
-          "containerArn": "arn:aws:ecs:us-east-1:434444145045:container/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0/66c7b59d-fa33-47ee-916f-3b38abe218c7",
-          "taskArn": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
+          "containerArn": "arn:aws:ecs:us-east-1:123456789012:container/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0/66c7b59d-fa33-47ee-916f-3b38abe218c7",
+          "taskArn": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
           "name": "dsh",
-          "image": "434444145045.dkr.ecr.us-east-1.amazonaws.com/dsh-nitro-ecs-20261117@sha256:2e22ea4d1efeb0d0b50d2916e99ff59629a8c50b7933991b26498906c79b89eb",
+          "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/dsh-nitro-ecs-20261117@sha256:2e22ea4d1efeb0d0b50d2916e99ff59629a8c50b7933991b26498906c79b89eb",
           "imageDigest": "sha256:2e22ea4d1efeb0d0b50d2916e99ff59629a8c50b7933991b26498906c79b89eb",
           "runtimeId": "1e03bd8fab8b473ebdd2ba3016c3d6e0-3340986296",
           "lastStatus": "RUNNING",
@@ -192,15 +192,15 @@
       "pullStoppedAt": "2026-11-17T15:41:31.349000+00:00",
       "startedAt": "2026-11-17T15:41:54.023000+00:00",
       "tags": [],
-      "taskArn": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
-      "taskDefinitionArn": "arn:aws:ecs:us-east-1:434444145045:task-definition/dsh-nitro-ecs-20261117:3",
+      "taskArn": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/1e03bd8fab8b473ebdd2ba3016c3d6e0",
+      "taskDefinitionArn": "arn:aws:ecs:us-east-1:123456789012:task-definition/dsh-nitro-ecs-20261117:3",
       "version": 4,
       "trustedExecutionSummary": {
         "isolationMode": "ISOLATED_SANDBOX"
       }
     },
     "host": {
-      "containerInstanceArn": "arn:aws:ecs:us-east-1:434444145045:container-instance/dsh-nitro-ecs-20261117/0431e197d4a043798465f4fb609b050f",
+      "containerInstanceArn": "arn:aws:ecs:us-east-1:123456789012:container-instance/dsh-nitro-ecs-20261117/0431e197d4a043798465f4fb609b050f",
       "ec2InstanceId": "i-05e8d28165b8a0758",
       "capacityProviderName": "dsh-nitro-ecs-20261117-mi-c",
       "version": 6,
@@ -545,7 +545,7 @@
   "error": "DSH answer is not exactly pong",
   "cleanup_errors": [
     {
-      "task": "arn:aws:ecs:us-east-1:434444145045:task/dsh-nitro-ecs-20261117/de0b52e95ec046d395b5292f32daf3ee",
+      "task": "arn:aws:ecs:us-east-1:123456789012:task/dsh-nitro-ecs-20261117/de0b52e95ec046d395b5292f32daf3ee",
       "error": "RuntimeError"
     }
   ],

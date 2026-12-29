@@ -64,9 +64,9 @@ Login Succeeded
 #17 exporting to image
 #17 exporting layers done
 #17 writing image sha256:09ec1beec5d03072395753d538e8dc0382c4ac8681a317eb2b2a77f4a9543be9 done
-#17 naming to 434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
+#17 naming to <ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
 #17 DONE 0.0s
-The push refers to repository [434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
+The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
 cc3297e5ed4a: Preparing
 cdf294d865b0: Preparing
 66fda04beea4: Preparing
@@ -105,13 +105,13 @@ shared-runtime-microvm-v1: digest: sha256:e5064ecc7a44b44a7be0a63e39f6d00c3c7bce
 == [2/4] create or update default microVM Runtime ==
 
 aws: [ERROR]: An error occurred (ValidationException) when calling the CreateAgentRuntime operation: NetworkConfiguration is required
-== [1/4] verify existing image 434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 ==
+== [1/4] verify existing image <ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 ==
 == [2/4] create or update default microVM Runtime ==
 created Runtime shared_runtime_microvm-KkqELu3xji
 == [3/4] wait for READY ==
   status=CREATING
   status=READY
-== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji) ==
+== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji) ==
 == [1/4] build and push linux/arm64 image ==
 
 WARNING! Your credentials are stored unencrypted in '/home/ubuntu/.docker/config.json'.
@@ -175,9 +175,9 @@ Login Succeeded
 #17 exporting to image
 #17 exporting layers 0.1s done
 #17 writing image sha256:7e75fda29a4532310b73916653f3e7ed8aa51cbd1599dea0f047b48a3524b290 done
-#17 naming to 434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
+#17 naming to <ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
 #17 DONE 0.1s
-The push refers to repository [434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
+The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
 aec8c8cf4342: Preparing
 9db51cf09181: Preparing
 66fda04beea4: Preparing
@@ -218,7 +218,7 @@ updated Runtime shared_runtime_microvm-KkqELu3xji
 == [3/4] wait for READY ==
   status=UPDATING
   status=READY
-== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji) ==
+== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji) ==
 == [1/4] build and push linux/arm64 image ==
 
 WARNING! Your credentials are stored unencrypted in '/home/ubuntu/.docker/config.json'.
@@ -282,9 +282,9 @@ Login Succeeded
 #17 exporting to image
 #17 exporting layers 0.0s done
 #17 writing image sha256:4a7da06daf27fddfd3a7b33c70dc077895e96530c7d543e03c64833f07eb9fc0 done
-#17 naming to 434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
+#17 naming to <ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents:shared-runtime-microvm-v1 0.0s done
 #17 DONE 0.1s
-The push refers to repository [434444145045.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
+The push refers to repository [<ACCOUNT_ID>.dkr.ecr.us-west-2.amazonaws.com/launchpad-agents]
 38454e6bb4bd: Preparing
 4c8ee4fdc68a: Preparing
 66fda04beea4: Preparing
@@ -325,4 +325,4 @@ updated Runtime shared_runtime_microvm-KkqELu3xji
 == [3/4] wait for READY ==
   status=UPDATING
   status=READY
-== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/shared_runtime_microvm-KkqELu3xji) ==
+== [4/4] wrote runtime.json (arn:aws:bedrock-agentcore:us-west-2:<ACCOUNT_ID>:runtime/shared_runtime_microvm-KkqELu3xji) ==

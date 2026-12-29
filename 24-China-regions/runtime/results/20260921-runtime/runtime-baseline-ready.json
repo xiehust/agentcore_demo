@@ -13,13 +13,13 @@
     },
     "RetryAttempts": 0
   },
-  "agentRuntimeArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+  "agentRuntimeArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
   "agentRuntimeName": "cn_runtime24_01e89f4038_baseline",
   "agentRuntimeId": "cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
   "agentRuntimeVersion": "1",
   "createdAt": "2026-09-21 16:23:16.713737+00:00",
   "lastUpdatedAt": "2026-09-21 16:26:21.233055+00:00",
-  "roleArn": "arn:aws-cn:iam::447150580482:role/cn-runtime24-01e89f4038-runtime",
+  "roleArn": "arn:aws-cn:iam::123456789012:role/cn-runtime24-01e89f4038-runtime",
   "networkConfiguration": {
     "networkMode": "PUBLIC"
   },
@@ -29,11 +29,11 @@
     "maxLifetime": 1800
   },
   "workloadIdentityDetails": {
-    "workloadIdentityArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:workload-identity-directory/default/workload-identity/cn_runtime24_01e89f4038_baseline-LcigTt2oBB"
+    "workloadIdentityArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:workload-identity-directory/default/workload-identity/cn_runtime24_01e89f4038_baseline-LcigTt2oBB"
   },
   "agentRuntimeArtifact": {
     "containerConfiguration": {
-      "containerUri": "447150580482.dkr.ecr.cn-northwest-1.amazonaws.com.cn/cn-runtime24-01e89f4038@sha256:b2ce5f96258e027c308ee962334f0af9c8948ad1bf1a24a0cb5773dfd6c6c454"
+      "containerUri": "123456789012.dkr.ecr.cn-northwest-1.amazonaws.com.cn/cn-runtime24-01e89f4038@sha256:b2ce5f96258e027c308ee962334f0af9c8948ad1bf1a24a0cb5773dfd6c6c454"
     }
   },
   "protocolConfiguration": {

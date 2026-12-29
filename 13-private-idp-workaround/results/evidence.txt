@@ -1,5 +1,5 @@
 Private IdP workaround verification
-region=us-east-2 account=434444145045 date=2026-07-29T10:51:07Z
+region=us-east-2 account=<ACCOUNT_ID> date=2026-07-29T10:51:07Z
 gateway=acdemo-idp-gw-ojbahxxuik url=https://acdemo-idp-gw-ojbahxxuik.gateway.bedrock-agentcore.us-east-2.amazonaws.com/mcp
 idp=http://10.30.11.13:8081 instance=i-0233ba236d52ae014
 
@@ -19,7 +19,7 @@ idp=http://10.30.11.13:8081 instance=i-0233ba236d52ae014
         "ToPort": 8081,
         "UserIdGroupPairs": [
             {
-                "UserId": "434444145045",
+                "UserId": "<ACCOUNT_ID>",
                 "GroupId": "sg-004dc80c53899cc07"
             }
         ],
@@ -42,7 +42,7 @@ NATs: 0
         {
             "interceptor": {
                 "lambda": {
-                    "arn": "arn:aws:lambda:us-east-2:434444145045:function:acdemo-idp-interceptor"
+                    "arn": "arn:aws:lambda:us-east-2:<ACCOUNT_ID>:function:acdemo-idp-interceptor"
                 }
             },
             "interceptionPoints": [

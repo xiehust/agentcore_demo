@@ -27,7 +27,9 @@ def fmt(v, nd=0):
 
 
 def collect():
-    dep = json.loads((HERE / "deployments.json").read_text())
+    # Local deployments.json is git-ignored; the recorded run keeps a redacted copy in results/.
+    dep_path = HERE / "deployments.json"
+    dep = json.loads((dep_path if dep_path.exists() else RESULTS / "deployments.json").read_text())
     summary = json.loads((RESULTS / "summary.json").read_text())
     cells = {(c["size"], c["concurrency"]): c for c in summary["cells"]}
     sizes = [s for s in dep["runtimes"] if any(k[0] == s for k in cells)]

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build a **simplified, hands-on, end-to-end closed-loop demo** on **real Amazon Bedrock AgentCore** (account 434444145045, region us-west-2) that:
+Build a **simplified, hands-on, end-to-end closed-loop demo** on **real Amazon Bedrock AgentCore** (account `<ACCOUNT_ID>`, region us-west-2) that:
 1. Creates an **agent harness** (a customer-support FAQ agent) and **deploys it to AgentCore**.
 2. **Evaluates** it with AgentCore Evaluations (LLM-as-a-Judge, batch mode, built-in evaluators).
 3. **Optimizes** it with AgentCore Optimization (Recommendations → improved system prompt → re-evaluate → compare), closing the **observe → evaluate → improve** loop.
