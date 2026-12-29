@@ -39,7 +39,7 @@
 | Capacity Provider | 未配置 |
 | 外部 filesystem | 未配置 |
 | 镜像 tag | `launchpad-agents:shared-runtime-microvm-v1` |
-| 最终保留镜像 digest | `sha256:ca626ff6df75493fbac6d1c7f47eaeca546051d55776fcfef22cc21251cb76c9` |
+| 最终镜像 digest（镜像已于 2026-12-29 删除） | `sha256:ca626ff6df75493fbac6d1c7f47eaeca546051d55776fcfef22cc21251cb76c9` |
 
 运行环境探测见 `results/runtime_probe_20260814.json`。`cpu.max` 为 `max 100000`，`memory.max` 和 `pids.max` 均为 `max`；因此 `/proc` 可见资源是实测环境观测值，不应解释为 AgentCore 服务承诺的固定配额。
 
@@ -312,5 +312,5 @@ index.html  about.html  styles.css  app.js  README.md  loadtest.json
 - Runtime `shared_runtime_microvm-KkqELu3xji` 已删除，`GetAgentRuntime` 返回 `ResourceNotFoundException`，列表过滤为空；
 - Runtime `shared_runtime_microvm-oGddGiDWRD` 已删除，`GetAgentRuntime` 返回 `ResourceNotFoundException`，列表过滤为空；
 - 本地 `runtime.json` 已删除；
-- ECR `launchpad-agents:shared-runtime-microvm-v1` 保留为 `ACTIVE`，最终 digest 为 `sha256:ca626ff6df75493fbac6d1c7f47eaeca546051d55776fcfef22cc21251cb76c9`；
+- ECR `launchpad-agents:shared-runtime-microvm-v1` 测试结束时保留，已于 2026-12-29 删除，最终 digest 为 `sha256:ca626ff6df75493fbac6d1c7f47eaeca546051d55776fcfef22cc21251cb76c9`；
 - 未修改现有 IAM、VPC、Capacity Provider、ASG、目录 15 Runtime 或其他 Runtime。

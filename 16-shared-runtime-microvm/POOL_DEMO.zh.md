@@ -7,7 +7,8 @@
 > 状态：已于 2026-09-08 在 `us-west-2`（账号 `<ACCOUNT_ID>`）实际部署并跑通短程与长程
 > 场景（30 用户 × 2 轮，含故障注入）。用户 workspace 使用 **Amazon S3 Files**（跨 session 共享的
 > BYO 文件系统）；不能使用 AgentCore managed session storage 的原因见 §5.3。实测数据见文末。
-> 测试结束后请运行 `bash infra/destroy.sh` 释放资源。
+> **这次部署和镜像已于 2026-12-29 清理**，现在没有可以直接调用的环境，要用需重新部署；用完请运行
+> `bash infra/destroy.sh` 释放资源（见 §3.1）。
 
 ## 1. 组件一览
 
@@ -45,12 +46,13 @@ EventBridge rate(1 minute) ──▶ Lambda reconciler/（lease 回收、idle st
 | `router/invoker.py` | AgentCore 数据面：warmup、增量 SSE 透传、`StopRuntimeSession`、409 退避 |
 | `router/server.py` | FastAPI：`POST /v1/invoke`、`GET /v1/pool`、`POST /v1/admin/...` |
 | `reconciler/handler.py` | EventBridge 定时 Lambda（与 `router/store.py` 共用代码打包） |
-| `infra/deploy.sh` / `destroy.sh` | 纯 aws cli 的幂等部署与销毁 |
+| `infra/deploy.sh` / `destroy.sh` | 纯 aws cli 的幂等部署与销毁；销毁后逐项核对，有残留时返回非 0 |
 | `scripts/pool_load_test.py` | 客户端负载与不变量校验（短程 / 长程 / 故障注入） |
 | `scripts/pool_admin.py` | 查看或重置池（stop 所有 session + 清空表） |
 | `scripts/fanout_probe.py` / `flush_probe.py` | 数据面定向实验：同一 `runtimeSessionId` 上并发首调会拉起多少个 microVM、各环境的写入最终能否留存（§5.3 第 2 点的依据）；写入→stop 的 flush 时延 |
 | `tests/test_pool_router.py` | 22 个单元测试（策略、SSE、事务冲突分类、探测、外部化迁移、完整 reserve/execute 流程） |
 | `tests/test_pool_store_integration.py` | 对真实 DynamoDB 表的集成测试（设置 `POOL_TABLE` 后运行） |
+| `tests/test_destroy.py` | `infra/destroy.sh` 的模拟测试，用假的 `aws` 命令，不调用 AWS |
 
 ## 2. 路由流程（对应架构文档 §8）
 
@@ -223,14 +225,40 @@ bash infra/deploy.sh
   `s3files:GetAccessPoint` 需要直接授予在访问点 ARN 上，Runtime 创建/更新时会校验。
 - `update-agent-runtime` 会产生新版本并替换所有执行环境；脚本检测到版本变更时会自动清空池表。
   用户数据在 S3 Files 上，不受影响。只改 Router 代码请加 `SKIP_RUNTIME_UPDATE=1`。
-- 销毁：`bash infra/destroy.sh`（`DELETE_ECR_IMAGES=1` 删镜像；`DELETE_BUCKET=1` 删用户数据桶）。
-  复用外部子网时同样设置 `RUNTIME_SUBNET_IDS`，脚本据此找到 Runtime VPC 里的安全组。
+
+### 3.1 销毁
+
+```bash
+bash infra/destroy.sh                                        # 保留用户数据桶和镜像
+DELETE_BUCKET=1 DELETE_ECR_IMAGES=1 bash infra/destroy.sh    # 连桶（含所有历史版本）和两个镜像 tag 一起删
+```
+
+`REGION`、`PREFIX` 和其他名称要和部署时一致；和 `pool.json` 或当前账号对不上时脚本不会开始删。需要
+`jq`，macOS 自带的 bash 3.2 也能运行。不需要再设置 `RUNTIME_SUBNET_IDS`：安全组按完整名称和标签查找，不限 VPC，
+复用的外部子网不会被删。
+
+- 只按完整名称或部署时打的标签查找，删前核对标签、角色或描述，对不上的不动；查询失败记为"无法确认"，不会
+  当成已经删掉。
+- `DELETE_BUCKET=1` 先删掉所有对象版本和删除标记，再删桶并检查结果。S3 Files 文件系统没有确认删除时不删桶。
+- 日志组有三个：Router、Lambda、Runtime。Runtime 日志组的名称里有 Runtime ID，取自 `pool.json` 或仍存在的
+  Runtime；都没有时只列出同名 Runtime 的日志组，确认后用 `RUNTIME_ID=<ID>` 重跑来删。
+- 最后逐项核对。退出码 0：都确认不存在，或按上面的选项保留；1：有残留或无法确认，会列出原因，`pool.json`
+  保留，处理后重跑；2：没有开始删除。
+- 单个资源最多等 15 分钟（`WAIT`，秒），网卡最多等 30 分钟（`ENI_WAIT`，秒）。Runtime 的网卡由 AgentCore
+  回收，时间不固定，超时后安全组和私有子网会列为残留，过后重跑即可。
+
+2026-12-29 修过这个脚本：旧版对开了版本控制的桶删不掉却显示已删除，不删 Lambda 和 Runtime 的日志组，
+有残留时退出码仍是 0。**修改后的脚本只用模拟的 `aws` 命令测试过，没有在真实部署上完整跑过**。
+模拟测试在 bash 3.2 和 5.2 上都通过（3.2 用 Linux 容器跑，没有在 Mac 上实测）。
 
 ## 4. 测试
 
 ```bash
 # 单元测试（无 AWS）+ 真实 DynamoDB 集成测试
 POOL_TABLE=srpool-session-pool AWS_REGION=us-west-2 uv run python -m unittest discover -s tests
+
+# 只跑 destroy.sh 的模拟测试
+python3 -m unittest discover -s tests -p test_destroy.py -v
 
 # 短程：30 用户 × 2 轮（echo → recall），轮间对最忙的 session 注入故障
 uv run python scripts/pool_load_test.py --scenario short --users 30 --rounds 2 --chaos --chaos-mode stop   # StopRuntimeSession，验证 generation 检测

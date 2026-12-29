@@ -17,7 +17,8 @@ ASG，也不依赖托管宿主的实现细节。
 > 长程 1–32 档完成了 **99/99 次确定性端到端验证**；40 档的端到端成功数为
 > 0/40，因为每条流都缺少最终的完成事件，监控也不可用。报告建议最多运行
 > 24 个活动长程 Agent，以保留运行余量；32 是经过测试的边缘值，不适合作为常规目标。
-> 所有专用测试 Runtime 和 Runtime session 均已停止，ECR 镜像予以保留。统一表格、
+> 所有专用测试 Runtime 和 Runtime session 均已停止，部署和 ECR 镜像已于 2026-12-29
+> 清理，要在 AWS 上运行需重新部署。统一表格、
 > 原始文件名、资源数据、限制与清理证据见中文
 > [`results/REPORT.md`](results/REPORT.md)。
 
@@ -313,7 +314,7 @@ uv lock --check
 uv sync --frozen
 python3 -m compileall -q app scripts tests
 python3 -m unittest discover -s tests -v
-for file in scripts/*.sh; do bash -n "$file"; done
+for file in scripts/*.sh infra/*.sh; do bash -n "$file"; done
 python3 scripts/invoke_multiuser.py --help
 python3 scripts/load_test.py --help
 python3 scripts/load_test_longrun.py --help
