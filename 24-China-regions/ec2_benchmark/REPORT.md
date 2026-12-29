@@ -7,7 +7,7 @@
 
 | 项目 | 实测值 |
 | --- | --- |
-| AWS 账号 / profile | 447150580482 / agentcore_cn |
+| AWS 账号 / profile | `<ACCOUNT_ID>` / agentcore_cn |
 | EC2 | `i-0a685957c9b9355d7` |
 | 区域 / 可用区 | `cn-northwest-1` / `cn-northwest-1a` |
 | 实例规格 | `t3.small`，2 vCPU / 2 GiB，x86_64 |

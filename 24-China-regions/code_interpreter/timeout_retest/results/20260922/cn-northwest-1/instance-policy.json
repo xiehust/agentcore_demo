@@ -11,10 +11,10 @@
         "bedrock-agentcore:ListCodeInterpreterSessions"
       ],
       "Resource": [
-        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:code-interpreter-custom/ci_timeout_7e9b807a6e-4txxj1i8C9",
-        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:code-interpreter/ci_timeout_7e9b807a6e-4txxj1i8C9",
+        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:code-interpreter-custom/ci_timeout_7e9b807a6e-4txxj1i8C9",
+        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:code-interpreter/ci_timeout_7e9b807a6e-4txxj1i8C9",
         "arn:aws-cn:bedrock-agentcore:cn-northwest-1:aws:code-interpreter/aws.codeinterpreter.v1",
-        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:code-interpreter/aws.codeinterpreter.v1"
+        "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:code-interpreter/aws.codeinterpreter.v1"
       ]
     },
     {
@@ -23,14 +23,14 @@
         "s3:GetObject",
         "s3:PutObject"
       ],
-      "Resource": "arn:aws-cn:s3:::ci-timeout-7e9b807a6e-447150580482/*"
+      "Resource": "arn:aws-cn:s3:::ci-timeout-7e9b807a6e-123456789012/*"
     },
     {
       "Effect": "Allow",
       "Action": [
         "s3:ListBucket"
       ],
-      "Resource": "arn:aws-cn:s3:::ci-timeout-7e9b807a6e-447150580482"
+      "Resource": "arn:aws-cn:s3:::ci-timeout-7e9b807a6e-123456789012"
     }
   ]
 }

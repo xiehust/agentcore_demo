@@ -3,7 +3,7 @@
   "operation": "create_role",
   "request": {
     "RoleName": "cn_ci_efs_53c6d40f78",
-    "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"bedrock-agentcore.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"447150580482\"}, \"ArnLike\": {\"aws:SourceArn\": \"arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:*\"}}}]}",
+    "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"bedrock-agentcore.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"123456789012\"}, \"ArnLike\": {\"aws:SourceArn\": \"arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:*\"}}}]}",
     "Tags": [
       {
         "Key": "Experiment",
@@ -16,7 +16,7 @@
       "Path": "/",
       "RoleName": "cn_ci_efs_53c6d40f78",
       "RoleId": "AROAWQHCAMMBB4SF75UJA",
-      "Arn": "arn:aws-cn:iam::447150580482:role/cn_ci_efs_53c6d40f78",
+      "Arn": "arn:aws-cn:iam::123456789012:role/cn_ci_efs_53c6d40f78",
       "CreateDate": "2026-09-22 05:14:00+00:00",
       "AssumeRolePolicyDocument": {
         "Version": "2012-10-17",
@@ -29,10 +29,10 @@
             "Action": "sts:AssumeRole",
             "Condition": {
               "StringEquals": {
-                "aws:SourceAccount": "447150580482"
+                "aws:SourceAccount": "123456789012"
               },
               "ArnLike": {
-                "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:*"
+                "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:*"
               }
             }
           }

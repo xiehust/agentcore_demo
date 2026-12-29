@@ -3,8 +3,8 @@
     "at": "2026-09-21T16:28:56.015137+00:00",
     "identity": {
       "UserId": "AROAWQHCAMMBMPBBP4WN7:BedrockAgentCore-01M32CRZBCTP2B1ANJ3WDY30SJ",
-      "Account": "447150580482",
-      "Arn": "arn:aws-cn:sts::447150580482:assumed-role/cn-runtime24-01e89f4038-load/BedrockAgentCore-01M32CRZBCTP2B1ANJ3WDY30SJ",
+      "Account": "123456789012",
+      "Arn": "arn:aws-cn:sts::123456789012:assumed-role/cn-runtime24-01e89f4038-load/BedrockAgentCore-01M32CRZBCTP2B1ANJ3WDY30SJ",
       "ResponseMetadata": {
         "RequestId": "b0ca221c-2119-4c85-9729-1e3124c3c0e4",
         "HTTPStatusCode": 200,
@@ -26,10 +26,10 @@
     "botocore": "1.40.76",
     "settings": {
       "region": "cn-northwest-1",
-      "account": "447150580482",
+      "account": "123456789012",
       "runtimes": {
-        "baseline": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
-        "scale": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e"
+        "baseline": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+        "scale": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e"
       },
       "cold_samples": 100,
       "warm_samples": 500,
@@ -26384,7 +26384,7 @@
   ],
   "sessions": {
     "fde6823c-c9ac-4ac6-a470-e12e9da06a92": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:28:56.017691+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26407,7 +26407,7 @@
       "stopped_at": "2026-09-21T16:28:58.830947+00:00"
     },
     "c9b6b84d-4fe0-4d07-a9cc-4c7b30c80d92": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:28:58.831381+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26430,7 +26430,7 @@
       "stopped_at": "2026-09-21T16:29:01.490849+00:00"
     },
     "720baaa8-a332-4aab-8dc7-a1e05468fa2a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:01.491310+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26453,7 +26453,7 @@
       "stopped_at": "2026-09-21T16:29:04.336268+00:00"
     },
     "ce1e178b-1224-410e-8c16-aa01edb31d2f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:04.336722+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26476,7 +26476,7 @@
       "stopped_at": "2026-09-21T16:29:06.673442+00:00"
     },
     "ffb64e72-29ab-4463-9044-2c6f9226b93b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:06.673925+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26499,7 +26499,7 @@
       "stopped_at": "2026-09-21T16:29:09.322634+00:00"
     },
     "e097c346-ab13-4125-b7d4-4688d6b3bf4b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:09.323147+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26522,7 +26522,7 @@
       "stopped_at": "2026-09-21T16:29:12.235220+00:00"
     },
     "d17b6028-a92d-43b3-a424-d1280ffbc4e6": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:12.235805+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26545,7 +26545,7 @@
       "stopped_at": "2026-09-21T16:29:14.607079+00:00"
     },
     "f90f320b-983e-4232-916e-5be8719e1c85": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:14.607664+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26568,7 +26568,7 @@
       "stopped_at": "2026-09-21T16:29:17.250081+00:00"
     },
     "403f55a4-0f1b-4790-a48a-ab9f1288c58f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:17.250708+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26591,7 +26591,7 @@
       "stopped_at": "2026-09-21T16:29:19.629535+00:00"
     },
     "afa9c6f8-b84d-4201-afd6-32244187c8cc": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:19.630163+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26614,7 +26614,7 @@
       "stopped_at": "2026-09-21T16:29:21.872881+00:00"
     },
     "e9fcfeb8-5c90-4281-93e8-c2f583310e20": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:21.873589+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26637,7 +26637,7 @@
       "stopped_at": "2026-09-21T16:29:24.320180+00:00"
     },
     "84526d01-04a0-4c48-b4b0-91002606dac7": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:24.320868+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26660,7 +26660,7 @@
       "stopped_at": "2026-09-21T16:29:26.841363+00:00"
     },
     "f6bfdf43-5dc9-40ec-9931-9aa005d2ea1f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:26.842074+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26683,7 +26683,7 @@
       "stopped_at": "2026-09-21T16:29:29.262089+00:00"
     },
     "12b2424f-e87d-4b23-9198-a9e6043bf672": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:29.262834+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26706,7 +26706,7 @@
       "stopped_at": "2026-09-21T16:29:31.577730+00:00"
     },
     "e9a1ca8e-16e4-4290-a2fb-82c28a92f3f0": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:31.578495+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26729,7 +26729,7 @@
       "stopped_at": "2026-09-21T16:29:33.927569+00:00"
     },
     "75eeabb2-cbc8-4065-aad2-5c01947e1f51": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:33.928364+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26752,7 +26752,7 @@
       "stopped_at": "2026-09-21T16:29:36.260371+00:00"
     },
     "6a794cc5-eb61-4c21-a0d7-a8a2323b6623": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:36.261160+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26775,7 +26775,7 @@
       "stopped_at": "2026-09-21T16:29:38.352051+00:00"
     },
     "c3e41c8f-da1e-423e-a2aa-b05313784699": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:38.352858+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26798,7 +26798,7 @@
       "stopped_at": "2026-09-21T16:29:40.246977+00:00"
     },
     "90690103-4f75-457f-aed4-2888da61da09": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:40.247830+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26821,7 +26821,7 @@
       "stopped_at": "2026-09-21T16:29:42.364678+00:00"
     },
     "f80ae06d-be2b-4d4d-886b-3e9c5f6b0f3a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:42.365553+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26844,7 +26844,7 @@
       "stopped_at": "2026-09-21T16:29:44.716800+00:00"
     },
     "a2f62e45-cc31-4ef6-8ceb-d631df80dfa2": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:44.717719+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26867,7 +26867,7 @@
       "stopped_at": "2026-09-21T16:29:46.688940+00:00"
     },
     "5db5bbb6-2a76-431a-8b44-44b6e18993f7": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:46.689808+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26890,7 +26890,7 @@
       "stopped_at": "2026-09-21T16:29:49.074188+00:00"
     },
     "44920af5-ba3b-402b-9bbb-e7d938171c14": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:49.075160+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26913,7 +26913,7 @@
       "stopped_at": "2026-09-21T16:29:51.219982+00:00"
     },
     "1de74ca9-37d3-4631-a508-2dd48bfee207": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:51.220969+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26936,7 +26936,7 @@
       "stopped_at": "2026-09-21T16:29:53.118412+00:00"
     },
     "018f3db5-3851-4b71-8c93-eb61c30aaadf": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:53.119432+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26959,7 +26959,7 @@
       "stopped_at": "2026-09-21T16:29:55.180086+00:00"
     },
     "17ecacfc-60e7-4b69-867e-107ea5285b35": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:55.181121+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -26982,7 +26982,7 @@
       "stopped_at": "2026-09-21T16:29:56.972679+00:00"
     },
     "fec3031a-26ed-4a99-b2b6-f384deb4c892": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:56.973752+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27005,7 +27005,7 @@
       "stopped_at": "2026-09-21T16:29:59.041074+00:00"
     },
     "57058ef9-300d-4ccb-ac19-8ecd8437372b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:29:59.042164+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27028,7 +27028,7 @@
       "stopped_at": "2026-09-21T16:30:01.054194+00:00"
     },
     "8ac4fc00-e125-4d4f-88b7-e2081466e555": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:01.055311+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27051,7 +27051,7 @@
       "stopped_at": "2026-09-21T16:30:03.183615+00:00"
     },
     "dddb4f24-0d78-47f8-bd2b-37ed57f22682": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:03.184769+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27074,7 +27074,7 @@
       "stopped_at": "2026-09-21T16:30:04.865307+00:00"
     },
     "284f836c-b63e-45b1-acdc-aebc685038d4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:04.866581+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27097,7 +27097,7 @@
       "stopped_at": "2026-09-21T16:30:06.654286+00:00"
     },
     "c4867b0d-8c37-4f9d-9603-085ecbf5559d": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:06.655486+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27120,7 +27120,7 @@
       "stopped_at": "2026-09-21T16:30:09.020727+00:00"
     },
     "60260bbb-6cb5-4020-99c5-d144f500f95f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:09.021939+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27143,7 +27143,7 @@
       "stopped_at": "2026-09-21T16:30:11.289746+00:00"
     },
     "e4cda11d-d70b-4f21-bceb-9079c916d4d9": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:11.291094+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27166,7 +27166,7 @@
       "stopped_at": "2026-09-21T16:30:13.246898+00:00"
     },
     "cdb5b66b-b32c-4eb4-8143-d3032553f672": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:13.248129+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27189,7 +27189,7 @@
       "stopped_at": "2026-09-21T16:30:15.466577+00:00"
     },
     "a785a2a6-a595-4237-b14a-64eef336cb58": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:15.467941+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27212,7 +27212,7 @@
       "stopped_at": "2026-09-21T16:30:17.305176+00:00"
     },
     "dbf0e91f-668d-4207-b81d-0fd10dabf948": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:17.306517+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27235,7 +27235,7 @@
       "stopped_at": "2026-09-21T16:30:19.891972+00:00"
     },
     "e3e32448-a9f1-4455-97b5-06f6ed48f6c4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:19.893301+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27258,7 +27258,7 @@
       "stopped_at": "2026-09-21T16:30:22.005759+00:00"
     },
     "0c7c4844-54e2-4214-beb0-3231299c7476": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:22.007122+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27281,7 +27281,7 @@
       "stopped_at": "2026-09-21T16:30:23.726332+00:00"
     },
     "aa30a045-c537-4a0c-92ef-ecc826296ffd": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:23.727719+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27304,7 +27304,7 @@
       "stopped_at": "2026-09-21T16:30:25.659810+00:00"
     },
     "6f38d0ba-5bf3-4e60-83f0-d8c2dfffc32a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:25.661246+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27327,7 +27327,7 @@
       "stopped_at": "2026-09-21T16:30:27.692676+00:00"
     },
     "18b2d9d8-d42a-4558-95a3-141c8980293d": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:27.694137+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27350,7 +27350,7 @@
       "stopped_at": "2026-09-21T16:30:29.473202+00:00"
     },
     "7792b426-7338-47bb-a4c8-9b3ad75405c5": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:29.474649+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27373,7 +27373,7 @@
       "stopped_at": "2026-09-21T16:30:31.547038+00:00"
     },
     "e4e0dc1e-6bd3-48a7-8cd4-2a8499e3f31f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:31.548489+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27396,7 +27396,7 @@
       "stopped_at": "2026-09-21T16:30:33.697162+00:00"
     },
     "360fc4d5-02c8-4025-a705-c4041114c843": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:33.698659+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27419,7 +27419,7 @@
       "stopped_at": "2026-09-21T16:30:35.627227+00:00"
     },
     "01a5e03d-2bc7-4f38-b592-e989eac7197c": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:35.628765+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27442,7 +27442,7 @@
       "stopped_at": "2026-09-21T16:30:37.622909+00:00"
     },
     "0c55990b-ab65-4388-b78f-199f12281b23": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:37.624467+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27465,7 +27465,7 @@
       "stopped_at": "2026-09-21T16:30:39.818185+00:00"
     },
     "3fbf4ef7-7c45-42c3-9351-92bc96ff01d8": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:39.819757+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27488,7 +27488,7 @@
       "stopped_at": "2026-09-21T16:30:41.551175+00:00"
     },
     "e2b55e3a-292c-43fb-81bc-8b7af995a417": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:41.552802+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27511,7 +27511,7 @@
       "stopped_at": "2026-09-21T16:30:43.433882+00:00"
     },
     "6e8ce59e-3cb4-4f8f-a8bc-626956e28756": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:43.435500+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27534,7 +27534,7 @@
       "stopped_at": "2026-09-21T16:30:45.543257+00:00"
     },
     "3ff3fa1d-2274-44c2-af12-a86b9a2cdda3": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:45.544937+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27557,7 +27557,7 @@
       "stopped_at": "2026-09-21T16:30:47.363474+00:00"
     },
     "ad9061e3-d4e0-4f1a-8dc1-534e87f8384c": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:47.365137+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27580,7 +27580,7 @@
       "stopped_at": "2026-09-21T16:30:49.006458+00:00"
     },
     "414f33da-a1e3-404e-b3f7-b62ce3c5b37e": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:49.008187+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27603,7 +27603,7 @@
       "stopped_at": "2026-09-21T16:30:51.257869+00:00"
     },
     "c7850683-390d-470e-a8be-7b4480f32b33": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:51.259550+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27626,7 +27626,7 @@
       "stopped_at": "2026-09-21T16:30:53.294189+00:00"
     },
     "344f4b10-5114-4d02-b1a3-e3fdd26ee3c9": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:53.295977+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27649,7 +27649,7 @@
       "stopped_at": "2026-09-21T16:30:55.281513+00:00"
     },
     "f39b282a-f42a-41e8-9c98-c4481a9c00d2": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:55.283316+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27672,7 +27672,7 @@
       "stopped_at": "2026-09-21T16:30:57.335762+00:00"
     },
     "73e3b800-f138-4c66-9153-8df35c5ef6e4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:57.337600+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27695,7 +27695,7 @@
       "stopped_at": "2026-09-21T16:30:59.767253+00:00"
     },
     "e8410040-c96f-429b-96b3-a9cde9f4528f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:30:59.769062+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27718,7 +27718,7 @@
       "stopped_at": "2026-09-21T16:31:01.627654+00:00"
     },
     "30685a0f-51ee-4ef0-9a29-458ab58c8d27": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:01.629508+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27741,7 +27741,7 @@
       "stopped_at": "2026-09-21T16:31:03.668333+00:00"
     },
     "292aa208-97cc-4526-bf5c-3b2cae6d1fc2": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:03.670190+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27764,7 +27764,7 @@
       "stopped_at": "2026-09-21T16:31:05.476640+00:00"
     },
     "c3a79552-1c3d-4f09-8a5c-29c476e168a5": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:05.478575+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27787,7 +27787,7 @@
       "stopped_at": "2026-09-21T16:31:07.160557+00:00"
     },
     "f5a3bad6-ba97-4c43-a215-5474d1a6f735": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:07.162472+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27810,7 +27810,7 @@
       "stopped_at": "2026-09-21T16:31:09.043786+00:00"
     },
     "2fe0c10b-a3bd-44d3-9a8b-27b737d0dc36": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:09.045749+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27833,7 +27833,7 @@
       "stopped_at": "2026-09-21T16:31:10.967507+00:00"
     },
     "d840653b-bea2-4b9b-b02b-1c4c6a89c5ab": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:10.969484+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27856,7 +27856,7 @@
       "stopped_at": "2026-09-21T16:31:12.850490+00:00"
     },
     "a4f1b296-0b25-4fe6-b69e-331a9f09cbac": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:12.852487+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27879,7 +27879,7 @@
       "stopped_at": "2026-09-21T16:31:14.875575+00:00"
     },
     "6d52fe6e-4f9d-4673-8770-b971c459c176": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:14.877606+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27902,7 +27902,7 @@
       "stopped_at": "2026-09-21T16:31:16.565482+00:00"
     },
     "88bb87fc-f1c3-4afd-a62e-cd34866829c4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:16.567512+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27925,7 +27925,7 @@
       "stopped_at": "2026-09-21T16:31:18.472036+00:00"
     },
     "5d27a098-6d89-4e63-869d-5bc4bd632cc1": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:18.474039+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27948,7 +27948,7 @@
       "stopped_at": "2026-09-21T16:31:20.638219+00:00"
     },
     "7d65a0d2-6846-4ba4-9218-eb263b1f371a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:20.640222+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27971,7 +27971,7 @@
       "stopped_at": "2026-09-21T16:31:22.457504+00:00"
     },
     "b7c7c2a6-26f4-4568-9ecf-49efa3f8cc7b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:22.459536+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -27994,7 +27994,7 @@
       "stopped_at": "2026-09-21T16:31:24.436782+00:00"
     },
     "b7999037-9feb-4f64-9819-515d4d2bcd27": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:24.439077+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28017,7 +28017,7 @@
       "stopped_at": "2026-09-21T16:31:26.836395+00:00"
     },
     "2bef5f28-0b15-4151-a31b-49c8663409a8": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:26.838511+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28040,7 +28040,7 @@
       "stopped_at": "2026-09-21T16:31:28.536611+00:00"
     },
     "55c2617f-4b11-4fe5-bc36-ae3174c0b8de": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:28.538685+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28063,7 +28063,7 @@
       "stopped_at": "2026-09-21T16:31:30.223476+00:00"
     },
     "67422203-147e-412d-bbb4-382d3af56ce4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:30.225704+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28086,7 +28086,7 @@
       "stopped_at": "2026-09-21T16:31:31.994868+00:00"
     },
     "5e03d99b-77e9-4c43-b477-d2ca539a6dc3": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:31.997121+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28109,7 +28109,7 @@
       "stopped_at": "2026-09-21T16:31:33.806455+00:00"
     },
     "1bcbe63e-940b-4dff-8bf0-dc5f10966229": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:33.808710+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28132,7 +28132,7 @@
       "stopped_at": "2026-09-21T16:31:35.603136+00:00"
     },
     "499df2c1-925c-4406-aa18-b4bd45fc5597": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:35.605440+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28155,7 +28155,7 @@
       "stopped_at": "2026-09-21T16:31:37.744592+00:00"
     },
     "fb16409e-4d85-418a-aa67-3e975a5ba8e9": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:37.746994+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28178,7 +28178,7 @@
       "stopped_at": "2026-09-21T16:31:39.648776+00:00"
     },
     "5f96fd89-3ef9-4c0f-8235-216a6ecc9f3e": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:39.651137+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28201,7 +28201,7 @@
       "stopped_at": "2026-09-21T16:31:41.333922+00:00"
     },
     "cadd5046-8fd6-4519-aeff-ab9ee09d53bc": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:41.336310+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28224,7 +28224,7 @@
       "stopped_at": "2026-09-21T16:31:43.104517+00:00"
     },
     "cf9900b4-d299-4d7f-8680-be9abab608e8": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:43.106945+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28247,7 +28247,7 @@
       "stopped_at": "2026-09-21T16:31:44.811381+00:00"
     },
     "b9faf258-fc60-40d5-9893-100d29cf6240": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:44.813891+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28270,7 +28270,7 @@
       "stopped_at": "2026-09-21T16:31:46.532426+00:00"
     },
     "39ce862f-e31d-4b2a-bdae-5e915ceadcb4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:46.534817+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28293,7 +28293,7 @@
       "stopped_at": "2026-09-21T16:31:48.343221+00:00"
     },
     "2cbb30e8-46ad-4ad5-adfb-5e897c6e626d": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:48.345686+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28316,7 +28316,7 @@
       "stopped_at": "2026-09-21T16:31:50.227303+00:00"
     },
     "46402596-07bb-4398-acf6-ac9ffcb1a13b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:50.229843+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28339,7 +28339,7 @@
       "stopped_at": "2026-09-21T16:31:52.056347+00:00"
     },
     "eb7b3aad-af96-4fdd-9587-60ac265fdf87": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:52.058925+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28362,7 +28362,7 @@
       "stopped_at": "2026-09-21T16:31:53.756595+00:00"
     },
     "c347067f-00e0-4754-945c-e9990e5066fc": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:53.759145+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28385,7 +28385,7 @@
       "stopped_at": "2026-09-21T16:31:55.752051+00:00"
     },
     "aa97f46a-43e8-4558-a27b-7708858140fd": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:55.754613+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28408,7 +28408,7 @@
       "stopped_at": "2026-09-21T16:31:57.492654+00:00"
     },
     "91c651c7-1bd8-4a35-8c1d-2016c811dd76": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:57.495192+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28431,7 +28431,7 @@
       "stopped_at": "2026-09-21T16:31:59.171317+00:00"
     },
     "27ce2a74-38bb-492c-942e-c7777d5b0c11": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:31:59.173868+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28454,7 +28454,7 @@
       "stopped_at": "2026-09-21T16:32:01.004278+00:00"
     },
     "5115bdcb-8635-4e46-b69a-fd5cd83fac59": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:01.006902+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28477,7 +28477,7 @@
       "stopped_at": "2026-09-21T16:32:03.099267+00:00"
     },
     "82ce6139-d692-49ed-918b-c4b937d0ce3f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:03.102089+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28500,7 +28500,7 @@
       "stopped_at": "2026-09-21T16:32:04.787079+00:00"
     },
     "bde939a4-e498-4e34-b4ca-892cec314fac": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:04.789708+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28523,7 +28523,7 @@
       "stopped_at": "2026-09-21T16:32:06.546649+00:00"
     },
     "bc1d575d-5021-4432-8c35-3c19974113fb": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:06.549322+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28546,7 +28546,7 @@
       "stopped_at": "2026-09-21T16:32:08.448862+00:00"
     },
     "610efac7-3e5c-4b55-9317-547b6362231d": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:08.451499+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28569,7 +28569,7 @@
       "stopped_at": "2026-09-21T16:32:10.344365+00:00"
     },
     "a2cc4e23-ac33-4e66-b05f-d051e6c61832": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:10.347139+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28592,7 +28592,7 @@
       "stopped_at": "2026-09-21T16:32:12.295434+00:00"
     },
     "f21001fa-fb0e-49b8-9d96-6a10093d6e5f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:12.298254+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28615,7 +28615,7 @@
       "stopped_at": "2026-09-21T16:32:13.956139+00:00"
     },
     "5d94827d-9c1c-421a-8876-e4485de49407": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:13.958909+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28638,7 +28638,7 @@
       "stopped_at": "2026-09-21T16:32:15.761046+00:00"
     },
     "8cbe25fe-7f6f-4475-addb-ceff3fe797d0": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:15.763825+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28661,7 +28661,7 @@
       "stopped_at": "2026-09-21T16:32:17.800382+00:00"
     },
     "74fc5d6b-36e3-4635-a646-0c02a18daec5": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:17.803182+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28684,7 +28684,7 @@
       "stopped_at": "2026-09-21T16:32:19.446657+00:00"
     },
     "13d63b73-5f80-4e3b-9b0d-158b8535ba4e": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_baseline-LcigTt2oBB",
       "created_at": "2026-09-21T16:32:19.449516+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28707,7 +28707,7 @@
       "stopped_at": "2026-09-21T16:33:11.830902+00:00"
     },
     "5eec1925-ffb2-47ea-baf9-93822c1cbdbe": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.833824+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28730,7 +28730,7 @@
       "stopped_at": "2026-09-21T16:33:20.114381+00:00"
     },
     "c5398d3c-9a7d-488f-b714-a37365a39284": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.836319+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28753,7 +28753,7 @@
       "stopped_at": "2026-09-21T16:33:20.061067+00:00"
     },
     "c21c8362-e092-4f67-afac-30e7dfe74410": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.838779+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28776,7 +28776,7 @@
       "stopped_at": "2026-09-21T16:33:20.076682+00:00"
     },
     "69c68b5f-9c29-40a7-af29-73089e0d8213": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.841264+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28799,7 +28799,7 @@
       "stopped_at": "2026-09-21T16:33:20.100855+00:00"
     },
     "314c04da-31ce-4487-b403-36d6c4db5dd8": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.843723+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28822,7 +28822,7 @@
       "stopped_at": "2026-09-21T16:33:20.095935+00:00"
     },
     "80a37db0-3065-47d4-9f3a-660e8c282db5": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.846267+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28845,7 +28845,7 @@
       "stopped_at": "2026-09-21T16:33:20.065329+00:00"
     },
     "6e073f35-eba9-471b-80fc-03277ee3c688": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.848748+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28868,7 +28868,7 @@
       "stopped_at": "2026-09-21T16:33:20.108837+00:00"
     },
     "304031bf-0232-4ec9-a3c4-33ba1f389471": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.851238+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28891,7 +28891,7 @@
       "stopped_at": "2026-09-21T16:33:20.055611+00:00"
     },
     "a9ae8591-0cfe-4f4c-af3f-dff3a93756e0": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.853711+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28914,7 +28914,7 @@
       "stopped_at": "2026-09-21T16:33:20.083751+00:00"
     },
     "baf78cca-52a6-4a8d-8517-be56e324f36b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.856212+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28937,7 +28937,7 @@
       "stopped_at": "2026-09-21T16:33:20.100836+00:00"
     },
     "55de88d2-b258-4a74-b926-0bbffd9e785b": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.858686+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28960,7 +28960,7 @@
       "stopped_at": "2026-09-21T16:33:20.227684+00:00"
     },
     "0ae77f5a-814c-454b-a9b8-4b5b90929b74": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.861173+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -28983,7 +28983,7 @@
       "stopped_at": "2026-09-21T16:33:20.237479+00:00"
     },
     "744a9840-32d9-4064-8067-1d01cde9df3f": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.863702+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29006,7 +29006,7 @@
       "stopped_at": "2026-09-21T16:33:20.271488+00:00"
     },
     "ed6bbdd4-6dac-4c20-8008-4d66189efb5e": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.866223+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29029,7 +29029,7 @@
       "stopped_at": "2026-09-21T16:33:20.266978+00:00"
     },
     "045638b0-2b35-4dcc-b092-af73a0eb4c44": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.868696+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29052,7 +29052,7 @@
       "stopped_at": "2026-09-21T16:33:20.260472+00:00"
     },
     "c3eb8d8e-a76b-4a6f-a0d1-c8f8d32c6279": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.871215+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29075,7 +29075,7 @@
       "stopped_at": "2026-09-21T16:33:20.242261+00:00"
     },
     "0205b93b-e4bf-4133-ac6a-9679a01f6ab6": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.873760+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29098,7 +29098,7 @@
       "stopped_at": "2026-09-21T16:33:20.290462+00:00"
     },
     "10f35b2d-e3bb-46dd-9f6f-26e4d490231d": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.876315+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29121,7 +29121,7 @@
       "stopped_at": "2026-09-21T16:33:20.276419+00:00"
     },
     "79da4e5c-553a-4abc-980c-8e5215ff3786": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.878840+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29144,7 +29144,7 @@
       "stopped_at": "2026-09-21T16:33:20.285463+00:00"
     },
     "eb50e6c5-2978-44b4-86f3-e1aa7445417c": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.881374+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29167,7 +29167,7 @@
       "stopped_at": "2026-09-21T16:33:20.354182+00:00"
     },
     "5f1a4019-0d54-41f1-8e0d-1a68dc6f2bac": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.883902+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29190,7 +29190,7 @@
       "stopped_at": "2026-09-21T16:33:20.421375+00:00"
     },
     "e3ca2f7e-5517-4015-bb22-b9c800a841f6": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.886609+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29213,7 +29213,7 @@
       "stopped_at": "2026-09-21T16:33:20.671692+00:00"
     },
     "9924282d-547a-481c-a17f-e4311b9d45c8": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.889165+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29236,7 +29236,7 @@
       "stopped_at": "2026-09-21T16:33:20.397425+00:00"
     },
     "90f31833-51cd-488c-9814-e2dfaa1ee791": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.891737+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29259,7 +29259,7 @@
       "stopped_at": "2026-09-21T16:33:20.652837+00:00"
     },
     "fea17f00-2e9d-4903-af80-234a5a4a7d34": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.894285+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29282,7 +29282,7 @@
       "stopped_at": "2026-09-21T16:33:20.443758+00:00"
     },
     "d217c7f5-a77f-440d-b65f-cf5eaaec4f28": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.896888+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29305,7 +29305,7 @@
       "stopped_at": "2026-09-21T16:33:20.453382+00:00"
     },
     "01e76ca1-7424-4533-802b-e30930f0f0f1": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.899456+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29328,7 +29328,7 @@
       "stopped_at": "2026-09-21T16:33:20.487974+00:00"
     },
     "d254fc1d-08e4-4941-9d69-aca8710fc690": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.902034+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29351,7 +29351,7 @@
       "stopped_at": "2026-09-21T16:33:20.458064+00:00"
     },
     "41a3b683-dc44-48c2-86de-ebf95ad66d3a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.904607+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29374,7 +29374,7 @@
       "stopped_at": "2026-09-21T16:33:20.448489+00:00"
     },
     "7f87cf63-a0da-4766-b47e-2e79f57732c5": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.907252+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29397,7 +29397,7 @@
       "stopped_at": "2026-09-21T16:33:20.525814+00:00"
     },
     "946d7d2f-bd52-4f99-882f-51a435066619": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.909841+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29420,7 +29420,7 @@
       "stopped_at": "2026-09-21T16:33:20.575862+00:00"
     },
     "77ebc358-8492-4ad8-bb7e-c799919176c2": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.912444+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29443,7 +29443,7 @@
       "stopped_at": "2026-09-21T16:33:20.612363+00:00"
     },
     "9f0a3a48-80af-44b7-8892-dc0f0f411389": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.915068+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29466,7 +29466,7 @@
       "stopped_at": "2026-09-21T16:33:20.600344+00:00"
     },
     "8840bf9c-a58e-4741-a94b-6b43d3a41b3a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.917696+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29489,7 +29489,7 @@
       "stopped_at": "2026-09-21T16:33:20.617213+00:00"
     },
     "78717f9b-5e3e-4c37-9908-cb9a55016ed4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.920298+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29512,7 +29512,7 @@
       "stopped_at": "2026-09-21T16:33:20.630507+00:00"
     },
     "4297010c-48f6-4085-a101-96f7f8d70807": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.922899+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29535,7 +29535,7 @@
       "stopped_at": "2026-09-21T16:33:20.625393+00:00"
     },
     "756c26e7-d65b-40e2-91c3-659e36179830": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.925500+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29558,7 +29558,7 @@
       "stopped_at": "2026-09-21T16:33:20.647829+00:00"
     },
     "b15d7861-c300-4a63-bd20-f24a5cddd907": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.928111+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29581,7 +29581,7 @@
       "stopped_at": "2026-09-21T16:33:20.684973+00:00"
     },
     "22ba61af-cfc8-404c-8a94-fea1a352c51c": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.930777+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29604,7 +29604,7 @@
       "stopped_at": "2026-09-21T16:33:20.731441+00:00"
     },
     "2c8cb9e7-c24f-4214-b4f5-1e32a116b4ce": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.933418+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29627,7 +29627,7 @@
       "stopped_at": "2026-09-21T16:33:20.743858+00:00"
     },
     "045ed84b-963c-49c6-a608-1dff5fb15bdf": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.936081+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29650,7 +29650,7 @@
       "stopped_at": "2026-09-21T16:33:20.768309+00:00"
     },
     "6e20d9e6-233c-40fe-b538-85bf7a88aa9a": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.938732+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29673,7 +29673,7 @@
       "stopped_at": "2026-09-21T16:33:20.803527+00:00"
     },
     "06f0b259-69b7-4a7c-8395-142082be61f4": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.941366+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29696,7 +29696,7 @@
       "stopped_at": "2026-09-21T16:33:20.839781+00:00"
     },
     "bebe0c69-709d-4c07-8265-c152963c7692": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.944018+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29719,7 +29719,7 @@
       "stopped_at": "2026-09-21T16:33:20.807788+00:00"
     },
     "ac463662-7ab5-423e-ad0b-fb83cb627747": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.946708+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29742,7 +29742,7 @@
       "stopped_at": "2026-09-21T16:33:20.811339+00:00"
     },
     "b2a7083f-95a4-4aa1-b5a9-455dab4bda59": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.949332+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29765,7 +29765,7 @@
       "stopped_at": "2026-09-21T16:33:20.835586+00:00"
     },
     "c60d5187-f6f7-4207-b003-a50b9eca1237": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.952127+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29788,7 +29788,7 @@
       "stopped_at": "2026-09-21T16:33:20.855890+00:00"
     },
     "d26045c2-c967-4f36-a3b1-07122810239c": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.954791+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29811,7 +29811,7 @@
       "stopped_at": "2026-09-21T16:33:20.843445+00:00"
     },
     "35b9e183-44d2-4589-8a5a-98174c1489d9": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.957503+00:00",
       "stop_confirmed": true,
       "stop_response": {
@@ -29834,7 +29834,7 @@
       "stopped_at": "2026-09-21T16:33:20.905614+00:00"
     },
     "51fda3a1-4e75-420d-b306-596d3a8d7993": {
-      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
+      "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_01e89f4038_scale-1q07nG7z5e",
       "created_at": "2026-09-21T16:33:11.960188+00:00",
       "stop_confirmed": true,
       "stop_response": {

@@ -1,6 +1,6 @@
 # 宁夏 EC2 同区域 Runtime / Code Interpreter 复测
 
-日期：2026-09-22；profile：`agentcore_cn`；账号：`447150580482`；
+日期：2026-09-22；profile：`agentcore_cn`；账号：`<ACCOUNT_ID>`；
 区域：`cn-northwest-1`。
 
 ## 目标与范围

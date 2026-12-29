@@ -3,7 +3,7 @@
     "set -eu",
     "mkdir -p /opt/ci_timeout_7e9b807a6e/command-retry",
     "cd /opt/ci_timeout_7e9b807a6e/command-retry",
-    "aws s3 cp s3://ci-timeout-7e9b807a6e-447150580482/input/command-retry.tar.gz input.tar.gz --region cn-northwest-1",
+    "aws s3 cp s3://ci-timeout-7e9b807a6e-123456789012/input/command-retry.tar.gz input.tar.gz --region cn-northwest-1",
     "tar -xzf input.tar.gz",
     "export AWS_REGION=cn-northwest-1 AWS_DEFAULT_REGION=cn-northwest-1",
     "/opt/cn-agentcore-benchmark/venv/bin/python -u verify_timeout.py --command-only > run.log 2>&1"
@@ -20,7 +20,7 @@
           "set -eu",
           "mkdir -p /opt/ci_timeout_7e9b807a6e/command-retry",
           "cd /opt/ci_timeout_7e9b807a6e/command-retry",
-          "aws s3 cp s3://ci-timeout-7e9b807a6e-447150580482/input/command-retry.tar.gz input.tar.gz --region cn-northwest-1",
+          "aws s3 cp s3://ci-timeout-7e9b807a6e-123456789012/input/command-retry.tar.gz input.tar.gz --region cn-northwest-1",
           "tar -xzf input.tar.gz",
           "export AWS_REGION=cn-northwest-1 AWS_DEFAULT_REGION=cn-northwest-1",
           "/opt/cn-agentcore-benchmark/venv/bin/python -u verify_timeout.py --command-only > run.log 2>&1"

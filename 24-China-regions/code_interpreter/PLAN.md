@@ -1,7 +1,7 @@
 # AgentCore Code Interpreter 中国区验证计划
 
 日期：2026-09-21  
-目标账号：`447150580482`  
+目标账号：`<ACCOUNT_ID>`  
 AWS profile：`agentcore_cn`  
 区域：`cn-northwest-1`  
 工作目录：`24-China-regions/code_interpreter/`

@@ -1,6 +1,6 @@
 # 宁夏 EC2 同区域性能复测
 
-在账号 `447150580482` 的 `cn-northwest-1` 创建小型 CPU EC2，
+在账号 `<ACCOUNT_ID>` 的 `cn-northwest-1` 创建小型 CPU EC2，
 直接从实例测量 AgentCore Runtime 与 Code Interpreter。
 见 [计划](PLAN.md) 和 [测试报告](REPORT.md)。
 

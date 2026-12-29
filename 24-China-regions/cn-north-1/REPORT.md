@@ -1,6 +1,6 @@
 # 北京区 AgentCore 验证报告
 
-日期：2026-09-22；账号 `447150580482`；区域 **cn-north-1**。
+日期：2026-09-22；账号 `<ACCOUNT_ID>`；区域 **cn-north-1**。
 实际容器检查和全部服务验证均在北京 EC2 `i-0ab621bda76e7f0af` 上运行；
 当前工作站只管理资源、传输既有基础镜像与测试代码、下载和分析结果。
 
@@ -174,7 +174,7 @@ EC2 按已确认偏好停止并保留，保留其 EBS、SSM 角色/profile 和�
       "request_id": "5db5142a-1de8-4190-ad8e-7cc8a0b3a8db"
     },
     {
-      "resource": "cn-ec2-bench-0eec9b6240-447150580482",
+      "resource": "cn-ec2-bench-0eec9b6240-123456789012",
       "deleted": true,
       "request_id": "3WH767EGJD7DP1XQ"
     },

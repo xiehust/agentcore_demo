@@ -3,7 +3,7 @@
   "operation": "create_code_interpreter",
   "request": {
     "name": "cn_ci_efs_53c6d40f78",
-    "executionRoleArn": "arn:aws-cn:iam::447150580482:role/cn_ci_efs_53c6d40f78",
+    "executionRoleArn": "arn:aws-cn:iam::123456789012:role/cn_ci_efs_53c6d40f78",
     "networkConfiguration": {
       "networkMode": "VPC",
       "vpcConfig": {
@@ -18,8 +18,8 @@
     "filesystemConfigurations": [
       {
         "efsConfiguration": {
-          "accessPointArn": "arn:aws-cn:elasticfilesystem:cn-north-1:447150580482:access-point/fsap-0746b08f9ed31a81c",
-          "fileSystemArn": "arn:aws-cn:elasticfilesystem:cn-north-1:447150580482:file-system/fs-0fdffaca3f1fa9fa8",
+          "accessPointArn": "arn:aws-cn:elasticfilesystem:cn-north-1:123456789012:access-point/fsap-0746b08f9ed31a81c",
+          "fileSystemArn": "arn:aws-cn:elasticfilesystem:cn-north-1:123456789012:file-system/fs-0fdffaca3f1fa9fa8",
           "mountPath": "/mnt/efs"
         }
       }
@@ -44,7 +44,7 @@
       "RetryAttempts": 0
     },
     "codeInterpreterId": "cn_ci_efs_53c6d40f78-eXhLPXpSHB",
-    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:447150580482:code-interpreter-custom/cn_ci_efs_53c6d40f78-eXhLPXpSHB",
+    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-north-1:123456789012:code-interpreter-custom/cn_ci_efs_53c6d40f78-eXhLPXpSHB",
     "createdAt": "2026-09-22 05:14:12.481513+00:00",
     "status": "CREATING"
   },

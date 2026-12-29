@@ -20,8 +20,8 @@
   ],
   "identity": {
     "UserId": "AIDAWQHCAMMBLM24L4TGP",
-    "Account": "447150580482",
-    "Arn": "arn:aws-cn:iam::447150580482:user/agentcore-test-user",
+    "Account": "123456789012",
+    "Arn": "arn:aws-cn:iam::123456789012:user/agentcore-test-user",
     "ResponseMetadata": {
       "RequestId": "e0076f04-06ad-407a-b1a4-726d5e40336f",
       "HTTPStatusCode": 200,
@@ -38,7 +38,7 @@
   "subnet": {
     "AvailabilityZoneId": "cnnw1-az1",
     "MapCustomerOwnedIpOnLaunch": false,
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "AssignIpv6AddressOnCreation": false,
     "Ipv6CidrBlockAssociationSet": [],
     "Tags": [
@@ -51,7 +51,7 @@
         "Value": "agentcore-vpc-spike"
       }
     ],
-    "SubnetArn": "arn:aws-cn:ec2:cn-northwest-1:447150580482:subnet/subnet-01c597ab731966fe0",
+    "SubnetArn": "arn:aws-cn:ec2:cn-northwest-1:123456789012:subnet/subnet-01c597ab731966fe0",
     "EnableDns64": false,
     "Ipv6Native": false,
     "PrivateDnsNameOptionsOnLaunch": {
@@ -89,10 +89,10 @@
       },
       "RetryAttempts": 0
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "CreationToken": "cn_ci_efs_120715bd7f",
     "FileSystemId": "fs-0951a92f04a3e9c3a",
-    "FileSystemArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:447150580482:file-system/fs-0951a92f04a3e9c3a",
+    "FileSystemArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:123456789012:file-system/fs-0951a92f04a3e9c3a",
     "CreationTime": "2026-09-22 02:05:42+00:00",
     "LifeCycleState": "creating",
     "Name": "cn_ci_efs_120715bd7f",
@@ -105,7 +105,7 @@
     },
     "PerformanceMode": "generalPurpose",
     "Encrypted": true,
-    "KmsKeyId": "arn:aws-cn:kms:cn-northwest-1:447150580482:key/4271cd22-848c-4f4f-832a-2a30f2cde954",
+    "KmsKeyId": "arn:aws-cn:kms:cn-northwest-1:123456789012:key/4271cd22-848c-4f4f-832a-2a30f2cde954",
     "ThroughputMode": "bursting",
     "Tags": [
       {
@@ -139,7 +139,7 @@
       }
     ],
     "AccessPointId": "fsap-0abf9e902a5423200",
-    "AccessPointArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:447150580482:access-point/fsap-0abf9e902a5423200",
+    "AccessPointArn": "arn:aws-cn:elasticfilesystem:cn-northwest-1:123456789012:access-point/fsap-0abf9e902a5423200",
     "FileSystemId": "fs-0951a92f04a3e9c3a",
     "PosixUser": {
       "Uid": 1000,
@@ -153,7 +153,7 @@
         "Permissions": "0770"
       }
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "LifeCycleState": "creating"
   },
   "mount_target": {
@@ -169,7 +169,7 @@
       },
       "RetryAttempts": 0
     },
-    "OwnerId": "447150580482",
+    "OwnerId": "123456789012",
     "MountTargetId": "fsmt-06b0208466374b1c0",
     "FileSystemId": "fs-0951a92f04a3e9c3a",
     "SubnetId": "subnet-01c597ab731966fe0",
@@ -184,7 +184,7 @@
     "Path": "/",
     "RoleName": "cn_ci_efs_120715bd7f",
     "RoleId": "AROAWQHCAMMBEYOFHLQDZ",
-    "Arn": "arn:aws-cn:iam::447150580482:role/cn_ci_efs_120715bd7f",
+    "Arn": "arn:aws-cn:iam::123456789012:role/cn_ci_efs_120715bd7f",
     "CreateDate": "2026-09-22 02:07:14+00:00",
     "AssumeRolePolicyDocument": {
       "Version": "2012-10-17",
@@ -197,10 +197,10 @@
           "Action": "sts:AssumeRole",
           "Condition": {
             "StringEquals": {
-              "aws:SourceAccount": "447150580482"
+              "aws:SourceAccount": "123456789012"
             },
             "ArnLike": {
-              "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:*"
+              "aws:SourceArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:*"
             }
           }
         }
@@ -229,7 +229,7 @@
       "RetryAttempts": 0
     },
     "codeInterpreterId": "cn_ci_efs_120715bd7f-FoxnNjfYyO",
-    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:code-interpreter-custom/cn_ci_efs_120715bd7f-FoxnNjfYyO",
+    "codeInterpreterArn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:code-interpreter-custom/cn_ci_efs_120715bd7f-FoxnNjfYyO",
     "createdAt": "2026-09-22 02:07:25.793135+00:00",
     "status": "CREATING"
   },

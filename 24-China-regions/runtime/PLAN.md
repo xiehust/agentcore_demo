@@ -1,6 +1,6 @@
 # AgentCore Runtime 中国区验证计划
 
-日期：2026-09-21；账号：`447150580482`；profile：`agentcore_cn`；
+日期：2026-09-21；账号：`<ACCOUNT_ID>`；profile：`agentcore_cn`；
 区域：`cn-northwest-1`。
 
 ## 测试对象与计时口径

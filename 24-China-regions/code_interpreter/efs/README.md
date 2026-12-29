@@ -1,7 +1,7 @@
 # Code Interpreter supports Amazon EFS
 
 **Verified with real file operations in `cn-northwest-1` on 2026-09-22**, using
-profile `agentcore_cn`, account `447150580482`.
+profile `agentcore_cn`, account `<ACCOUNT_ID>`.
 
 A custom VPC Code Interpreter successfully mounted an EFS access point at
 `/mnt/efs`. Files remained available across three separate sessions, including

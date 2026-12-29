@@ -668,7 +668,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", default="agentcore_cn")
     parser.add_argument("--region", default="cn-northwest-1")
-    parser.add_argument("--expected-account", default="447150580482")
+    parser.add_argument("--expected-account", default="123456789012")
     parser.add_argument("--identifier", default="aws.codeinterpreter.v1")
     parser.add_argument("--phase", choices=["all", "functional", "dependencies", "timeout", "concurrency", "cleanup"],
                         default="all")

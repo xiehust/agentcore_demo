@@ -1,6 +1,6 @@
 # 北京区 Runtime / Code Interpreter 验证计划
 
-日期：2026-09-22；profile：`agentcore_cn`；账号：`447150580482`；
+日期：2026-09-22；profile：`agentcore_cn`；账号：`<ACCOUNT_ID>`；
 目标区域：`cn-north-1`。所有被测服务调用和延迟计时均在新建的北京区 EC2 上执行。
 当前工作站只编写/传输代码并管理 AWS 资源，不运行性能或功能测试。
 

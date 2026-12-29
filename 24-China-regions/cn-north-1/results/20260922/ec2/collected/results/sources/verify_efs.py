@@ -39,7 +39,7 @@ class Lab:
         self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {
             "name": "cn_ci_efs_" + uuid.uuid4().hex[:10], "created_at": now(), "sessions": []}
         identity = self.client("sts").get_caller_identity()
-        assert identity["Account"] == "447150580482"
+        assert identity["Account"] == "123456789012"
         self.state["identity"] = identity
         self.persist()
 
@@ -147,9 +147,9 @@ class Lab:
                 AssumeRolePolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": [{
                     "Effect": "Allow", "Principal": {"Service": "bedrock-agentcore.amazonaws.com"},
                     "Action": "sts:AssumeRole",
-                    "Condition": {"StringEquals": {"aws:SourceAccount": "447150580482"},
+                    "Condition": {"StringEquals": {"aws:SourceAccount": "123456789012"},
                                   "ArnLike": {"aws:SourceArn":
-                                      f"arn:aws-cn:bedrock-agentcore:{self.region}:447150580482:*"}}}]}),
+                                      f"arn:aws-cn:bedrock-agentcore:{self.region}:123456789012:*"}}}]}),
                 Tags=[{"Key": "Experiment", "Value": name}])["response"]
             self.state["role"] = response["Role"]
             self.persist()

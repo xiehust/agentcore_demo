@@ -1,7 +1,7 @@
 {
   "plan": {
     "region": "cn-northwest-1",
-    "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
+    "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
     "concurrency": 1,
     "process_count": 1,
     "hold_seconds": 0,
@@ -41,7 +41,7 @@
       "events": [
         {
           "phase": "cold",
-          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
+          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
           "session_id": "3020dd4f-ce07-4a6f-bcfd-7661a8454cdd",
           "nonce": "53b32752c8344b23a5ddf24a81b7c4ea",
           "pid": 29019,
@@ -89,7 +89,7 @@
         },
         {
           "phase": "warm",
-          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
+          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
           "session_id": "3020dd4f-ce07-4a6f-bcfd-7661a8454cdd",
           "nonce": "53b32752c8344b23a5ddf24a81b7c4ea",
           "pid": 29019,
@@ -137,7 +137,7 @@
         },
         {
           "phase": "stop",
-          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:447150580482:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
+          "runtime_arn": "arn:aws-cn:bedrock-agentcore:cn-northwest-1:123456789012:runtime/cn_runtime24_f6e47a809e_c1_r2-hYJGrtDHUr",
           "session_id": "3020dd4f-ce07-4a6f-bcfd-7661a8454cdd",
           "nonce": "53b32752c8344b23a5ddf24a81b7c4ea",
           "pid": 29019,
