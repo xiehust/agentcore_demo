@@ -35,11 +35,11 @@ class AwsError(Exception):
 
 
 class ParallelSuite(unittest.TestSuite):
-    """Runs its tests in four threads; each one mostly waits for its own script."""
+    """Runs its tests in eight threads; each one mostly waits for its own script."""
 
     def run(self, result, debug=False):
         tests = list(self)
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(8) as pool:
             list(pool.map(lambda t: t.run(result), tests))
         return result
 

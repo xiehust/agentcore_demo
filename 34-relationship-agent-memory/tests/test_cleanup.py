@@ -1,8 +1,15 @@
-"""cleanup.sh against a simulated AWS account; no AWS calls are made.
+r"""cleanup.sh against a simulated AWS account; no AWS calls are made.
 
     python3 -m unittest discover -s tests -v
 
 CLEANUP_SH=<file> runs the same scenarios against another version of the script.
+
+The scripts must also work with bash 3.2, which macOS ships. To test that, in
+this demo's directory (the image provides bash 3.2 as `bash`):
+
+    printf 'FROM bash:3.2\nRUN apk add --no-cache python3 py3-jmespath jq\n' | docker build -t cleanup-bash32 -
+    docker run --rm -v "$PWD:/repo:ro" -w /repo cleanup-bash32 \
+      python3 -m unittest discover -s tests
 """
 
 import os

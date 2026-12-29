@@ -234,7 +234,7 @@ DELETE_BUCKET=1 DELETE_ECR_IMAGES=1 bash infra/destroy.sh    # 连桶（含所�
 ```
 
 `REGION`、`PREFIX` 和其他名称要和部署时一致；和 `pool.json` 或当前账号对不上时脚本不会开始删。需要
-bash 4.4 以上和 `jq`。不需要再设置 `RUNTIME_SUBNET_IDS`：安全组按完整名称和标签查找，不限 VPC，
+`jq`，macOS 自带的 bash 3.2 也能运行。不需要再设置 `RUNTIME_SUBNET_IDS`：安全组按完整名称和标签查找，不限 VPC，
 复用的外部子网不会被删。
 
 - 只按完整名称或部署时打的标签查找，删前核对标签、角色或描述，对不上的不动；查询失败记为"无法确认"，不会
@@ -249,6 +249,7 @@ bash 4.4 以上和 `jq`。不需要再设置 `RUNTIME_SUBNET_IDS`：安全组按
 
 2026-12-29 修过这个脚本：旧版对开了版本控制的桶删不掉却显示已删除，不删 Lambda 和 Runtime 的日志组，
 有残留时退出码仍是 0。**修改后的脚本只用模拟的 `aws` 命令测试过，没有在真实部署上完整跑过**。
+模拟测试在 bash 3.2 和 5.2 上都通过（3.2 用 Linux 容器跑，没有在 Mac 上实测）。
 
 ## 4. 测试
 

@@ -23,7 +23,6 @@
 # versions are deleted (default 10000).
 set -uo pipefail
 stop() { echo "ERROR: $*" >&2; exit 2; }
-((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 404)) || stop "bash 4.4 or later is required"
 command -v jq >/dev/null || stop "missing required tool: jq"
 # shellcheck source-path=SCRIPTDIR source=env.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/env.sh"
@@ -34,10 +33,10 @@ export AWS_DEFAULT_REGION="${REGION}" AWS_REGION="${REGION}"
 me="$(aws sts get-caller-identity --query Account --output text)" || stop "cannot verify the AWS credentials"
 [[ "${me}" == "${ACCOUNT_ID}" ]] || stop "the credentials are for a different account than ACCOUNT_ID"
 RUNTIME_ID_FILE="${POOL_CONFIG}.runtime-id"   # keeps the ID for a re-run when there is no pool.json
-RUNTIME_IDS=()
+RUNTIME_IDS=""
 remember_runtime() {
   [[ "$1" =~ ^"${RUNTIME_NAME}"-[A-Za-z0-9]+$ ]] || return 1
-  [[ " ${RUNTIME_IDS[*]} " == *" $1 "* ]] || RUNTIME_IDS+=("$1")
+  [[ " ${RUNTIME_IDS} " == *" $1 "* ]] || RUNTIME_IDS="${RUNTIME_IDS} $1"
 }
 if [[ -f "${POOL_CONFIG}" ]]; then
   while IFS='=' read -r key want; do
@@ -63,8 +62,14 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
 exec 3>&1
 DENIED='\((AccessDenied|AccessDeniedException|UnauthorizedOperation|AuthorizationError|ExpiredToken|ExpiredTokenException|RequestExpired|InvalidClientTokenId|UnrecognizedClientException)\)|Unable to locate credentials'
-declare -A GONE NOTE   # item -> confirmed gone / why it is still there
-ITEMS=()               # everything to check again at the end
+# macOS ships bash 3.2, which has no associative arrays: keep one variable per item.
+put() { printf -v "$1_${2//[^A-Za-z0-9]/_}" '%s' "$3"; }
+get() { local name="$1_${2//[^A-Za-z0-9]/_}"; printf '%s' "${!name:-}"; }
+note() { put NOTE "$1" "$2"; }                # why an item is still there
+is_gone() { local name="GONE_${1//[^A-Za-z0-9]/_}"; [ -n "${!name:-}" ]; }   # confirmed gone
+ITEMS=""                                      # everything to check again at the end
+track() { case " $ITEMS " in *" $1 "*) ;; *) ITEMS="$ITEMS $1" ;; esac; }
+TAB=$'\t'
 FOUND=() ERR=""        # results of the last look: IDs, error text
 FS_ID="" SG_IDS=""
 
@@ -85,8 +90,8 @@ look() {
   done
   while IFS= read -r line; do
     [[ -n "${line}" && "${line}" != None ]] || continue
-    FOUND+=("${line%%$'\t'*}")
-    [[ "${line##*$'\t'}" == "${owner}" ]] || foreign=1
+    FOUND+=("${line%%"$TAB"*}")
+    [[ "${line##*"$TAB"}" == "${owner}" ]] || foreign=1
   done <<<"${out}"
   if ((${#FOUND[@]} == 0)); then
     [[ "${codes}" == *EMPTY* ]] && return 1
@@ -258,36 +263,36 @@ drop() {  # $1 item that probe just found; its IDs are in FOUND
 # refused delete is retried until the limit, except when permission is missing.
 destroy() {
   local item="$1" limit="${2:-${WAIT}}" waited=0 asked="" out
-  ITEMS+=("${item}")
+  track "${item}"
   while :; do
     probe "${item}"
     case $? in
       0) if [[ -z "${asked}" ]]; then
            if out="$(drop "${item}" 2>&1 >/dev/null)"; then
-             asked=1; NOTE[${item}]="still there after waiting ${limit}s"
+             asked=1; note "${item}" "still there after waiting ${limit}s"
              continue
            fi
-           NOTE[${item}]="delete failed: $(tr -s '\n\t ' ' ' <<<"${out}")"
+           note "${item}" "delete failed: $(tr -s '\n\t ' ' ' <<<"${out}")"
            [[ "${out}" =~ ${DENIED} ]] && break
          fi ;;
-      1) GONE[${item}]=1; NOTE[${item}]=""
+      1) put GONE "${item}" 1; note "${item}" ""
          echo "   ${item}: $([[ -n "${asked}" ]] && echo gone || echo "already gone")"; return 0 ;;
-      2) NOTE[${item}]="query failed: ${ERR}"; [[ "${ERR}" =~ ${DENIED} ]] && break ;;
-      3) NOTE[${item}]="its tag, role or description does not match this demo, not touched"; break ;;
+      2) note "${item}" "query failed: ${ERR}"; [[ "${ERR}" =~ ${DENIED} ]] && break ;;
+      3) note "${item}" "its tag, role or description does not match this demo, not touched"; break ;;
     esac
     ((waited < limit)) || break
     sleep "${POLL}"; ((waited += POLL))
   done
-  echo "   ${item}: NOT deleted, ${NOTE[${item}]}" >&2
+  echo "   ${item}: NOT deleted, $(get NOTE "${item}")" >&2
   return 1
 }
 # after "ITEM ..." ITEM [LIMIT]: destroy the last one only once the others are gone.
 after() {
   local dep
   for dep in $1; do
-    [[ -n "${GONE[${dep}]:-}" ]] && continue
-    ITEMS+=("$2"); NOTE[$2]="kept because ${dep} is not confirmed gone"
-    echo "   $2: ${NOTE[$2]}" >&2
+    is_gone "${dep}" && continue
+    track "$2"; note "$2" "kept because ${dep} is not confirmed gone"
+    echo "   $2: $(get NOTE "$2")" >&2
     return 1
   done
   shift; destroy "$@"
@@ -309,7 +314,7 @@ after load-balancer target-group
 log "AgentCore Runtime"
 if probe runtime; then
   remember_runtime "${FOUND[0]}"
-  printf '%s\n' "${RUNTIME_IDS[@]}" >"${RUNTIME_ID_FILE}"   # its log group is named after the ID
+  for id in ${RUNTIME_IDS}; do echo "${id}"; done >"${RUNTIME_ID_FILE}"   # its log group is named after the ID
 fi
 destroy runtime
 
@@ -359,7 +364,7 @@ after lambda-function role-lambda
 log "CloudWatch log groups"
 after ecs-service logs-router
 after lambda-function logs-lambda
-for id in "${RUNTIME_IDS[@]}"; do after runtime "logs-runtime:${id}"; done
+for id in ${RUNTIME_IDS}; do after runtime "logs-runtime:${id}"; done
 
 if [[ "${DELETE_ECR_IMAGES:-0}" == "1" ]]; then
   log "ECR images"
@@ -372,10 +377,11 @@ fi
 log "final check"
 left=0
 report() { echo "   $*" >&2; left=$((left + 1)); }
-for item in "${ITEMS[@]}"; do
+for item in ${ITEMS}; do
   probe "${item}"
   case $? in
-    0) report "LEFT     ${item} (${FOUND[*]}): ${NOTE[${item}]:-it came back after it was deleted}" ;;
+    0) why="$(get NOTE "${item}")"
+       report "LEFT     ${item} (${FOUND[*]}): ${why:-it came back after it was deleted}" ;;
     2) report "UNKNOWN  ${item}: query failed: ${ERR}" ;;
     3) report "LEFT     ${item} (${FOUND[*]}): its tag, role or description does not match this demo, not touched" ;;
   esac
@@ -385,7 +391,7 @@ base="/aws/bedrock-agentcore/runtimes/${RUNTIME_NAME}-"
 if names="$(aws logs describe-log-groups --log-group-name-prefix "${base}" --query 'logGroups[].[logGroupName]' --output text 2>"${TMP}/err")"; then
   while IFS= read -r name; do
     [[ -n "${name}" && "${name}" != None ]] || continue
-    for id in "${RUNTIME_IDS[@]}"; do [[ "${name}" == "/aws/bedrock-agentcore/runtimes/${id}-DEFAULT" ]] && continue 2; done
+    for id in ${RUNTIME_IDS}; do [[ "${name}" == "/aws/bedrock-agentcore/runtimes/${id}-DEFAULT" ]] && continue 2; done
     report "LEFT     log group ${name}: from a Runtime ID that is not recorded here; if it is yours, re-run with RUNTIME_ID=<that ID>"
   done <<<"${names}"
 else

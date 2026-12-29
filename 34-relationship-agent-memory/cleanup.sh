@@ -16,7 +16,6 @@
 set -uo pipefail
 export AWS_PAGER=""
 die() { echo "ERROR: $*" >&2; exit 2; }
-((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 404)) || die "bash 4.4 or later is required"
 cd "$(dirname "$0")" || exit 2
 [ -f .state.env ] || die "no .state.env here, so there is no record of what to delete"
 # shellcheck source=/dev/null
@@ -25,7 +24,7 @@ WAIT=${WAIT:-1200} ENI_WAIT=${ENI_WAIT:-1800} POLL=${POLL:-10}
 P=${PREFIX:-relmem-demo}
 for v in VPC_ID IGW_ID PUB_SUBNET PRIV_SUBNET_A PRIV_SUBNET_B EIP_ALLOC NAT_ID PUB_RT PRIV_RT S3_VPCE \
          APP_SG DATA_SG GRAPH_ID AOSS_VPCE AOSS_ID MEMORY_ID USER_POOL_ID RUNTIME_ARN CACHE_NAME; do
-  [ "${!v:-None}" != None ] || printf -v "$v" ''   # a failed create leaves an empty value or "None"
+  [ "${!v:-None}" != None ] || printf -v "$v" '%s' ''   # a failed create leaves an empty value or "None"
 done
 for arn in "$RUNTIME_ARN" "${WRITE_SM:-}" "${WORKER_ROLE_ARN:-}"; do   # a rebuilt state file may lack ACCOUNT
   [ -n "${ACCOUNT:-}" ] || ACCOUNT=$(cut -s -d: -f5 <<<"$arn")
@@ -43,9 +42,15 @@ QUEUE="https://sqs.$REGION.amazonaws.com/$ACCOUNT/$P-episodes"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 DENIED='\((AccessDenied|AccessDeniedException|UnauthorizedOperation|AuthorizationError|ExpiredToken|ExpiredTokenException|RequestExpired|InvalidClientTokenId|UnrecognizedClientException)\)|Unable to locate credentials'
-declare -A GONE NOTE     # item -> confirmed gone / why it is still there
-ITEMS=()                 # everything to check again at the end
 FOUND=() ERR="" TAIL=""  # results of the last look: IDs, error text, end of the ARN
+# macOS ships bash 3.2, which has no associative arrays: keep one variable per item.
+put() { printf -v "$1_${2//[^A-Za-z0-9]/_}" '%s' "$3"; }
+get() { local name="$1_${2//[^A-Za-z0-9]/_}"; printf '%s' "${!name:-}"; }
+note() { put NOTE "$1" "$2"; }                # why an item is still there
+is_gone() { local name="GONE_${1//[^A-Za-z0-9]/_}"; [ -n "${!name:-}" ]; }   # confirmed gone
+ITEMS=""                                      # everything to check again at the end
+track() { case " $ITEMS " in *" $1 "*) ;; *) ITEMS="$ITEMS $1" ;; esac; }
+TAB=$'\t'
 step() { echo "== $*"; }
 
 # look ARN_TAIL OWNER NOT_FOUND_CODES aws-arguments...
@@ -65,8 +70,8 @@ look() {
   done
   while IFS= read -r line; do
     [[ -n $line && $line != None ]] || continue
-    FOUND+=("${line%%$'\t'*}")
-    [[ ${line##*$'\t'} == "$owner" ]] || foreign=1
+    FOUND+=("${line%%"$TAB"*}")
+    [[ ${line##*"$TAB"} == "$owner" ]] || foreign=1
   done <<<"$out"
   if ((${#FOUND[@]} == 0)); then
     [[ $codes == *EMPTY* ]] && return 1
@@ -203,7 +208,7 @@ drop() {  # $1 item that probe just found; its ID is ${FOUND[0]}
     elastic-ip) aws ec2 release-address --allocation-id "$id" ;;
     s3-endpoint)   # answers 200 even when it refuses; the reason is in the body
       out=$(aws ec2 delete-vpc-endpoints --vpc-endpoint-ids "$id" --query 'Unsuccessful[].Error.[Code, Message]' --output text) || return 1
-      [[ -z $out || $out == None ]] || { echo "(${out%%$'\t'*}) ${out#*$'\t'}" >&2; return 1; } ;;
+      [[ -z $out || $out == None ]] || { echo "(${out%%"$TAB"*}) ${out#*"$TAB"}" >&2; return 1; } ;;
     security-group-*) aws ec2 delete-security-group --group-id "$id" ;;
     subnet-*) aws ec2 delete-subnet --subnet-id "$id" ;;
     route-table-*) aws ec2 delete-route-table --route-table-id "$id" ;;
@@ -220,36 +225,36 @@ drop() {  # $1 item that probe just found; its ID is ${FOUND[0]}
 # refused delete is retried until the limit, except when permission is missing.
 destroy() {
   local item=$1 limit=${2:-$WAIT} waited=0 asked="" out
-  ITEMS+=("$item")
+  track "$item"
   while :; do
     probe "$item"
     case $? in
       0) if [ -z "$asked" ]; then
            if out=$(drop "$item" 2>&1 >/dev/null); then
-             asked=1; NOTE[$item]="still there after waiting ${limit}s"
+             asked=1; note "$item" "still there after waiting ${limit}s"
              continue
            fi
-           NOTE[$item]="delete failed: $(tr -s '\n\t ' ' ' <<<"$out")"
+           note "$item" "delete failed: $(tr -s '\n\t ' ' ' <<<"$out")"
            [[ $out =~ $DENIED ]] && break
          fi ;;
-      1) GONE[$item]=1; NOTE[$item]=""; echo "   $item: $([ -n "$asked" ] && echo gone || echo "already gone")"; return 0 ;;
-      2) NOTE[$item]="query failed: $ERR"; [[ $ERR =~ $DENIED ]] && break ;;
-      3) NOTE[$item]="its tag or name does not match this demo, not touched"; break ;;
-      4) GONE[$item]=1; echo "   $item: no ID in .state.env, skipped"; return 0 ;;
+      1) put GONE "$item" 1; note "$item" ""; echo "   $item: $([ -n "$asked" ] && echo gone || echo "already gone")"; return 0 ;;
+      2) note "$item" "query failed: $ERR"; [[ $ERR =~ $DENIED ]] && break ;;
+      3) note "$item" "its tag or name does not match this demo, not touched"; break ;;
+      4) put GONE "$item" 1; echo "   $item: no ID in .state.env, skipped"; return 0 ;;
     esac
     ((waited < limit)) || break
     sleep "$POLL"; ((waited += POLL))
   done
-  echo "   $item: NOT deleted, ${NOTE[$item]}" >&2
+  echo "   $item: NOT deleted, $(get NOTE "$item")" >&2
   return 1
 }
 # after "ITEM ..." ITEM [LIMIT]: destroy the last one only once the others are gone.
 after() {
   local dep
   for dep in $1; do
-    [ -n "${GONE[$dep]:-}" ] && continue
-    ITEMS+=("$2"); NOTE[$2]="kept because $dep is not confirmed gone"
-    echo "   $2: ${NOTE[$2]}" >&2
+    is_gone "$dep" && continue
+    track "$2"; note "$2" "kept because $dep is not confirmed gone"
+    echo "   $2: $(get NOTE "$2")" >&2
     return 1
   done
   shift; destroy "$@"
@@ -318,7 +323,7 @@ destroy user-pool
 
 step "Lambda network interfaces (up to ${ENI_WAIT}s), then the IAM roles"
 # Lambda needs the worker role to remove its interfaces, so the role goes last.
-if ! after lambda-function lambda-interfaces "$ENI_WAIT" && [ -n "${GONE[lambda-function]:-}" ]; then
+if ! after lambda-function lambda-interfaces "$ENI_WAIT" && is_gone lambda-function; then
   delete_idle_lambda_interfaces
   destroy lambda-interfaces 120
 fi
@@ -343,15 +348,13 @@ done
 step "Final check"
 left=0
 report() { echo "   $*" >&2; left=$((left + 1)); }
-declare -A seen
-gone_arns=()
-for item in "${ITEMS[@]}"; do
-  [ -z "${seen[$item]:-}" ] || continue
-  seen[$item]=1
+gone_arns=""
+for item in $ITEMS; do
   probe "$item"
   case $? in
-    0) report "LEFT     $item (${FOUND[*]}): ${NOTE[$item]:-it came back after it was deleted}" ;;
-    1) [ -z "$TAIL" ] || gone_arns+=("$TAIL") ;;
+    0) why=$(get NOTE "$item")
+       report "LEFT     $item (${FOUND[*]}): ${why:-it came back after it was deleted}" ;;
+    1) [ -z "$TAIL" ] || gone_arns="$gone_arns $TAIL" ;;
     2) report "UNKNOWN  $item: query failed: $ERR" ;;
     3) report "LEFT     $item (${FOUND[*]}): its tag or name does not match this demo, not touched" ;;
   esac
@@ -359,10 +362,10 @@ done
 # The tag index lags: entries confirmed gone above are ignored, anything else is reported.
 if tagged=$(aws resourcegroupstaggingapi get-resources --tag-filters "Key=Project,Values=$P" \
               --query 'ResourceTagMappingList[].[ResourceARN]' --output text 2>"$TMP/err"); then
-  [ "${KEEP_AUDIT:-}" = 1 ] && gone_arns+=("table/$P-audit")
+  [ "${KEEP_AUDIT:-}" = 1 ] && gone_arns="$gone_arns table/$P-audit"
   while IFS= read -r arn; do
     [[ -n $arn && $arn != None ]] || continue
-    for item in "${gone_arns[@]}"; do
+    for item in $gone_arns; do
       [[ $arn == *[:/]"$item" || $arn == *[:/]"$item"/* ]] && continue 2
     done
     report "TAGGED   $arn: has the tag Project=$P but was not confirmed gone above"

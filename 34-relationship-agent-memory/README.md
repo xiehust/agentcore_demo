@@ -329,7 +329,7 @@ ElastiCache Serverless 自动建的 3 个托管 interface endpoint 是否单独�
 KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 ```
 
-只按 `.state.env` 里的 ID 和完整名称删，删前核对 `Project` 标签或名称，对不上的不动；查询失败记为"无法确认"，不会当成已经删掉。开始前核对账号，和 `.state.env` 不一致就停止。需要 bash 4.4 以上。
+只按 `.state.env` 里的 ID 和完整名称删，删前核对 `Project` 标签或名称，对不上的不动；查询失败记为"无法确认"，不会当成已经删掉。开始前核对账号，和 `.state.env` 不一致就停止。macOS 自带的 bash 3.2 也能运行。
 
 顺序：Scheduler、Pipe → Runtime、state machine、Lambda 函数 → NAT，确认删除后再释放 EIP（失败会重试）→ Memory、ECR、SQS、DynamoDB → OpenSearch → ElastiCache → Neptune private endpoint、图（`--skip-snapshot`）→ Cognito → 等 Lambda 网卡释放后删 IAM 角色 → 日志组 → VPC。
 
@@ -347,7 +347,7 @@ KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 - **Runtime 的网卡**由 AgentCore 回收，用户删不掉，时间不固定（`22-runtime-mtls-verify` 遇到过等 1 小时以上仍未释放）。超时后安全组、子网和 VPC 会列为残留，过后重跑即可。
 - **标签索引有延迟**，刚删掉的资源可能还在里面；脚本已逐项确认不存在的会忽略，其余带 `Project=relmem-demo` 标签的会列出来。
 
-2026-12-29 用旧版脚本删除了 12-09 的部署，前后约 50 分钟，已逐项确认没有残留。旧版漏删了 EIP，以及两张 Lambda 网卡和被它们占用的安全组、子网、路由表、VPC，退出码却是 0；现在的脚本修了这几处。**修改后的脚本只用模拟的 `aws` 命令测试过，没有在真实部署上完整跑过**。模拟测试不调用 AWS，一分钟内跑完，需要 `jmespath`（随 boto3 安装）：
+2026-12-29 用旧版脚本删除了 12-09 的部署，前后约 50 分钟，已逐项确认没有残留。旧版漏删了 EIP，以及两张 Lambda 网卡和被它们占用的安全组、子网、路由表、VPC，退出码却是 0；现在的脚本修了这几处。**修改后的脚本只用模拟的 `aws` 命令测试过，没有在真实部署上完整跑过**。模拟测试不调用 AWS，一分钟内跑完，在 bash 3.2 和 5.2 上都通过（3.2 用 Linux 容器跑，没有在 Mac 上实测），需要 `jmespath`（随 boto3 安装）：
 
 ```bash
 python3 -m unittest discover -s tests -v
