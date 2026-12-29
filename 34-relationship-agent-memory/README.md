@@ -1,8 +1,8 @@
 # 34 · 人物关系型 Agent Memory：AgentCore + Neptune Analytics + OpenSearch
 
-[![讲解视频封面：Agent 怎么记住一个人](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.mp4)
+[![讲解视频封面：Agent 怎么记住一个人](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229-v2/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229-v2/relationship-agent-memory.zh-CN.mp4)
 
-**[观看讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.mp4)（5 分 01 秒，中文配音和字幕，含真实录屏）**（[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.srt)）：怎么认人、关系变了怎么记、怎么提问、怎么忘掉一个人。启动步骤从 3:52 开始，限制从 4:29 开始。
+**[观看讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229-v2/relationship-agent-memory.zh-CN.mp4)（4 分 26 秒，中文配音和字幕，含真实录屏）**（[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229-v2/relationship-agent-memory.zh-CN.srt)）：怎么认人、关系变了怎么记、怎么提问、怎么忘掉一个人。启动步骤从 3:52 开始。费用和限制见下文"成本""已知限制"。
 
 本 demo 实现《以人物关系为核心的 Agent Memory 方案调研》（2026-12）第六节"AWS 参考架构"：用户在 App 里聊起身边的人，系统异步抽取人物、关系和事件，写进带双时间轴的关系图；提问时按时间有效性、亲密度和相关度给出答案；用户要求"忘掉某人"时，级联删除图、索引和 AgentCore Memory 里的相关数据，并留下审计记录。
 
