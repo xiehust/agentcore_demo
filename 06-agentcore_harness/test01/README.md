@@ -73,6 +73,12 @@ Edit the JSON files in `agentcore/` to configure your project. See `agentcore/.l
 
 The project uses a **flat resource model** — agents, memories, credentials, gateways, evaluators, and policies are top-level arrays in `agentcore.json`. Resources are independent; agents discover memories and credentials at runtime via environment variables or SDK calls.
 
+### Tavily API key
+
+`app/MyHarness1/harness.json` connects to the Tavily MCP server and passes the API key in the URL. The committed value, `YOUR_TAVILY_API_KEY`, is a placeholder. Replace it with your own key before you run `agentcore deploy`, and do not commit the change.
+
+To keep the key out of the file, store it as an API key credential in AgentCore Identity and reference it from the tool's `headers`, as described in [Harness tools](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html). This sample has not been tested with that setup.
+
 ## Resources
 
 | Resource | Purpose |

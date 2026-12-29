@@ -1,4 +1,4 @@
-"""Collect exact-runtime usage records and verify Sider A/B phase coverage offline.
+"""Collect exact-runtime usage records and verify memory-release A/B phase coverage offline.
 
 Platform GB-labelled interval means are not guest GiB or actual billing data.
 """

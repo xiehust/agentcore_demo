@@ -1,4 +1,4 @@
-# Sider 内存释放 A/B：Runtime V2 / us-east-1 复测
+# 内存释放 A/B：Runtime V2 / us-east-1 复测
 
 **结论：本次 Runtime V2 A/B 复测未复现“释放 4 GiB 后，平台内存值在 240 秒观察期仍钉在高位”的现象。** B 的进程 RSS 在 free 后恢复到约 50 MiB；平台内存遥测由高位末段 **4.906** 回落到末段 **0.919**，释放约 **17 秒**后已降至 **1.1 以下**并维持低位。对照 A 的同期末段约 **1.024**。
 
@@ -17,7 +17,7 @@
 
 ## 镜像与依赖
 
-- ECR：`<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong:sider-v2-20260914`。
+- ECR：`<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong:memory-release-v2-20260914`。
 - 部署固定 digest：`sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90`。
 - ECR 压缩大小 1,071,340,882 bytes；填充文件总计 996,147,200 bytes（950 MiB）。
 - 本地镜像 ID：`sha256:24cb1285137734baeaf265774a726e1d2125dccddd614ad349a62fdf07842a33`。
@@ -107,12 +107,12 @@ guest 侧释放是瞬时的：free 后 +0.07 秒的采样里 RSS 已从 4162 MiB
 
 - 部署开始：2026-09-14 05:50:36 UTC；READY：05:54:14 UTC。
 - 客户端执行：05:54:15–06:00:18 UTC。A 首末样本跨度 357.694 秒，B 为 359.082 秒。
-- Runtime：`sider_v2_0a58091568-Rzs2Gr7Xnh`；GetAgentRuntime 确认 V2/READY，配置与创建请求一致。
+- Runtime：`memory_release_v2_0a58091568-Rzs2Gr7Xnh`；GetAgentRuntime 确认 V2/READY，配置与创建请求一致。
 - A：`hystA-168773459d4844bab1b7118e2bff0f9c-b0a161e6005b4f83bd8dfe6d1`。
 - B：`hystB-643345bb15bb4293993f73cdcb6649bf-f0a66b3da331401795d533762`。
 - 两个 StopRuntimeSession 均 HTTP 200；删除 Runtime 后于 06:00:25 UTC 确认 ResourceNotFoundException，并由独立查询再次确认。部署/负载/清理进程退出码 0。
-- 收齐日志后，临时 delivery、source、destination 均已删除。ECR 镜像及日志证据保留，未删除现有数据；用量日志组 `/aws/vendedlogs/bedrock-agentcore/sider_v2_0a58091568` 保留 30 天，自动创建的应用日志组也保留。
-- 原始证据：[`../results/sider_v2_us_east_1_2026-09-14/`](../results/sider_v2_us_east_1_2026-09-14/)，包括 state.json、events.json、memory_samples.jsonl、usage_raw.json 和 analysis.json。
+- 收齐日志后，临时 delivery、source、destination 均已删除。ECR 镜像及日志证据保留，未删除现有数据；用量日志组 `/aws/vendedlogs/bedrock-agentcore/memory_release_v2_0a58091568` 保留 30 天，自动创建的应用日志组也保留。
+- 原始证据：[`../results/memory_release_v2_us_east_1_2026-09-14/`](../results/memory_release_v2_us_east_1_2026-09-14/)，包括 state.json、events.json、memory_samples.jsonl、usage_raw.json 和 analysis.json。
 - 本地部署源文件 5 项 SHA-256 与运行时保存值一致；15 项离线单元测试通过，覆盖 A/B 时序、分配确认、内存余量、清理传输失败、身份冲突、重复记录和不完整尾段。
 
 ## 离线复核与重跑
@@ -121,30 +121,30 @@ guest 侧释放是瞬时的：free 后 +0.07 秒的采样里 RSS 已从 4162 MiB
 
 ```bash
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
-  python3 -m unittest discover -s sider_case -p test_v2.py -v
+  python3 -m unittest discover -s memory-release-case -p test_v2.py -v
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
-  python3 sider_case/verify_v2.py verify \
-  --out results/sider_v2_us_east_1_2026-09-14
+  python3 memory-release-case/verify_v2.py verify \
+  --out results/memory_release_v2_us_east_1_2026-09-14
 ```
 
 再次执行真实负载会创建收费资源，须使用新的输出目录，并确认当前账号、区域及镜像仍可用：
 
 ```bash
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" AWS_MAX_ATTEMPTS=1 \
-  python3 -u sider_case/run_v2.py run --out results/<new-run> \
+  python3 -u memory-release-case/run_v2.py run --out results/<new-run> \
   --image <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90
 # run 自动停止会话、删除 Runtime；日志投递保留到收集完成。
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
-  python3 -u sider_case/verify_v2.py collect --out results/<new-run>
+  python3 -u memory-release-case/verify_v2.py collect --out results/<new-run>
 PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" \
-  python3 sider_case/run_v2.py remove-delivery --out results/<new-run>
+  python3 memory-release-case/run_v2.py remove-delivery --out results/<new-run>
 ```
 
 原 `collect_usage_logs.py` 要求 `sessions.json`，与 hyst.py 的输出不匹配，且会在首批非空日志到达时返回，因此本次使用独立的 `verify_v2.py` 收集并核验完整尾段，原采集器保持不变。
 
 ## 局限
 
-- 原报告指向另一个账号（ID 已隐去）的 us-west-2、VPC、原镜像版本；本次账号、区域、网络和依赖解析版本均不同。不是严格单变量 V1/V2 因果对照。
+- 原报告指向原测试账号（ID 已隐去）的 us-west-2、VPC、原镜像版本；本次账号、区域、网络和依赖解析版本均不同。不是严格单变量 V1/V2 因果对照。
 - 一组 A/B 只能判断该次观测窗口，不证明所有工作负载均已修复，也不能断言“永不回收”。
 - 平台 GB 标记遥测不等于 guest GiB、Firecracker VMM 开销或真实账单。此测试不能独立验证计费修复。
 - 未重跑原报告的 CPU、12-session 横向矩阵及 cachepress 辅助实验；本次聚焦最直接检验释放后高位滞留的 A/B。

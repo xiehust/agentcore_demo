@@ -15,7 +15,7 @@
     "repositoryName": "agentcore-coldstart-pingpong",
     "imageDigest": "sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90",
     "imageTags": [
-      "sider-v2-20260914"
+      "memory-release-v2-20260914"
     ],
     "imageSizeInBytes": 1071340882,
     "imagePushedAt": "2026-09-14 05:49:42.919000+00:00",
@@ -24,7 +24,7 @@
     "imageStatus": "ACTIVE"
   },
   "create_request": {
-    "agentRuntimeName": "sider_v2_0a58091568",
+    "agentRuntimeName": "memory_release_v2_0a58091568",
     "agentRuntimeArtifact": {
       "containerConfiguration": {
         "containerUri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/agentcore-coldstart-pingpong@sha256:9141f6fc6c19a101a74547286dbf1fbff50efaeb2092cf1d12b2cceabb70ae90"
@@ -43,10 +43,10 @@
     },
     "platformVersion": "V2",
     "clientToken": "c6a5d203-3e6b-47dc-bfa6-bd15836f25f9",
-    "description": "Temporary Sider 4GiB free A/B memory validation"
+    "description": "Temporary 4GiB free A/B memory validation"
   },
-  "runtime_id": "sider_v2_0a58091568-Rzs2Gr7Xnh",
-  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh",
+  "runtime_id": "memory_release_v2_0a58091568-Rzs2Gr7Xnh",
+  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh",
   "create_response": {
     "ResponseMetadata": {
       "RequestId": "8ea63cfc-89aa-4b45-ac70-78496e9817b2",
@@ -62,11 +62,11 @@
       },
       "RetryAttempts": 0
     },
-    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh",
+    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh",
     "workloadIdentityDetails": {
-      "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/sider_v2_0a58091568-Rzs2Gr7Xnh"
+      "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/memory_release_v2_0a58091568-Rzs2Gr7Xnh"
     },
-    "agentRuntimeId": "sider_v2_0a58091568-Rzs2Gr7Xnh",
+    "agentRuntimeId": "memory_release_v2_0a58091568-Rzs2Gr7Xnh",
     "agentRuntimeVersion": "1",
     "createdAt": "2026-09-14 05:50:38.247388+00:00",
     "status": "CREATING"
@@ -86,9 +86,9 @@
       },
       "RetryAttempts": 0
     },
-    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh",
-    "agentRuntimeName": "sider_v2_0a58091568",
-    "agentRuntimeId": "sider_v2_0a58091568-Rzs2Gr7Xnh",
+    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh",
+    "agentRuntimeName": "memory_release_v2_0a58091568",
+    "agentRuntimeId": "memory_release_v2_0a58091568-Rzs2Gr7Xnh",
     "agentRuntimeVersion": "1",
     "createdAt": "2026-09-14 05:50:38.247388+00:00",
     "lastUpdatedAt": "2026-09-14 05:54:11.846172+00:00",
@@ -101,9 +101,9 @@
       "idleRuntimeSessionTimeout": 60,
       "maxLifetime": 600
     },
-    "description": "Temporary Sider 4GiB free A/B memory validation",
+    "description": "Temporary 4GiB free A/B memory validation",
     "workloadIdentityDetails": {
-      "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/sider_v2_0a58091568-Rzs2Gr7Xnh"
+      "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/memory_release_v2_0a58091568-Rzs2Gr7Xnh"
     },
     "agentRuntimeArtifact": {
       "containerConfiguration": {
@@ -134,8 +134,8 @@
       "RetryAttempts": 0
     },
     "liveVersion": "1",
-    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh/runtime-endpoint/DEFAULT",
-    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh",
+    "agentRuntimeEndpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh/runtime-endpoint/DEFAULT",
+    "agentRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh",
     "status": "READY",
     "createdAt": "2026-09-14 05:50:38.502036+00:00",
     "lastUpdatedAt": "2026-09-14 05:54:11.846205+00:00",
@@ -143,32 +143,32 @@
     "id": "DEFAULT"
   },
   "ready_at": 1789365254.2626343,
-  "log_group": "/aws/vendedlogs/bedrock-agentcore/sider_v2_0a58091568",
-  "source_name": "sider_v2_0a58091568_usage",
-  "destination_name": "sider_v2_0a58091568_cwl",
+  "log_group": "/aws/vendedlogs/bedrock-agentcore/memory_release_v2_0a58091568",
+  "source_name": "memory_release_v2_0a58091568_usage",
+  "destination_name": "memory_release_v2_0a58091568_cwl",
   "source": {
-    "name": "sider_v2_0a58091568_usage",
-    "arn": "arn:aws:logs:us-east-1:123456789012:delivery-source:sider_v2_0a58091568_usage",
+    "name": "memory_release_v2_0a58091568_usage",
+    "arn": "arn:aws:logs:us-east-1:123456789012:delivery-source:memory_release_v2_0a58091568_usage",
     "resourceArns": [
-      "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/sider_v2_0a58091568-Rzs2Gr7Xnh"
+      "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/memory_release_v2_0a58091568-Rzs2Gr7Xnh"
     ],
     "service": "bedrock-agentcore",
     "logType": "USAGE_LOGS"
   },
   "destination": {
-    "name": "sider_v2_0a58091568_cwl",
-    "arn": "arn:aws:logs:us-east-1:123456789012:delivery-destination:sider_v2_0a58091568_cwl",
+    "name": "memory_release_v2_0a58091568_cwl",
+    "arn": "arn:aws:logs:us-east-1:123456789012:delivery-destination:memory_release_v2_0a58091568_cwl",
     "deliveryDestinationType": "CWL",
     "outputFormat": "json",
     "deliveryDestinationConfiguration": {
-      "destinationResourceArn": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/vendedlogs/bedrock-agentcore/sider_v2_0a58091568:*"
+      "destinationResourceArn": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/vendedlogs/bedrock-agentcore/memory_release_v2_0a58091568:*"
     }
   },
   "delivery": {
     "id": "gpe8oNLfeyfxB8Yr",
     "arn": "arn:aws:logs:us-east-1:123456789012:delivery:gpe8oNLfeyfxB8Yr",
-    "deliverySourceName": "sider_v2_0a58091568_usage",
-    "deliveryDestinationArn": "arn:aws:logs:us-east-1:123456789012:delivery-destination:sider_v2_0a58091568_cwl",
+    "deliverySourceName": "memory_release_v2_0a58091568_usage",
+    "deliveryDestinationArn": "arn:aws:logs:us-east-1:123456789012:delivery-destination:memory_release_v2_0a58091568_cwl",
     "deliveryDestinationType": "CWL",
     "recordFields": [
       "resource_arn",
@@ -234,7 +234,7 @@
       "RetryAttempts": 0
     },
     "status": "DELETING",
-    "agentRuntimeId": "sider_v2_0a58091568-Rzs2Gr7Xnh"
+    "agentRuntimeId": "memory_release_v2_0a58091568-Rzs2Gr7Xnh"
   },
   "runtime_deleted": true,
   "runtime_deleted_at": 1789365625.031486,

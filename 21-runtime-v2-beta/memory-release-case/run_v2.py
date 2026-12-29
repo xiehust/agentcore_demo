@@ -1,4 +1,4 @@
-"""Bounded us-east-1 Sider A/B V2 run; preserve evidence and clean owned resources."""
+"""Bounded us-east-1 memory-release A/B V2 run; preserve evidence and clean owned resources."""
 from __future__ import annotations
 
 import argparse
@@ -59,14 +59,14 @@ def deploy(out, state, image):
     detail = client("ecr").describe_images(repositoryName=REPO,
         imageIds=[{"imageDigest": image.split("@", 1)[1]}])["imageDetails"][0]
     state["image"] = detail
-    name = "sider_v2_" + uuid.uuid4().hex[:10]
+    name = "memory_release_v2_" + uuid.uuid4().hex[:10]
     request = dict(agentRuntimeName=name,
         agentRuntimeArtifact={"containerConfiguration": {"containerUri": image}},
         roleArn=f"arn:aws:iam::{account}:role/{ROLE_NAME}", networkConfiguration={"networkMode": "PUBLIC"},
         protocolConfiguration={"serverProtocol": "HTTP"},
         lifecycleConfiguration={"idleRuntimeSessionTimeout": 60, "maxLifetime": 600},
         platformVersion="V2", clientToken=str(uuid.uuid4()),
-        description="Temporary Sider 4GiB free A/B memory validation")
+        description="Temporary 4GiB free A/B memory validation")
     ctl = client("bedrock-agentcore-control")
     validate_parameters(request, ctl.meta.service_model.operation_model("CreateAgentRuntime").input_shape)
     state["create_request"] = request

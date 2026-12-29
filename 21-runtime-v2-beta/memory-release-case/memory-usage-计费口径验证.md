@@ -4,14 +4,13 @@
 
 > ⚠️ 2026-09-13 修订：早前版本的结论"内存恒按 8GB 规格计费、与用量无关"**是错的**。
 > 并发 A/B 对照证明该指标会跟着用量涨、也会在无负载时衰减，但**释放后永不下降**——
-> 是只涨不落的高水位。已按此重写全部内存相关结论。相关工单见
-> [TT-agentcore-memory-billing.md](TT-agentcore-memory-billing.md)。
+> 是只涨不落的高水位。已按此重写全部内存相关结论。
 
-- Runtime: `session_snapshot_test-C5bkUXCPHn`（us-west-2，VPC 模式，**platformVersion 字段不存在 = v1 口径**）
+- Runtime: `<RUNTIME_ID>`（us-west-2，VPC 模式，**platformVersion 字段不存在 = v1 口径**）
 - Endpoint: `test_endpoint` → v12（镜像 `v13-wsv2-memstat-20260912`，1GB ballast）
 - lifecycle: `idleRuntimeSessionTimeout=60` / `maxLifetime=600`（原为 900/28800，为让计费窗口有界而改）
 - 12 个 session，4 种负载形态，每 session 保持 60s、逐秒采样；另加 1 组 360 秒并发 A/B 对照
-- 工具：[test_ws_coldstart_v2.py](test_ws_coldstart_v2.py) + [collect_usage_logs.py](collect_usage_logs.py) + [hyst.py](hyst.py) + [test_dropcache.py](test_dropcache.py)
+- 工具：`test_ws_coldstart_v2.py`（未收录） + [collect_usage_logs.py](collect_usage_logs.py) + [hyst.py](hyst.py) + `test_dropcache.py`（未收录）
 
 ## 结论速览
 
@@ -45,7 +44,7 @@ guest 侧全部用 `memwatch interval_s=1.0` 逐秒读 `/proc/meminfo`。**每�
 
 | 实验 | 脚本 | 时间轴 |
 |---|---|---|
-| `spike2g` | [test_ws_coldstart_v2.py](test_ws_coldstart_v2.py) | 连上 → 立刻 alloc 2048MB → 高位撑 **20s** → `free()` → 低位再撑 **40s** |
+| `spike2g` | `test_ws_coldstart_v2.py`（未收录） | 连上 → 立刻 alloc 2048MB → 高位撑 **20s** → `free()` → 低位再撑 **40s** |
 | `flat4g` | 同上 | 连上 → alloc 4096MB → 撑 **60s** 不释放 |
 | `cachepress` | 临时脚本，结果在 `results/cachepress_20260912_212045/` | 每 **5s** 加一级 2048MB（2048→4096→6144）→ 到顶立刻 `free()` → 释放后采 **45s** |
 | A/B 对照 | [hyst.py](hyst.py) | 前 **60s** 空转 → **t+61s** alloc 4096MB → 撑 **60s** → **t+121s** 释放 → 尾段 **240s**。A 组同时间轴但从不 alloc |
@@ -68,8 +67,8 @@ guest 侧全部用 `memwatch interval_s=1.0` 逐秒读 `/proc/meminfo`。**每�
 唯一区别是 B 在 t+61s 占 4096MB、t+121s 全部释放，A 全程不碰内存，之后两者都跑 240 秒尾段。
 
 - 数据：`results/hysteresis_20260913_080222`，`2026-09-13T08:02:22Z` 起各 360 秒
-- A `hystA-f0c75f59e2ed47299561f969685df4c2-b83e891a29874f5bb8e54258d`
-- B `hystB-cde41740be9b40ffb44f46e073e98133-b8ae46363f8c4883b7ea37b9f`
+- A `<SESSION_A>`
+- B `<SESSION_B>`
 
 | | **A（对照，不碰内存）** | **B（占 4GB 后释放）** |
 |---|---|---|
@@ -95,12 +94,12 @@ guest 侧全部用 `memwatch interval_s=1.0` 逐秒读 `/proc/meminfo`。**每�
 
 | session | phase | 容器自述 GB | 平台反推 GB |
 |---|---|---|---|
-| 4156c9e2 | peak | 2.511 | 7.909 |
-| 4156c9e2 | released | 0.507 | **8.000** |
-| faef1d9e | peak | 2.513 | 7.073 |
-| faef1d9e | released | 0.485 | **7.147** |
-| da858fca | peak | 2.479 | 7.900 |
-| da858fca | released | 0.473 | **8.000** |
+| `<SESSION_1>` | peak | 2.511 | 7.909 |
+| `<SESSION_1>` | released | 0.507 | **8.000** |
+| `<SESSION_2>` | peak | 2.513 | 7.073 |
+| `<SESSION_2>` | released | 0.485 | **7.147** |
+| `<SESSION_3>` | peak | 2.479 | 7.900 |
+| `<SESSION_3>` | released | 0.473 | **8.000** |
 
 容器用量降了 5 倍，平台值**反而略微上升**——与 A/B 对照一致：释放不退。
 
@@ -178,8 +177,8 @@ guest MemTotal            = 8209720 kB   ← 少约 175 MB, 被 firmware/内核�
 
 这同时解释了前面观察到的"内存爬升期"：**那不是 session 期间的爬升，是容器启动时内存真的在被填满**，
 vCPU 同时是 1.6~2.0（两核都在忙启动）。也解释了大半个"平台值飘 4.78~8.00"——
-`faef1d9e` 有 161 条记录（另两个 137/126），多出的约 25 条低值来自启动爬升期，把中位数拖低了。
-剩下的差异由"摸过多少内存"解释（见上表）；`faef1d9e` 存活期均值 7.07~7.15 而非 8.00，
+`<SESSION_2>` 有 161 条记录（另两个 137/126），多出的约 25 条低值来自启动爬升期，把中位数拖低了。
+剩下的差异由"摸过多少内存"解释（见上表）；`<SESSION_2>` 存活期均值 7.07~7.15 而非 8.00，
 即它还没完全饱和，这一点的精确机制仍未查明。
 
 ## 四种负载形态横向对比
@@ -218,15 +217,15 @@ vCPU 同时是 1.6~2.0（两核都在忙启动）。也解释了大半个"平台
 平台反推 GB 不是从头就等于 8.0，形态是"爬升几十秒后停在某个值"：
 
 ```
-flat4g   session 6abb8055：t=0s 5.91 → t=1s 8.01 → 之后 133 秒恒定 8.00
-cpu2core session 4e3b94f2：t=0s 0.82 → 缓慢爬升 → 停在 5.00 直到结束
+flat4g   session <SESSION_4>：t=0s 5.91 → t=1s 8.01 → 之后 133 秒恒定 8.00
+cpu2core session <SESSION_5>：t=0s 0.82 → 缓慢爬升 → 停在 5.00 直到结束
 ```
 
 爬升期已查明是**容器在预热池里启动**（见上一节），不是 session 期间的爬升。
 不同 session 停在不同值（**8.00 / 7.95 / 7.82 / 7.16 / 6.67 / 6.11 / 5.00 / 4.78**），
 差异主要由"这台容器曾经摸过多少内存"解释。
 
-**无内存负载的 session 会自行缓慢下降。**空载 session `...b4cfbd52`：
+**无内存负载的 session 会自行缓慢下降。**空载 session `<SESSION_6>`：
 
 ```
 t+  0s   8.011
@@ -303,9 +302,8 @@ t+131s   5.308
 - 文档明确"遥测值与实际账单可能不一致"。以上全部基于 USAGE_LOGS 遥测，**不是账单**。要定论需拿真实账单核对。
 - `spin` 受 GIL 限制只跑满 1 核，2 倍差异的成因未分离（需单核 spin 对照）。
 - **钉住与衰减的机制未查明**：不知道 microVM 是否启用 balloon / free page reporting，
-  也不知道平台是取滑动最大值、EWMA 还是 host RSS。已向 AWS 开 TT 询问（见
-  [TT-agentcore-memory-billing.md](TT-agentcore-memory-billing.md)）。
-- `faef1d9e` 存活期稳定在 7.07~7.15 而非 8.00，为何没有饱和到顶仍未解释。
+  也不知道平台是取滑动最大值、EWMA 还是 host RSS。已向 AWS 反馈询问。
+- `<SESSION_2>` 存活期稳定在 7.07~7.15 而非 8.00，为何没有饱和到顶仍未解释。
 - 未测：session 之间（同一 microVM 复用）高水位是否会重置。这直接影响长生命周期 runtime 的成本模型。
 
 ## 复现
