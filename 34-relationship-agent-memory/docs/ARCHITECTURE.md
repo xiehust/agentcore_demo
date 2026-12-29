@@ -553,7 +553,7 @@ tenant、user、person ID 都要过 `^[a-z0-9][a-z0-9-]{0,62}$`（`config.py:27-
 | pipe | 读本队列，只能同步启动写入状态机 |
 | sfn / scheduler | 只能调 worker Lambda |
 
-OpenSearch 数据访问策略单独区分了读写（`deploy_app.sh:109-115`）。Graph Session 停止后收到查询会自动恢复，所以两个角色都要 `neptune-graph:StartGraph`。
+OpenSearch 数据访问策略单独区分了读写（`deploy_app.sh:109-115`）。Graph Session 停止后，要有查询到来才开始恢复，所以两个角色都要 `neptune-graph:StartGraph`。恢复期间的查询会报 502，程序不重试，实测约 30 秒后恢复（见 README 的"已知限制"）。
 
 ### 9.5 网络
 
@@ -609,7 +609,7 @@ AgentCore Runtime、AgentCore Memory、Lambda、Step Functions、SQS、EventBrid
 KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 ```
 
-`cleanup.sh` 只按 `.state.env` 里的 ID 删，按依赖顺序：先停入口（Scheduler、Pipe、Runtime），再删编排和计算，再删存储，最后删网络（`cleanup.sh:21` 起）。最后列出仍带 `Project=relmem-demo` 标签的资源，应为空。Lambda 和 Runtime 的 VPC 网卡异步释放，整个过程可能要 10 到 20 分钟。
+`cleanup.sh` 只按 `.state.env` 里的 ID 和完整名称删，删前核对标签或名称。顺序：先停入口（Scheduler、Pipe、Runtime），再删编排和计算、NAT 和 EIP、存储，等 Lambda 网卡释放后删 IAM 角色，最后删网络。结束前逐项核对，有残留或无法确认时列出来并返回非 0，可以重跑。Lambda 和 Runtime 的 VPC 网卡异步释放，2026-12-29 用旧版脚本清理前后约 50 分钟。修改后的脚本只做过模拟测试，细节见 README 的"清理"。
 
 ## 11. 局限与演进方向
 
@@ -628,7 +628,7 @@ KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 | 图算法跑全图 | PageRank、Louvain 在整张图上跑（`algorithms.py:32-39`）。用户之间没有边，结果互不影响，但计算量随总用户数增长 | 每租户一个 Graph Session |
 | AOSS 写入有几秒可见延迟 | 删除按确定的文档 ID 删，再按 personId 搜索兜底；刚写入几秒就删的文档，搜索兜底可能漏掉 | 删除前等索引刷新，或删除后延迟复查 |
 | JWT 只在 AgentCore 校验 | 容器内只解码 claims（`agent.py:41-43`）。同一镜像部署到别处必须补签名校验 | |
-| 没测过的情况 | 旧事实晚到（代码有分支，样例数据没触发）、高并发写入、几十个人物以上的规模、Graph Session 停止后首次查询的冷启动延迟 | |
+| 没测过的情况 | 旧事实晚到（代码有分支，样例数据没触发）、高并发写入、几十个人物以上的规模 | |
 
 ## 12. FAQ
 

@@ -169,7 +169,8 @@ userId 删除（`scope=user`）删掉该用户的全部节点、文档、namespa
 | `deploy_app.sh` | `app` 阶段（由 `deploy.sh` 调用）：IAM 角色、OpenSearch 数据访问策略、Lambda、两个 state machine、Pipe、Scheduler、ECR 镜像、AgentCore Runtime |
 | `invoke.sh` | `./invoke.sh <user> chat\|ask\|forget <参数>`，用 Cognito ID token 调 Runtime |
 | `run_demo.sh` | `write / algo / graph / ask / boundary / delete / all`，结果写入 `results/` |
-| `cleanup.sh` | 按依赖顺序删除全部资源，`KEEP_AUDIT=1` 保留审计表 |
+| `cleanup.sh` | 按依赖顺序删除全部资源并逐项核对，有残留时返回非 0；`KEEP_AUDIT=1` 保留审计表 |
+| `tests/` | `cleanup.sh` 的模拟测试，用假的 `aws` 命令，不调用 AWS |
 | `data/conversations.json` | 12 条合成对话（alice 10 条，同租户的 carol 1 条，另一租户的 bob 1 条） |
 | `src/agent.py` | Runtime 入口：JWT 取身份，`chat` / `ask` / `forget` |
 | `src/handler.py` | Lambda 入口：各 state 的步骤、算法任务、只读 `inspect` 视图 |
@@ -328,27 +329,29 @@ ElastiCache Serverless 自动建的 3 个托管 interface endpoint 是否单独�
 KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 ```
 
-顺序：Scheduler、Pipe → Runtime（及日志组）→ state machine、Lambda、日志组 → Memory、ECR、SQS、DynamoDB → OpenSearch 集合、策略、VPC endpoint → ElastiCache → Neptune private endpoint、图（`--skip-snapshot`）→ Cognito → IAM 角色 → NAT、EIP、ENI 释放后删安全组、子网、路由表、IGW、VPC。最后列出仍带 `Project=relmem-demo` 标签的资源（应为空）。Lambda 和 Runtime 的 VPC 网卡是异步释放的，脚本最多等 30 分钟。脚本出错也会继续往下走，最后仍返回 0，所以要看输出，不能只看退出码。
+只按 `.state.env` 里的 ID 和完整名称删，删前核对 `Project` 标签或名称，对不上的不动；查询失败记为"无法确认"，不会当成已经删掉。开始前核对账号，和 `.state.env` 不一致就停止。需要 bash 4.4 以上。
 
-2026-12-29 用它删除了 12-09 的部署，前后约 50 分钟，已逐项确认没有残留。第一遍没有删干净，有两处漏删（脚本没有改，以后清理还会遇到）：
+顺序：Scheduler、Pipe → Runtime、state machine、Lambda 函数 → NAT，确认删除后再释放 EIP（失败会重试）→ Memory、ECR、SQS、DynamoDB → OpenSearch → ElastiCache → Neptune private endpoint、图（`--skip-snapshot`）→ Cognito → 等 Lambda 网卡释放后删 IAM 角色 → 日志组 → VPC。
 
-| 漏删 | 原因 | 处理 |
-| --- | --- | --- |
-| NAT 用的 EIP，会继续计费 | NAT 刚删完就释放 EIP，这时 NAT 的网卡还没消失，释放失败；脚本屏蔽了这个错误，也不重试 | 重跑 `./cleanup.sh` |
-| 两张 Lambda 网卡，以及被它们占用的安全组、子网、路由表和 VPC | 脚本先删了 Lambda 的执行角色，网卡解除挂载后停在 `available`，30 分钟内没有自动删除。推测是 Lambda 要用这个角色才能删网卡 | 手动删掉这两张网卡，再重跑 `./cleanup.sh` |
+最后把每一项再查一遍，没删掉或查不到结果的逐条列出原因：
 
-重跑是安全的，已经删掉的资源只会报"不存在"。删网卡前先确认列出来的是本 demo 的：
+| 退出码 | 含义 |
+| --- | --- |
+| 0 | 每一项都确认不存在（`KEEP_AUDIT=1` 时审计表除外） |
+| 1 | 有残留或无法确认，按列出的原因处理后重跑 |
+| 2 | 没有开始删除：缺 `.state.env`，或账号、`PREFIX` 对不上 |
+
+- **可以重复运行**，已经删掉的会显示 `already gone`。`.state.env` 不会被删，确认退出码为 0 之前不要手动删它。
+- **等待有上限**：单个资源默认 20 分钟（`WAIT`，秒），等网卡默认 30 分钟（`ENI_WAIT`，秒）。
+- **Lambda 网卡**由 Lambda 用 worker 角色回收，所以角色留到网卡消失后才删。超时后，只有描述、子网、安全组都属于本 demo 且状态为 `available` 的网卡才由脚本删除。
+- **Runtime 的网卡**由 AgentCore 回收，用户删不掉，时间不固定（`22-runtime-mtls-verify` 遇到过等 1 小时以上仍未释放）。超时后安全组、子网和 VPC 会列为残留，过后重跑即可。
+- **标签索引有延迟**，刚删掉的资源可能还在里面；脚本已逐项确认不存在的会忽略，其余带 `Project=relmem-demo` 标签的会列出来。
+
+2026-12-29 用旧版脚本删除了 12-09 的部署，前后约 50 分钟，已逐项确认没有残留。旧版漏删了 EIP，以及两张 Lambda 网卡和被它们占用的安全组、子网、路由表、VPC，退出码却是 0；现在的脚本修了这几处。**修改后的脚本只用模拟的 `aws` 命令测试过，没有在真实部署上完整跑过**。模拟测试不调用 AWS，一分钟内跑完，需要 `jmespath`（随 boto3 安装）：
 
 ```bash
-source .state.env; export AWS_DEFAULT_REGION=$REGION
-aws ec2 describe-network-interfaces \
-  --filters "Name=vpc-id,Values=$VPC_ID" Name=status,Values=available "Name=description,Values=AWS Lambda VPC ENI-relmem-demo-worker*" \
-  --query 'NetworkInterfaces[].NetworkInterfaceId' --output text
-aws ec2 delete-network-interface --network-interface-id <上面列出的 ID>   # 每张执行一次
-./cleanup.sh
+python3 -m unittest discover -s tests -v
 ```
-
-最后的标签查询有延迟，刚删掉的 NAT、VPC endpoint、Cognito 用户池可能还会列出来，以各服务自己的查询结果为准。
 
 ## 已知限制
 

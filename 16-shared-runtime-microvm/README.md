@@ -23,8 +23,9 @@ implementation detail—to sample the active container and verify long-run files
 > end-to-end successes because every stream missed its final complete event and
 > monitoring became unavailable. The report recommends no more than 24 active
 > long-running agents for operating headroom; 32 is a tested edge, not a routine
-> target. All dedicated test Runtimes and sessions were stopped; the ECR image
-> was retained. See the Chinese [`results/REPORT.md`](results/REPORT.md) for the
+> target. All dedicated test Runtimes and sessions were stopped, and the
+> deployment and the ECR images were deleted on 2026-12-29, so redeploy before
+> running anything against AWS. See the Chinese [`results/REPORT.md`](results/REPORT.md) for the
 > unified tables, raw filenames, resource data, limits, and cleanup evidence.
 
 ## What this demo proves—and what it does not
@@ -341,7 +342,7 @@ uv lock --check
 uv sync --frozen
 python3 -m compileall -q app scripts tests
 python3 -m unittest discover -s tests -v
-for file in scripts/*.sh; do bash -n "$file"; done
+for file in scripts/*.sh infra/*.sh; do bash -n "$file"; done
 python3 scripts/invoke_multiuser.py --help
 python3 scripts/load_test.py --help
 python3 scripts/load_test_longrun.py --help

@@ -22,6 +22,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `CONTRIBUTING.md` with a how-to-build section.
 - FAQ section and directory index in `README.md`.
 
+### Fixed
+
+- `34-relationship-agent-memory`: `cleanup.sh` releases the Elastic IP only after the NAT gateway is gone (with retries), keeps the Lambda role until its network interfaces are released, checks every item at the end and exits non-zero when something is left. Tested with a simulated `aws` command only.
+- `16-shared-runtime-microvm`: `infra/destroy.sh` empties all object versions before deleting the bucket (still only with `DELETE_BUCKET=1`), deletes the Lambda and Runtime log groups, checks every item at the end and exits non-zero when something is left. Tested with a simulated `aws` command only.
+
 ### Changed
 
 - `README.md` is now written in Chinese.
