@@ -40,6 +40,7 @@
 | [12-strands-nova2-runtime](12-strands-nova2-runtime/README.md) | Strands + Nova 2 Lite 部署到 PUBLIC 模式 Runtime，经 Gateway 的 MCP 工具访问 `11` 中零出网 VPC 里的私有 RDS，端到端可运行。 |
 | [22-runtime-mtls-verify](22-runtime-mtls-verify/README.md) | 验证 Runtime 在隔离子网内以 X.509 客户端证书（mTLS）访问自建 K3s API；含实验与清理记录。 |
 | [18-runtimes-3rd-fs](18-runtimes-3rd-fs/README.md) | 面向金融客户关切的调研与 demo：Runtime 中的三方文件系统（FUSE）替代方案、sandbox 内无秘钥访问 GitHub/GitLab/Vault、tool call 与网络访问审计。 |
+| [35-greenlight](35-greenlight/README.md) | AWS Greenlight（写规则、用自动推理检查规则）与 Strands Box（把 Agent 关起来，在唯一出口执行规则）：讲解视频、两者的快速启动、在 AgentCore Runtime 中使用 Strands Box 的完整步骤与清理方法；含不调用模型的本地 Box 演示，以及走 AgentCore Gateway 的官方 Help Desk 示例。 |
 
 ### Runtime 性能、冷启动与容量
 

@@ -2,7 +2,7 @@
 
 本文结合 AWS Greenlight 官方文档与当前项目源码，解释 Greenlight 如何从业务手册和工具调用记录中生成策略、验证策略，并通过 AgentCore Gateway 执行业务约束。
 
-说明基于源码和文档中的设计流程，未查询云上资源的当前状态，也未实际执行策略生成或部署。本文引用的官方文档将 Greenlight 标记为 Preview，具体能力可能随版本变化。
+说明基于源码和文档中的设计流程，未查询云上资源的当前状态，也未实际执行策略生成或部署。本文引用的官方文档将 Greenlight 标记为 Preview，具体能力可能随版本变化。选项名称等细节于 2026-12-29 按官方文档核对过。
 
 ## 1. Greenlight 的作用与组件分工
 
@@ -19,7 +19,7 @@ Greenlight 将自然语言业务规则转换成约束 AI Agent 工具调用的�
 
 **Greenlight 负责生成与检查策略，Gateway 的 Policy Engine 负责运行时执行策略。**策略部署后，Gateway 继续执行已有策略，不需要在每次工具调用时调用 Greenlight 服务。
 
-本项目采用 AgentCore Gateway 接入路径。交互式 HelpDeskAgent 由本地 Claude Code 启动，Lambda 承载工具实现。Greenlight 还支持 Strands Box，但本文聚焦项目实际使用的 Gateway 路径。
+本项目采用 AgentCore Gateway 接入路径。交互式 HelpDeskAgent 由本地 Claude Code 启动，Lambda 承载工具实现。Greenlight 还支持 Strands Box，但本文聚焦项目实际使用的 Gateway 路径。Box 的启动方法和在 AgentCore Runtime 中的用法见 [README](README.md)。
 
 ## 2. 项目结构与调用链
 
@@ -135,6 +135,8 @@ HelpDeskAgent 的 [`system_prompt.md`](aws-greenlight-help-desk-sample/shared/ag
 generate policies for my agent from its logs and runbooks
 ```
 
+官方文档现在主推更短的说法 `govern my agent`，两种都可以。
+
 Greenlight 的交互流程分为 `Agent → Sources → Clarifications → Decisions → Approval → Enforcement`。
 
 首先确认 AWS profile、Region、目标 Gateway、日志时间范围、文档来源和测试结果 S3 bucket，然后读取 Gateway 的工具 Schema 和已有策略。
@@ -185,10 +187,10 @@ Simulation 回答“这些已记录的调用会怎样”；Property checks 则�
 
 需要人工判断的策略会被展示为场景，用户可以选择：
 
-- 拒绝该场景，保留约束它的策略。
-- 允许该场景，不添加该策略。
-- 暂不确定，暂时排除该策略。
-- 修改策略，并重新检查。
+- **Deny it**：拒绝该场景，保留约束它的策略。
+- **Allow it**：允许该场景，不添加该策略。
+- **Not sure**：暂不确定，暂时排除该策略。
+- **Change the policy**：修改策略，并重新检查。
 
 例如，“批准变更前要有审阅记录”和“关闭工单前要写工作记录”可以从本项目的调用习惯中提出；仅从历史行为学习得到的要求，需要确认是否应成为正式业务规则。
 
@@ -297,6 +299,7 @@ Greenlight 的自动推理针对给定策略、Schema 和平台事件假设开�
 ## 10. 参考资料
 
 - [What is AWS Greenlight for Agents?](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html)
+- [Setting up AWS Greenlight for Agents](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html)
 - [Add your first policies to an AI agent](https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html)
 - [Limitations of AWS Greenlight for Agents](https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html)
 - [项目总览](aws-greenlight-help-desk-sample/README.md)
