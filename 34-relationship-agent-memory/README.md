@@ -1,5 +1,9 @@
 # 34 · 人物关系型 Agent Memory：AgentCore + Neptune Analytics + OpenSearch
 
+[![讲解视频封面：Agent 怎么记住一个人](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.mp4)
+
+**[观看讲解视频](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.mp4)（5 分 01 秒，中文配音和字幕，含真实录屏）**（[字幕文件](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/relationship-agent-memory/20261229/relationship-agent-memory.zh-CN.srt)）：怎么认人、关系变了怎么记、怎么提问、怎么忘掉一个人。启动步骤从 3:52 开始，限制从 4:29 开始。
+
 本 demo 实现《以人物关系为核心的 Agent Memory 方案调研》（2026-12）第六节"AWS 参考架构"：用户在 App 里聊起身边的人，系统异步抽取人物、关系和事件，写进带双时间轴的关系图；提问时按时间有效性、亲密度和相关度给出答案；用户要求"忘掉某人"时，级联删除图、索引和 AgentCore Memory 里的相关数据，并留下审计记录。
 
 讲解用 deck：[deck/index.html](deck/index.html)（离线 HTML，← → 翻页，N 看备注，F 全屏）。
@@ -20,7 +24,7 @@
 
 写入链路 12 条消息全部成功，Express workflow 每条耗时 3.7 ~ 11.7 s（平均 6.3 s），共 19 次 LLM 调用（每条 1 次抽取，有候选时再加 1 次实体解析），输入 34,634 token、输出 6,486 token（`results/01_write_*`）。读取一次 5 ~ 9 s，其中召回、图扩展和重排约 1 ~ 4 s，其余是生成答案的时间。
 
-资源在部署后保留供查看，空闲时约 **$0.34/小时**，图会话运行时约 **$0.59/小时**（见"成本"），用 `./cleanup.sh` 一键删除。
+2026-12-29 录完视频后，这次部署已用 `./cleanup.sh` 删除（见"清理"），现在没有可以直接调用的环境，要用需重新部署。部署后空闲时约 **$0.34/小时**，图会话运行时约 **$0.59/小时**（见"成本"）。不部署也能看：portal 的"示例回放"直接读 `results/`。
 
 ## 架构
 
@@ -186,7 +190,7 @@ cd 34-relationship-agent-memory
 
 部署过程中遇到并已写进脚本的问题：
 
-- Graph Session 在停止后收到查询会自动恢复，调用方需要 `neptune-graph:StartGraph` 权限，否则 `ExecuteQuery` 返回 AccessDenied。
+- Graph Session 停止后，要有查询到来才会开始恢复，调用方需要 `neptune-graph:StartGraph` 权限，否则 `ExecuteQuery` 返回 AccessDenied。恢复期间的查询会报 502，本 demo 没有处理，见"已知限制"。
 - Neptune Analytics 不支持在 `CALL` 里用查询参数，向量和 `vertexFilter` 只能内联到语句里（`graph._vec_literal`，tenant/user 已校验字符集）。
 - Claude 5.x 在 Bedrock Converse 里不接受强制 `toolChoice`，改用 `auto` 加提示，并重试一次。
 - ElastiCache Serverless 是集群模式，多 key `DEL` 要求同 slot，所以 key 用 `{tenant:user}` hash tag。
@@ -225,7 +229,7 @@ npm install
 npm run dev          # http://127.0.0.1:5734/ ，只监听本机
 ```
 
-前置条件和 `invoke.sh` 相同：Node 20+、默认 AWS profile 能访问本 demo 的资源、`.state.env` 和 `.tokens/` 由 `deploy.sh` 生成。
+前置条件：Node 20+、默认 AWS profile 能访问本 demo 的资源、`.state.env` 和 `.tokens/` 由 `deploy.sh` 生成。写入、提问和删除都通过 `invoke.sh` 完成，它固定调用名为 `python3.13` 的命令；PATH 里没有这个命令时，这三项会报 `python3.13: command not found`，只读的关系图不受影响。只看示例回放不需要 AWS 和 Python。
 
 | 页签 | 做什么 | 调用 |
 | --- | --- | --- |
@@ -235,7 +239,7 @@ npm run dev          # http://127.0.0.1:5734/ ，只监听本机
 | ③ 关系图 | 自绘 SVG：以"我"为中心的关系图（圆大小 = 亲密度，颜色 = 社区，别名写在节点下），拖动时间滑块看某天哪些关系有效；双时间轴每条边一行，悬停看 recorded_at、invalidated_by、来源 episode；MergeLog 和 POSSIBLY_SAME 列表 | Lambda `inspect graph` |
 | ④ 级联删除 | 先"写入测试人物"（一条只提到一个新邻居的消息），再按 personId 删除；展示删除前后 Neptune、OpenSearch、AgentCore Memory、Valkey 的计数，Step Functions 各状态的计数和 DynamoDB 审计记录 | Runtime `forget`；Lambda `inspect find_person`；`stepfunctions describe-execution / get-execution-history`；`dynamodb get-item` |
 
-右上角"示例回放"改用 `results/` 里 2026-12-09 的实跑结果，不调用 AWS。`./cleanup.sh` 之后 portal 检测到资源不可用会自动切到回放。
+右上角"示例回放"改用 `results/` 里 2026-12-09 的实跑结果，不调用 AWS。回放的写入页写着"chat 调用 0.3 ~ 2 s 就返回"，`results/01_write_*.json` 里 12 次的实际耗时是 0.07 ~ 2.23 s，以后者为准。`./cleanup.sh` 之后 portal 检测到资源不可用会自动切到回放。
 
 实现说明：
 
@@ -280,21 +284,21 @@ npm run dev          # http://127.0.0.1:5734/ ，只监听本机
 
 开发过程中第一轮实测暴露了 4 个问题，修复后重新全量跑了一遍，`results/` 是修复后的结果：①实体解析过于保守，"公司的小王"和第二个"张伟"都被建成新人物，改了判定规则并加入 `merges`；②"张伟陪我喝酒"被抽成"朋友"关系，把"好友"置失效，增加 `is_change` 字段，只有明确变化才关闭旧边；③"她"被当成李娜的别名，过滤代词；④删除后问"李娜"，向量匹配把它错配到"我妈"（距离 1.79），加了距离阈值。
 
-## 已创建的资源
+## 部署会创建的资源
 
-全部在 us-west-2，名称前缀 `relmem-demo`，带标签 `Project=relmem-demo`（Cognito、ElastiCache user 等不支持或未打标签的以 ID 记录）。完整 ID 见 `results/00_resources.txt`。
+以 2026-12-09 的部署为例，全部在 us-west-2，名称前缀 `relmem-demo`（AgentCore 资源是 `relmem_demo`），大多带标签 `Project=relmem-demo`。这次部署已于 2026-12-29 删除，`results/00_resources.txt` 是当时的快照，里面的 ID 都已失效。
 
 | 类别 | 资源 |
 | --- | --- |
-| 网络 | VPC `vpc-06ad1a525426004c4`；子网 public（NAT 用）和 private-a/private-b（usw2-az1/az2）；IGW；NAT Gateway + EIP；2 个路由表；S3 gateway endpoint；安全组 `relmem-demo-app`、`relmem-demo-data` |
-| 图 | Neptune Analytics graph session `g-lzn6vispf2`（4 s-NCU，向量维度 1024，无公网）+ private graph endpoint（interface endpoint `com.amazonaws.us-west-2.neptune-graph-data`） |
+| 网络 | VPC `relmem-demo`；子网 public（NAT 用）和 private-a/private-b（usw2-az1/az2）；IGW；NAT Gateway + EIP；2 个路由表；S3 gateway endpoint；安全组 `relmem-demo-app`、`relmem-demo-data` |
+| 图 | Neptune Analytics graph session `relmem-demo`（4 s-NCU，向量维度 1024，无公网）+ private graph endpoint（interface endpoint `com.amazonaws.us-west-2.neptune-graph-data`） |
 | 全文检索 | OpenSearch Serverless 集合 `relmem-demo`（SEARCH，standby replicas 关闭）、VPC endpoint、加密/网络/数据访问策略，索引 `relmem-docs` |
 | 缓存 | ElastiCache Serverless Valkey `relmem-demo`（上限 1 GB、1000 ECPU/s），用户 `relmem-demo-app`（IAM 鉴权）和用户组 `relmem-demo-users`；服务自动创建了 3 个托管 interface endpoint |
-| AgentCore | Runtime `relmem_demo_agent-K6sSTY9XQ2`（VPC 模式，JWT 鉴权）；Memory `relmem_demo-KowhHS4or2`（event 保留 30 天，4 个 indexed keys）；ECR 仓库 `relmem-demo-agent` |
+| AgentCore | Runtime `relmem_demo_agent`（VPC 模式，JWT 鉴权）；Memory `relmem_demo`（event 保留 30 天，4 个 indexed keys）；ECR 仓库 `relmem-demo-agent` |
 | 编排 | SQS FIFO `relmem-demo-episodes.fifo` + DLQ；EventBridge Pipe `relmem-demo-episodes`；Step Functions `relmem-demo-write`（Express）、`relmem-demo-delete`（Standard）；EventBridge Scheduler `relmem-demo-algorithms`（rate 6 hours）；Lambda `relmem-demo-worker`（arm64，Python 3.13） |
-| 其他 | DynamoDB `relmem-demo-audit`；Cognito 用户池 `<USER_POOL_ID>`（用户 alice/carol 属 acme，bob 属 globex；bob 的数据已在删除测试中清空，账号仍在）；IAM 角色 `relmem-demo-{worker,runtime,sfn,pipe,scheduler}`；CloudWatch 日志组（Lambda、Runtime、写入 workflow） |
+| 其他 | DynamoDB `relmem-demo-audit`；Cognito 用户池 `relmem-demo`（用户 alice/carol 属 acme，bob 属 globex）；IAM 角色 `relmem-demo-{worker,runtime,sfn,pipe,scheduler}`；CloudWatch 日志组（Lambda、Runtime、写入 workflow） |
 
-审计表里还有开发阶段 `dev-reset*`、`wipe-alice-dev-1` 三轮重置数据的记录，以及一条修复前的 `del-mismatch-1796800086` 停在 STARTED 的记录（当时 `AuditFail` 步骤读错了入参，已修复，见 `04_delete_mismatch_execution.json` 的新记录）。
+`results/04_audit_table.json` 是审计表在 2026-12-09 的快照，里面还有开发阶段 `dev-reset*`、`wipe-alice-dev-1` 三轮重置数据的记录，以及一条修复前的 `del-mismatch-1796800086` 停在 STARTED 的记录（当时 `AuditFail` 步骤读错了入参，已修复，见 `04_delete_mismatch_execution.json` 的新记录）。
 
 ## 成本
 
@@ -330,16 +334,20 @@ KEEP_AUDIT=1 ./cleanup.sh  # 保留 DynamoDB 审计表
 
 - **冲突判定是规则，不是 LLM**。只在同一互斥组内、且抽取结果标了 `is_change` 或新类型本身表示变化（前同事、前任、配偶等）时关闭旧边。"我们好像没以前那么熟了"这类模糊变化不会触发失效。Graphiti 用 LLM 判定矛盾，覆盖面更广，成本是每条关系多一次调用。
 - **起始日期依赖消息时间**。原文没给日期时，`valid_from` 取消息日期，例如"张伟的老婆陈静"记成 2026-12-05 起的配偶关系，实际结婚时间未知。
+- **相对日期的换算不稳定**。"上周五"这类说法由 LLM 按消息日期换算，没有规则校验。消息日期同样是 2026-03-15（周日），两次都说王磊"上周五离职"，2026-12-09 记成 2026-03-13，2026-12-29 记成 2026-03-06，差了一周；两次的原文略有不同。日期重要时，在话里直接写明日期。
 - **实体解析的阈值是在这份数据上定的**。读取时人物向量匹配的距离阈值 1.1（Neptune 返回的是归一化向量的平方 L2 距离，正确人物 ≤ 1.04，无关人物 ≥ 1.25），写入时候选阈值 1.5。换 embedding 模型或数据分布要重新测。只有称呼的短文本 embedding 区分度有限，"王磊的老婆"和王磊的距离是 1.14。
 - **合并没有自动回滚**。MergeLog 记录了被合并节点的 ID、名字和搬迁的边 ID，足够人工回滚，但没有写回滚流程。被合并节点的 OpenSearch 文档和 AgentCore 记录会被删除后按保留节点重建。
 - **多视角只做了一半**。边上有 `asserted_by`，第三方之间的关系单独成边，但没有实现"A 认为 B 怎样"的信念节点和 `visible_to`；目前每个用户的图互相独立，不跨用户合并第三方画像，这也是报告"不跨用户聚合第三方画像"的要求。
 - **"我妈"这类称谓直接作为人物名**，挂在说话人自己的图里，靠 `parent` 关系表达；没有做跨用户的称谓解析。
 - **PageRank 和社区发现在整张图上跑**。不同用户之间没有边，所以结果互不影响，但计算量随总用户数增长。用户量大时可以按报告建议改成每租户一个图会话（Graph Sessions 适合这种模式）。
+- **新写入的人 PageRank 为 0，也没有社区编号**。这两项不在写入时计算，要等每 6 小时一次的定时任务；在这之前，重排里 PageRank 占的 0.2 对这个人不起作用。按 personId 删除任何一个人时也会顺带重算。2026-12-29 实测：刚写入的 4 个人 PageRank 都是 0，删除其中 1 人后，其余 3 人有了值。
+- **图会话停止后，第一次查询会报 502，程序不重试**。图会话 15 分钟无查询会停止，之后的第一次查询只是触发恢复。2026-12-29 用只读的 `inspect` 实测：连续 3 次查询都报 502，从第一次查询算起约 30 秒后恢复正常；[官方文档](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/gettingStarted-graph-types.html)写的是 20 秒内。`clients.py` 的 `cypher()` 只对限流和写冲突做额外重试，AWS SDK 自带的重试在恢复之前就用完了。每 6 小时的定时任务也是第一次报 502，约 1 分钟后由 Lambda 的异步重试跑通。绕过办法：隔了一段时间再用时，先在 portal 打开"③ 关系图"触发恢复，报错后等 30 秒点"刷新"，正常后再写入或提问。写入和提问在恢复期间的表现没有单独测，从代码看走的是同一个 `cypher()`。
+- **portal 快速切换用户时，可能显示上一个用户的数据**。选了新用户，下拉框立刻变，旧数据要等新数据读回来才换掉（实测约 2 秒）；如果上一个用户还没加载完就切换，"③ 关系图"可能一直停在上一个用户的图上，"④ 级联删除"会列出上一个用户的人物。绕过办法：等当前用户加载完再切换；关系图不对时点"刷新"；删除前核对列表里的人是不是这个用户的，不对就重新加载网页。从代码看，后端会核对人物归属，用错的用户去删会被拒绝，但没有在 portal 里实测这种误点；直接用 `invoke.sh` 让 bob 删除 alice 的人物测过，会被拒绝（见"测试过的边界输入"）。
 - **AOSS 的写入有几秒可见延迟**。删除流程按确定的文档 ID 删除，再用 personId 搜索兜底；刚写入几秒内就删除的文档可能漏掉搜索兜底这一步。
 - **写入失败的重试不是严格幂等**。整条 episode 处理成功后才打 `processed_at`，重复投递会被跳过；但如果 `WriteGraph` 中途失败再重试，可能产生重复的边。生产环境需要按 episode 做事务性写入或写前去重。
 - **JWT 由 AgentCore 校验，容器内只解码 claim**。容器只能经 AgentCore 网关访问，所以没有在容器里再校验签名；如果把同一镜像部署到别处，必须补上签名校验。
 - **成本以 us-west-2 按需价估算**，没有计入 Bedrock 模型单价和数据传输。
-- 本次没有测：更早的事实晚到（代码里有"以关闭状态写入"的分支，但样例数据里没有触发）、高并发写入、超过几十个人物的规模、Graph Session 停止后首次查询的冷启动延迟。
+- 本次没有测：更早的事实晚到（代码里有"以关闭状态写入"的分支，但样例数据里没有触发）、高并发写入、超过几十个人物的规模。
 
 ## 参考
 
