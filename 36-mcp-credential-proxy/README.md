@@ -2,6 +2,10 @@
 
 用户在 AgentCore Runtime 上的 personal agent 里，用**自己的**凭证调用第三方 MCP 服务。凭证只在 AgentCore Gateway 的拦截器（REQUEST interceptor）里取出并注入，Runtime 的代码、环境变量、日志、内存、模型上下文和 IAM 权限里都没有。
 
+[![讲解视频封面：Agent 能用你的密钥，但拿不到](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/mcp-credential-proxy/20261229/poster.png)](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/mcp-credential-proxy/20261229/mcp-credential-proxy.zh-CN.mp4)
+
+[观看讲解视频（5 分 09 秒，中文配音和字幕）](https://d3fbtvyrf8heia.cloudfront.net/media/agentcore_demo/mcp-credential-proxy/20261229/mcp-credential-proxy.zh-CN.mp4)
+
 两个例子：
 
 | 例子 | 凭证类型 | 后端 |
