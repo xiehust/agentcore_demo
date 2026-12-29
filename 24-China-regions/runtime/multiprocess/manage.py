@@ -52,10 +52,10 @@ class Lab:
             rtmod.allow(["ecr:GetAuthorizationToken"], "*"),
             rtmod.allow(["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"],
                         rt.state["repository"]["repositoryArn"]),
-            rtmod.allow(["logs:DescribeLogGroups"], f"arn:aws-cn:logs:{self.region}:447150580482:log-group:*"),
+            rtmod.allow(["logs:DescribeLogGroups"], f"arn:aws-cn:logs:{self.region}:{rt.account}:log-group:*"),
             rtmod.allow(["logs:CreateLogGroup", "logs:CreateLogStream", "logs:DescribeLogStreams",
                          "logs:PutLogEvents"],
-                f"arn:aws-cn:logs:{self.region}:447150580482:log-group:/aws/bedrock-agentcore/runtimes/{name.replace('-', '_')}*"),
+                f"arn:aws-cn:logs:{self.region}:{rt.account}:log-group:/aws/bedrock-agentcore/runtimes/{name.replace('-', '_')}*"),
         ])
         self.ec.deploy()
         info = self.ec.state["instance_type_info"]
@@ -80,7 +80,7 @@ class Lab:
         path = previous / "offline-base.tar.gz"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == base["archive_sha256"]
         self.ec.client("s3").upload_file(str(path), self.ec.state["bucket"], base["s3_key"])
-        config = {"region": self.region, "account": "447150580482",
+        config = {"region": self.region, "account": self.rt.account,
             "instance_id": self.ec.state["instance"]["InstanceId"], "bucket": self.ec.state["bucket"],
             "repository": self.rt.state["repository"], "offline_base": base}
         save(self.out / "build_config.json", config)
@@ -174,7 +174,7 @@ class Lab:
         runtimes = {k: v for k, v in self.rt.state["runtimes"].items()
                     if k.startswith("isolated-") == isolated}
         assert len(runtimes) == (2 if isolated else len(LEVELS) * 3 + 1)
-        cfg = {"region": self.region, "account": "447150580482",
+        cfg = {"region": self.region, "account": self.rt.account,
             "instance_id": self.ec.state["instance"]["InstanceId"], "bucket": self.ec.state["bucket"],
             "runtimes": runtimes, "levels": list(LEVELS), "process_count": 8, "settle_seconds": 60}
         config_name = "isolated-config.json" if isolated else "config.json"

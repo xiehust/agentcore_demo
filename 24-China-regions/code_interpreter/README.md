@@ -11,8 +11,8 @@
 
 | 项目 | 实测值 |
 | --- | --- |
-| AWS 账号 | `447150580482` |
-| 调用身份 | `arn:aws-cn:iam::447150580482:user/agentcore-test-user` |
+| AWS 账号 | `<ACCOUNT_ID>` |
+| 调用身份 | `arn:aws-cn:iam::<ACCOUNT_ID>:user/agentcore-test-user` |
 | 区域 | `cn-northwest-1` |
 | 数据面 | `https://bedrock-agentcore.cn-northwest-1.amazonaws.com.cn` |
 | 主测试资源 | `aws.codeinterpreter.v1` |
@@ -230,7 +230,7 @@ python3 -m venv .venv
 主脚本也支持 `--phase functional`、`dependencies`、`timeout`、`concurrency`、
 `cleanup`；`--concurrency 1 10 50` 和 `--observation-seconds 180` 为默认值。
 每次复测请使用新结果目录；cleanup 指向要清理的原目录。
-`--expected-account` 默认为本账号，身份不符时中止。
+`--expected-account` 默认取环境变量 `EXPECTED_ACCOUNT_ID`；设置后身份不符时中止，不设置则使用当前凭证所属账号。
 
 有 FAIL / PARTIAL / BLOCKED 或未确认停止的会话时，测试脚本返回非零退出码。
 按当前实测行为，默认主测试会因 2.6 PARTIAL、2.10 FAIL 返回 1，

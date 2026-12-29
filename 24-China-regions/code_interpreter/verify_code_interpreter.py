@@ -7,6 +7,7 @@ import concurrent.futures
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import shlex
@@ -197,7 +198,7 @@ class Lab:
 
     def environment(self):
         identity = self.aws.client("sts", config=self.config).get_caller_identity()
-        if identity["Account"] != self.args.expected_account:
+        if self.args.expected_account and identity["Account"] != self.args.expected_account:
             raise RuntimeError(f"Unexpected account: {identity['Account']}")
         arguments = self.client.meta.service_model.operation_model(
             "InvokeCodeInterpreter").input_shape.members["arguments"]
@@ -668,7 +669,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", default="agentcore_cn")
     parser.add_argument("--region", default="cn-northwest-1")
-    parser.add_argument("--expected-account", default="447150580482")
+    parser.add_argument("--expected-account", default=os.environ.get("EXPECTED_ACCOUNT_ID"),
+                        help="Abort unless STS returns this account (default: $EXPECTED_ACCOUNT_ID)")
     parser.add_argument("--identifier", default="aws.codeinterpreter.v1")
     parser.add_argument("--phase", choices=["all", "functional", "dependencies", "timeout", "concurrency", "cleanup"],
                         default="all")

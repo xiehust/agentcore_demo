@@ -144,7 +144,7 @@ def main():
     cleanup = read(clean_path) if clean_path.exists() else {"status":"not_yet_audited"}
     text = f"""# 北京区 AgentCore 验证报告
 
-日期：2026-09-22；账号 `447150580482`；区域 **cn-north-1**。
+日期：2026-09-22；账号 `<ACCOUNT_ID>`；区域 **cn-north-1**。
 实际容器检查和全部服务验证均在北京 EC2 `{instance['instanceId']}` 上运行；
 当前工作站只管理资源、传输既有基础镜像与测试代码、下载和分析结果。
 
