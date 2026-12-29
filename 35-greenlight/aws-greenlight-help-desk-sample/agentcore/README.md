@@ -14,10 +14,11 @@ AnyCompany, its people and its data are made up.
 
 ## What you need
 
-- AWS Greenlight for Agents, installed as Steps 1 and 2 of the
-  [getting started guide](https://downloads.aws.com/aws-greenlight/plugins/LTS/) say. The installer
-  also sets up [uv](https://docs.astral.sh/uv/), which setup uses to make a Python with boto3 in
-  the sample's `.venv` folder.
+- AWS Greenlight for Agents, installed as Steps 1 and 2 of
+  [Setting up](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html) say: first
+  Rust and the Dogwood CLI, then AWS Greenlight. The installer also sets up
+  [uv](https://docs.astral.sh/uv/), which setup uses to make a Python with boto3 in the sample's
+  `.venv` folder.
 - An AWS CLI profile for a test account, in one of the Regions AWS Greenlight runs in. The sample
   uses us-east-1 unless you choose another at setup.
 - An administrator role behind that profile. Setup creates IAM roles, a Lambda function, an
@@ -65,7 +66,8 @@ again later, and it records the week. It:
    tickets instead, and `--week short` records 30 again. The tickets are scripted, so this step
    calls no AI model.
 
-At the end, setup prints the gateway's ID (`gateway_id`). Keep it for the getting started guide.
+At the end, setup prints the gateway's ID (`gateway_id`). Keep it for setting up AWS
+Greenlight's permissions.
 
 | What it creates | Name |
 |---|---|
@@ -88,9 +90,11 @@ Choose the Region at the first setup, with `./demo.sh setup --region eu-west-1` 
 
 ## Try it
 
-1. Follow the getting started guide from Step 3. With an administrator role in a test account,
-   you can skip Step 3. Otherwise, print AWS Greenlight's policies with the `gateway_id` setup
-   printed.
+1. Follow [Setting up](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html)
+   from Step 3. With an administrator role in a test account, you can skip Step 6, the
+   permissions. Otherwise, print AWS Greenlight's policies with the `gateway_id` setup printed.
+   Then follow
+   [Getting started](https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html).
 2. In the `agentcore` folder, start your coding agent and ask:
 
    ```text
@@ -112,8 +116,8 @@ Choose the Region at the first setup, with `./demo.sh setup --region eu-west-1` 
    reports what they depend on, such as an account's type. That's expected: the report says why
    for each one.
 4. Type `decide`. AWS Greenlight shows each policy it wants you to confirm as an example tool
-   call. To see the denials in the scenarios table below, choose **Decline scenario** (deny it)
-   for each one. **I don't know** leaves that policy out.
+   call. To see the denials in the scenarios table below, choose **Deny it** for each one.
+   **Not sure** leaves that policy out.
 5. Type `approve`, then `enforce it in log only`.
 6. In a second terminal, in the `agentcore` folder, send tickets that break the new policies:
 
@@ -137,8 +141,8 @@ export GREENLIGHT_DEMO_PROFILE=your-profile
 agent/start.sh
 ```
 
-If Claude uses a managed AWS credential broker (such as ASBX Claude Code with
-`creds-agent`), start with `agent/start.sh --connect` **instead of** `agent/start.sh`.
+If Claude gets its AWS credentials from a managed credential broker, start with
+`agent/start.sh --connect` **instead of** `agent/start.sh`.
 The proxy needs credentials inside that Claude session, even if the profile works in your shell.
 Open `/mcp` and select `helpdesk-agent`. If it reports missing credentials, ask Claude to
 request temporary credentials from the broker for the same profile and confirm the account,

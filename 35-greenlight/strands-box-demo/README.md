@@ -6,9 +6,9 @@
 
 ## 环境与运行
 
-已在 Linux ARM64、Python 3.9、Strands Box **0.4.0** 上实际运行。需要 `python3` 和 `box` 已安装并位于 PATH；本示例不安装或更改全局工具。
+已在 Linux ARM64、Python 3.9 上用 Strands Box **0.4.0** 和 **0.4.1** 实际运行，6 项检查都通过（0.4.1 是 2026-12-29 时的最新版）。需要 `python3` 和 `box` 已安装并位于 PATH；本示例不安装或更改全局工具。
 
-Box 0.4 使用 profile 格式，本示例通过 `box run <profile.toml>` 运行。较旧的 `box run --config box.toml` 不是本示例使用的 CLI 接口。
+Box 0.4 使用 profile 格式，本示例通过 `box run <profile.toml>` 运行。`box run --config box.toml` 是 Box Core 的用法，不是本示例使用的 CLI 接口。
 
 在本目录执行：
 
@@ -160,9 +160,11 @@ python3 demo.py traffic --tickets 10
 
 本示例中的 Dogwood 策略是预先编写的演示策略；本次没有调用 Greenlight 服务生成策略、执行形式化验证或创建 AWS 资源。本地的 PASS 表示列出的运行场景验证通过。
 
-已尝试用本机 Greenlight 插件 **0.2.1** 读取这个 Box **0.4.0** profile，插件返回 `box_unreadable`：它按 profile 所在目录解析项目，Box 随后拒绝把同目录内的 profile 视为工作负载可写配置。Box CLI 自身从本示例的 `workspace/` 目录加载相同 profile，并运行上述场景，已通过验证。
+曾用 Greenlight 插件 **0.2.1** 读取这个 Box **0.4.0** profile，插件返回 `box_unreadable`：它按 profile 所在目录解析项目，Box 随后拒绝把同目录内的 profile 视为工作负载可写配置。Box CLI 自身从本示例的 `workspace/` 目录加载相同 profile，并运行上述场景，已通过验证。
 
-因此，Greenlight 对这套 profile 的识别和后续服务联调尚未完成。接入时需要先解决插件的 profile 读取方式与 Box CLI 的兼容问题；官方 Greenlight setup 页面目前列出的 Box 版本为 0.3.0。本示例保留本机现有 Box 安装。
+因此，Greenlight 对这套 profile 的识别和后续服务联调尚未完成。接入时需要先解决插件的 profile 读取方式与 Box CLI 的兼容问题；本示例保留本机现有 Box 安装。
+
+版本核对（2026-12-29）：Greenlight 工具包已更新到 0.2.2，上面的 `box_unreadable` 问题**未在新版本上复测**。官方 setup 页面要求的 Box 版本是 0.3.0，而工具包 0.2.2 的 README 写的是用 0.3.3 测试，两处不一致，动手前请先核对。
 
 兼容的工具组合下，可向 Greenlight 提供以下资料：
 
@@ -170,7 +172,7 @@ python3 demo.py traffic --tickets 10
 2. `.state/learning-records.jsonl`，作为本地 decision log。
 3. `runbook.md`，作为规则来源。
 
-目标选择 **Strands Box**，审阅并批准策略后，策略应写入相应 profile 引用的策略文件，并由下一次 Box 运行加载。Box 没有 log only 模式。使用 Greenlight 修改策略后，不要直接执行本示例的 `setup` 覆盖它管理的文件；请保留一份独立的治理 profile。
+目标选择 **Strands Box**，审阅并批准策略后，策略应写入相应 profile 引用的策略文件，并由下一次 Box 运行加载。用 Greenlight 部署到 Box 时没有 log only 这一步，策略从下一次运行起直接生效。Box Core 自身从 0.3.2 起可以在 `box.toml` 的 `[policy]` 表里设置 `enforcement = "log_only"`，但 Greenlight 的流程没有用到它；这一点只核对了文档和各版本源码，未实测。使用 Greenlight 修改策略后，不要直接执行本示例的 `setup` 覆盖它管理的文件；请保留一份独立的治理 profile。
 
 ## 参考资料
 
