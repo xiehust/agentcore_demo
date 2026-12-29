@@ -8,6 +8,7 @@ load_dotenv()
 # Get boto session
 boto_session = Session()
 REGION = boto_session.region_name
+ACCOUNT_ID = boto_session.client("sts").get_caller_identity()["Account"]
 
 
 
@@ -24,7 +25,7 @@ create_response = gateway_client.create_gateway(
     authorizerType="CUSTOM_JWT",
     protocolType="MCP",
     authorizerConfiguration=auth_config,
-    roleArn="arn:aws:iam::434444145045:role/agentcore-sample-mcpgateway-role",
+    roleArn=f"arn:aws:iam::{ACCOUNT_ID}:role/agentcore-sample-mcpgateway-role",
     description="demo gateway with midway auth",
     
 )

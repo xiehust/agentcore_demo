@@ -17,8 +17,7 @@ from botocore.validate import validate_parameters
 
 HERE = Path(__file__).resolve().parent
 REGION = "us-east-1"
-ACCOUNT = "434444145045"
-ROLE = f"arn:aws:iam::{ACCOUNT}:role/AgentCoreColdstartRole"
+ROLE_NAME = "AgentCoreColdstartRole"
 REPO = "agentcore-coldstart-pingpong"
 
 def write(out, name, value):
@@ -54,8 +53,8 @@ def wait_ready(ctl, rid):
     raise TimeoutError("Runtime/endpoint READY timeout")
 
 def deploy(out, state, image):
-    assert client("sts").get_caller_identity()["Account"] == ACCOUNT
-    prefix = f"{ACCOUNT}.dkr.ecr.{REGION}.amazonaws.com/{REPO}@sha256:"
+    account = state["account"]
+    prefix = f"{account}.dkr.ecr.{REGION}.amazonaws.com/{REPO}@sha256:"
     assert image.startswith(prefix), "Use a pinned regional image digest"
     detail = client("ecr").describe_images(repositoryName=REPO,
         imageIds=[{"imageDigest": image.split("@", 1)[1]}])["imageDetails"][0]
@@ -63,7 +62,7 @@ def deploy(out, state, image):
     name = "sider_v2_" + uuid.uuid4().hex[:10]
     request = dict(agentRuntimeName=name,
         agentRuntimeArtifact={"containerConfiguration": {"containerUri": image}},
-        roleArn=ROLE, networkConfiguration={"networkMode": "PUBLIC"},
+        roleArn=f"arn:aws:iam::{account}:role/{ROLE_NAME}", networkConfiguration={"networkMode": "PUBLIC"},
         protocolConfiguration={"serverProtocol": "HTTP"},
         lifecycleConfiguration={"idleRuntimeSessionTimeout": 60, "maxLifetime": 600},
         platformVersion="V2", clientToken=str(uuid.uuid4()),
@@ -95,7 +94,7 @@ def deploy(out, state, image):
     state["destination"] = logs.put_delivery_destination(name=state["destination_name"],
         outputFormat="json", deliveryDestinationType="CWL",
         deliveryDestinationConfiguration={"destinationResourceArn":
-            f"arn:aws:logs:{REGION}:{ACCOUNT}:log-group:{lg}:*"})["deliveryDestination"]
+            f"arn:aws:logs:{REGION}:{account}:log-group:{lg}:*"})["deliveryDestination"]
     save(out, state)
     state["delivery"] = logs.create_delivery(deliverySourceName=state["source_name"],
         deliveryDestinationArn=state["destination"]["arn"])["delivery"]
@@ -173,7 +172,7 @@ def remove_delivery(out, state):
 
 def run(out, image):
     out.mkdir(parents=True, exist_ok=False)
-    state = {"region": REGION, "account": ACCOUNT, "started": time.time(),
+    state = {"region": REGION, "account": client("sts").get_caller_identity()["Account"], "started": time.time(),
              "boto3_version": boto3.__version__, "source_sha256": {
                  p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                  for p in [HERE / n for n in ("main.py", "Dockerfile", "requirements.txt", "hyst.py", "run_v2.py")]}}

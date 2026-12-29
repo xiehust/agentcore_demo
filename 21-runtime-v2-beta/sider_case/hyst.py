@@ -4,12 +4,12 @@ B(处理): t=60 占 4GB, t=120 释放, 采样到 360s -> 看释放后是否按�
 若 B 释放后被钉住而 A 在衰减, 说明滞后是 guest free 特有的。
 """
 import argparse
-import asyncio, json, ssl, time, uuid
+import asyncio, json, os, ssl, time, uuid
 from pathlib import Path
 import certifi, websockets
 from bedrock_agentcore.runtime import AgentCoreRuntimeClient
 REGION="us-west-2"
-ARN="arn:aws:bedrock-agentcore:us-west-2:687912291502:runtime/session_snapshot_test-C5bkUXCPHn"
+ARN=os.environ.get("RUNTIME_ARN")
 SSL=ssl.create_default_context(cafile=certifi.where())
 
 async def run(arm, c, samples, record, args, persist, sample_file):
@@ -87,7 +87,7 @@ async def main(args):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--region", default=REGION)
-    parser.add_argument("--arn", default=ARN)
+    parser.add_argument("--arn", default=ARN, required=not ARN, help="Runtime ARN (default: $RUNTIME_ARN)")
     parser.add_argument("--endpoint", default="test_endpoint")
     parser.add_argument("--out", type=Path, default=Path("results")/f"hysteresis_{time.strftime('%Y%m%d_%H%M%S')}")
     asyncio.run(main(parser.parse_args()))

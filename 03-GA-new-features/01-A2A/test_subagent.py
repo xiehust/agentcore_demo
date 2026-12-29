@@ -6,7 +6,7 @@ import json
 import httpx
 from a2a.client import A2ACardResolver, ClientConfig, ClientFactory
 from a2a.types import Message, Part, Role, TextPart
-from helpers.utils import  reauthenticate_user
+from helpers.utils import get_ssm_parameter, reauthenticate_user, SSM_DOCS_AGENT_ARN, SSM_BLOGS_AGENT_ARN
 import requests
 from urllib.parse import quote
 from dotenv import load_dotenv
@@ -174,8 +174,9 @@ def format_agent_trace(response):
     
     
 if __name__ == "__main__":
-    docs_agent_arn = "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/aws_docs_assistant-iwuMfbEWkv"
-    blog_agent_arn = "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/aws_blog_assistant-P22SqL8p6O"
+    # deploy_subagents.py stores both ARNs in SSM
+    docs_agent_arn = get_ssm_parameter(SSM_DOCS_AGENT_ARN)
+    blog_agent_arn = get_ssm_parameter(SSM_BLOGS_AGENT_ARN)
     
     print(fetch_agent_card(docs_agent_arn))
     print(fetch_agent_card(blog_agent_arn))

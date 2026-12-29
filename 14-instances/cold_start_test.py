@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import uuid
@@ -21,10 +22,7 @@ from typing import Any
 import boto3
 from botocore.config import Config
 
-DEFAULT_RUNTIME_ARN = (
-    "arn:aws:bedrock-agentcore:us-west-2:434444145045:"
-    "runtime/my_instances_agent-EAjRkZFB9z"
-)
+DEFAULT_RUNTIME_ARN = os.environ.get("RUNTIME_ARN")
 DEFAULT_CAPACITY_PROVIDER_ID = "capacity_provider_arm_kb-FQtDNVGq1t"
 DEFAULT_REGION = "us-west-2"
 
@@ -111,7 +109,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Measure one AgentCore Runtime cold-start invocation."
     )
-    parser.add_argument("--runtime-arn", default=DEFAULT_RUNTIME_ARN)
+    parser.add_argument(
+        "--runtime-arn",
+        default=DEFAULT_RUNTIME_ARN,
+        required=not DEFAULT_RUNTIME_ARN,
+        help="AgentCore Runtime ARN to measure (default: $RUNTIME_ARN)",
+    )
     parser.add_argument(
         "--capacity-provider-id", default=DEFAULT_CAPACITY_PROVIDER_ID
     )

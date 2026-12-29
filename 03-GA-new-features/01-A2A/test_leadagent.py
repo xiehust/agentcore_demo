@@ -13,7 +13,8 @@ logging.basicConfig(level=logging.ERROR)
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT = 300  # set request timeout to 5 minutes
-ORCHESTRATION_ARN = "arn:aws:bedrock-agentcore:us-west-2:434444145045:runtime/aws_orchestrator_assistant-bdzco724nc"
+# Runtime ARN printed when the orchestrator was deployed; set it in .env or the shell
+ORCHESTRATION_ARN = os.environ["ORCHESTRATION_ARN"]
 bearer_token = reauthenticate_user(
     os.environ.get("COGNITO_CLIENT_ID"),
     os.environ.get("COGNITO_CLIENT_SECRET")

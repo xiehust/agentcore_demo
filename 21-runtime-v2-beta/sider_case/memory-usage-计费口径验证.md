@@ -317,7 +317,7 @@ python3 test_ws_coldstart_v2.py -c 3 --label flat4g   --hold-s 60 --alloc-mb 409
 python3 test_ws_coldstart_v2.py -c 3 --label cpu2core --hold-s 60 --spin-s 20 --spin-threads 2
 
 # 决定性的并发 A/B 对照（各 360s，B 在 t+61s 占 4GB、t+121s 释放）
-python3 hyst.py
+python3 hyst.py --arn <RUNTIME_ARN>
 
 # drop_caches 可写性探测 + 加压/释放
 python3 test_dropcache.py
